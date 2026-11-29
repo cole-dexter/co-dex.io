@@ -1,0 +1,461 @@
+{
+  "meta": {
+    "repository": "https://github.com/cole-dexter/research",
+    "website": "https://co-dex.io",
+    "leftToSolve": "https://lefttosolve.com/a/cole-dexter",
+    "leanVersion": "4.33.1",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "updatedAt": "2026-11-29"
+  },
+  "papers": [
+    {
+      "slug": "pain-odd-powers",
+      "title": "Shift-and-reverse maximizers for finite odd-convex permutation sums",
+      "shortTitle": "Pain's Conjecture on Odd-Power Permutation Displacement Sums",
+      "authors": [
+        "Cole Dexter",
+        "Gemini 4 Neon"
+      ],
+      "date": "2026-11-29",
+      "displayDate": "Nov 29, 2026",
+      "year": 2026,
+      "subjects": [
+        "math.CO",
+        "math.OC"
+      ],
+      "subjectNames": [
+        "Combinatorics",
+        "Optimization and Control"
+      ],
+      "venues": [
+        "arXiv Edition",
+        "Lean 4 Verified"
+      ],
+      "msc": "Primary 05A05; Secondary 11B75, 90C05, 68V20",
+      "keywords": [
+        "Symmetric group",
+        "permutation displacements",
+        "odd power sums",
+        "shift-and-reverse permutations",
+        "linear programming duality",
+        "Pain's conjecture",
+        "OEIS A049031",
+        "Lean 4"
+      ],
+      "summary": "Proves that a shift-and-reverse permutation maximizes every finite odd-convex permutation displacement sum over $S_n$, resolving Jean-Christophe Pain's odd-power conjecture via explicit linear programming dual potentials.",
+      "abstract": "For any odd function $\\varphi\\colon\\mathbb{Z}\\to\\mathbb{Q}$ whose successive differences are nondecreasing on the positive integers, we prove that a shift-and-reverse permutation maximizes $\\sum_{k=1}^{n}\\varphi(k-\\sigma(k))$ over $S_n$. A maximizing shift can always be chosen with $0\\le s\\le\\lfloor n/3\\rfloor$, and with $s>0$ when $n\\ge 3$. Explicit dual potentials certify optimality on the finite assignment matrix. For every odd power $\\varphi(t)=t^q$, the same permutation attains the largest absolute displacement sum. This proves the candidate proposed by Jean-Christophe Pain for general odd powers. The cubic specialization recovers D. C. Blest's extremum and the four-factor formula recorded by V. Jovovic. We also obtain a factored quintic evaluation for each shift. Lean 4 verifies the finite maximum theorem, the odd-power bound, the cubic value at a maximizing shift, and the quintic evaluation.",
+      "verification": "Lean 4.33.1 kernel-verified (zero sorry, standard axioms only): finite maximum theorem, all-odd-power bound, cubic optimum, and factored quintic evaluation.",
+      "pdfSizeKb": 462,
+      "links": {
+        "pdf": "papers/pain-odd-powers.pdf",
+        "arxivPdf": "papers/arxiv/pain-odd-powers.pdf",
+        "tex": "https://github.com/cole-dexter/research/blob/main/papers/pain-odd-powers.tex",
+        "alphaxiv": null,
+        "lean": "https://github.com/cole-dexter/research/blob/main/proofs/PainOddPowers.lean",
+        "note": "https://github.com/cole-dexter/research/blob/main/notes/pain-odd-powers.md"
+      }
+    },
+    {
+      "slug": "meng-cube-free",
+      "title": "A dimension classification for Meng's multiplier bound and the four-dimensional cube-free bound",
+      "shortTitle": "Meng's Conjecture 10 and Four-Dimensional Cube-Free Bound",
+      "authors": [
+        "Cole Dexter",
+        "Gemini 4 Neon",
+        "GPT 6.2 Astra"
+      ],
+      "date": "2026-11-29",
+      "displayDate": "Nov 29, 2026",
+      "year": 2026,
+      "subjects": [
+        "math.CO",
+        "math.NT"
+      ],
+      "subjectNames": [
+        "Combinatorics",
+        "Number Theory"
+      ],
+      "venues": [
+        "arXiv Edition",
+        "Lean 4 Verified"
+      ],
+      "msc": "Primary 11B75; Secondary 05D10, 11B30, 68V20",
+      "keywords": [
+        "Projective cube-free sets",
+        "multiple-free sets",
+        "cyclic groups",
+        "3-adic dual weights",
+        "Meng's conjecture",
+        "Lean 4"
+      ],
+      "summary": "Classifies Meng's multiplier bound across all dimensions—proving it holds if and only if $2\\le d\\le 4$—and establishes the sharp $3N/4$ bound for every projective $4$-cube-free subset of $\\mathbb{Z}_N$.",
+      "abstract": "Yuchen Meng asked whether a subset of $\\mathbb{Z}_N$ omitting at least one of $x,2x,\\ldots,(d-1)x$ for every nonzero $x$ has size at most $(d-1)N/d$ whenever $d\\mid N$. We prove that the bound holds for precisely the dimensions $2\\le d\\le 4$. For $d=4$, a $3$-adic weight gives $4|A|\\le 3N$ for every modulus when the multiplier condition includes zero. Rounding gives the nonzero-generator bound when $4\\mid N$. Meng's reduction gives $4|A|\\le 3N$ for every projective $4$-cube-free set at every modulus. For every $d\\ge 5$, finite cyclic versions of Chapman's integer valuation construction give counterexamples on infinitely many moduli. In July 2026, hypnopump had already refuted the multiplier conjecture at $(5,40)$, lifted that example to every $(5,40q)$, and exhibited examples for $d=7,8$. We give the dimension classification, formal proofs in Lean, and a separate finite computation for the smallest counterexample modulus and the extremal problems at $(5,40)$.",
+      "verification": "Lean 4.33.1 formal proofs (primary proof + supplement, zero sorry, standard axioms) plus reproducible exhaustive finite verifier covering all 111 eligible pairs below 40.",
+      "pdfSizeKb": 469,
+      "links": {
+        "pdf": "papers/meng-cube-free.pdf",
+        "arxivPdf": "papers/arxiv/meng-cube-free.pdf",
+        "tex": "https://github.com/cole-dexter/research/blob/main/papers/meng-cube-free.tex",
+        "alphaxiv": null,
+        "lean": "https://github.com/cole-dexter/research/blob/main/proofs/MengCubeFree.lean",
+        "note": "https://github.com/cole-dexter/research/blob/main/notes/meng-cube-free.md"
+      }
+    },
+    {
+      "slug": "triangle-regular-spectrum",
+      "title": "Forbidden triangle degrees at deficits of order $r^{3/2}$",
+      "shortTitle": "Forbidden Triangle Degrees (Sheffield–Xi & HKLY)",
+      "authors": [
+        "Cole Dexter",
+        "GPT 6.2 Astra"
+      ],
+      "date": "2026-11-29",
+      "displayDate": "Nov 29, 2026",
+      "year": 2026,
+      "subjects": [
+        "math.CO"
+      ],
+      "subjectNames": [
+        "Combinatorics"
+      ],
+      "venues": [
+        "alphaXiv AI Track",
+        "arXiv Edition",
+        "Lean 4 Verified"
+      ],
+      "msc": "Primary 05C35; Secondary 05C07",
+      "keywords": [
+        "Regular graphs",
+        "triangle degree",
+        "induced neighborhoods",
+        "spectrum",
+        "Cayley graphs",
+        "Lean 4"
+      ],
+      "summary": "Proves that the smallest missing triangle degree in an $r$-regular graph has deficit $\\Theta(r^{3/2})$, characterizes sharp narrow bands and balanced multipartite realizations, and constructs infinitely many parameters forcing non-vertex-transitivity.",
+      "abstract": "Let $\\operatorname{spec}(r)$ consist of the integers $c$ for which some finite nonempty $r$-regular graph has exactly $c$ triangles at every vertex. For all sufficiently large $r$, the smallest $c\\in\\{0,\\ldots,\\binom{r}{2}\\}$ outside $\\operatorname{spec}(r)$ has deficit $\\binom{r}{2}-c$ of order $r^{3/2}$, answering a question of Sheffield and Xi for unrestricted graphs. For $r>0$, if $\\delta=\\binom{r}{2}-c$ is realized, then $2\\delta$ lies at most $128(1+\\lfloor\\delta/r\\rfloor)^2$ below some multiple of $r$. When this upper bound is smaller than $r$, the sharp bound is $0\\le rx-2\\delta\\le x(x-1)$ with $x=\\lceil 2\\delta/r\\rceil$. Closed neighborhoods with large overlap form equivalence classes. Counting missing edges in a class shows why the integer multiple arises. Explicit forbidden values interlace with Cartesian-product examples. At the centers of the narrow bands, every connected realization is a balanced complete multipartite graph. For each sufficiently narrow band of index $k\\ge 2$, we exclude positive offsets below $k$ and characterize when offset $k$ occurs. For one family in the fifth band we give separate congruence criteria for unrestricted graphs and abelian Cayley graphs. For infinitely many degrees the parameters force every realization to lack vertex transitivity.",
+      "verification": "59 Lean 4.33.1 modules compiled and 17 final declarations audited (standard axioms only); vertex-transitivity obstruction follows from published cubic-graph classifications.",
+      "pdfSizeKb": 375,
+      "links": {
+        "pdf": "papers/triangle-regular-spectrum.pdf",
+        "arxivPdf": "papers/arxiv/triangle-regular-spectrum.pdf",
+        "tex": "https://github.com/cole-dexter/research/blob/main/papers/triangle-regular-spectrum.tex",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2611.forbidden-triangle-degrees-deficits",
+        "lean": "https://github.com/cole-dexter/research/blob/main/proofs/triangle-regular-spectrum/TriangleSpectrum.lean",
+        "note": "https://github.com/cole-dexter/research/blob/main/notes/triangle-regular-spectrum.md"
+      }
+    },
+    {
+      "slug": "small-triangle-regular-graphs",
+      "title": "Minimum orders for three small triangle-regular parameter pairs",
+      "shortTitle": "Minimum Orders for Three Triangle-Regular Parameter Pairs",
+      "authors": [
+        "Cole Dexter",
+        "GPT 6.2 Astra"
+      ],
+      "date": "2026-11-29",
+      "displayDate": "Nov 29, 2026",
+      "year": 2026,
+      "subjects": [
+        "math.CO"
+      ],
+      "subjectNames": [
+        "Combinatorics"
+      ],
+      "venues": [
+        "alphaXiv AI Track",
+        "arXiv Edition",
+        "Lean 4 Verified"
+      ],
+      "msc": "Primary 05C35; Secondary 05C07, 05C30",
+      "keywords": [
+        "Regular graph",
+        "triangle degree",
+        "graph certificate",
+        "vertex-transitive graph",
+        "graph complement",
+        "Lean 4"
+      ],
+      "summary": "Determines exact minimum realization orders for three open degree–triangle pairs of Hak–Kozerenko–Lohvynov–Yarosh: $15$ for $(8,17)$ (unique up to isomorphism), $18$ for $(9,17)$, and $18$ for $(10,23)$.",
+      "abstract": "Hak, Kozerenko, Lohvynov and Yarosh singled out four pairs of small vertex and triangle degrees for which they did not know an example. We determine the minimum orders for three of the pairs. They are $15$ for $(8,17)$, $18$ for $(9,17)$ and $18$ for $(10,23)$. We give explicit connected graphs of diameter two. The lower bounds use triangle incidence, complementation, and the impossibility of a cubic graph with two triangles at every vertex. For the latter two pairs we also identify minimum-order witnesses in the 2020 Royle–Holt census. The Caro–Mifsud database also tabulates an order-$18$ example for $(9,17)$. Lean verifies the three minimum orders. A separate exhaustive enumeration shows that the order-$15$ witness for $(8,17)$ is unique up to isomorphism.",
+      "verification": "Lean 4.33.1 verifies all three minimum orders (15, 18, 18); three independent exhaustive enumerations confirm uniqueness of the order-15 witness for (8,17).",
+      "pdfSizeKb": 339,
+      "links": {
+        "pdf": "papers/small-triangle-regular-graphs.pdf",
+        "arxivPdf": "papers/arxiv/small-triangle-regular-graphs.pdf",
+        "tex": "https://github.com/cole-dexter/research/blob/main/papers/small-triangle-regular-graphs.tex",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2611.triangle-regular-graphs-minimum-orders",
+        "lean": "https://github.com/cole-dexter/research/blob/main/proofs/small-triangle-regular-graphs/SmallTriangleMinima.lean",
+        "note": "https://github.com/cole-dexter/research/blob/main/notes/small-triangle-regular-graphs.md"
+      }
+    },
+    {
+      "slug": "fixed-lozenge-polynomials",
+      "title": "Matchings in a triangular patch of the honeycomb lattice",
+      "shortTitle": "Matchings on the Triangular Honeycomb Board (Mathar's Conjectures)",
+      "authors": [
+        "Cole Dexter",
+        "GPT 6.2 Astra"
+      ],
+      "date": "2026-11-29",
+      "displayDate": "Nov 29, 2026",
+      "year": 2026,
+      "subjects": [
+        "math.CO"
+      ],
+      "subjectNames": [
+        "Combinatorics"
+      ],
+      "venues": [
+        "alphaXiv AI Track",
+        "arXiv Edition",
+        "Lean 4 Verified"
+      ],
+      "msc": "Primary 05B45; Secondary 05A15, 05C31, 05C70",
+      "keywords": [
+        "Lozenge tilings",
+        "matching polynomial",
+        "honeycomb lattice",
+        "path tree",
+        "eventual polynomiality",
+        "OEIS A273464",
+        "Lean 4"
+      ],
+      "summary": "Determines the sharp polynomiality threshold $n\\ge\\lceil k/2\\rceil$ for $k$-lozenge tilings of the side-$n$ equilateral triangle and independently verifies Mathar's five- and six-lozenge formulas in Lean 4.",
+      "abstract": "Let $L_{n,k}$ count tilings of the equilateral triangle of side $n$ by $k$ lozenges and $n^2-2k$ unit triangles. We show that, for $n\\ge\\lceil k/2\\rceil$, this count is a polynomial in $n$ of degree $2k$ with leading coefficient $(3/2)^k/k!$. The threshold is sharp for every $k\\ge 2$ when the empty board is included. An expansion of matching-polynomial deletion ratios in rooted ordered trees shows that the quadratic formula for the $j$th power sum first holds permanently at $n=\\lceil j/2\\rceil$ for $j\\ge 2$. An earlier independent Lean proof by NOELOO6 establishes eventual polynomiality with this degree and leading coefficient, and Mathar's five- and six-lozenge formulas. A separate Lean proof establishes both formulas for the matching counts on every side $n\\ge 3$ by reducing local vertex-deletion calculations to $64$ boundary configurations.",
+      "verification": "23 Lean 4.33.1 modules verify Mathar's 5- and 6-lozenge formulas for all n >= 3, finite even discrepancies, and large-index sharpness; general tree-counting sharpness is a written proof.",
+      "pdfSizeKb": 340,
+      "links": {
+        "pdf": "papers/fixed-lozenge-polynomials.pdf",
+        "arxivPdf": "papers/arxiv/fixed-lozenge-polynomials.pdf",
+        "tex": "https://github.com/cole-dexter/research/blob/main/papers/fixed-lozenge-polynomials.tex",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2611.triangular-honeycomb-matchings",
+        "lean": "https://github.com/cole-dexter/research/blob/main/proofs/fixed-lozenges/LozengeMain.lean",
+        "note": "https://github.com/cole-dexter/research/blob/main/notes/fixed-lozenge-polynomials.md"
+      }
+    },
+    {
+      "slug": "two-colour-flip-graph-order",
+      "title": "The minimum order of two-colour flip graphs",
+      "shortTitle": "Minimum Order of Two-Colour Flip Graphs",
+      "authors": [
+        "Cole Dexter",
+        "GPT 6.2 Astra"
+      ],
+      "date": "2026-11-29",
+      "displayDate": "Nov 29, 2026",
+      "year": 2026,
+      "subjects": [
+        "math.CO"
+      ],
+      "subjectNames": [
+        "Combinatorics"
+      ],
+      "venues": [
+        "alphaXiv AI Track",
+        "arXiv Edition",
+        "Lean 4 Verified"
+      ],
+      "msc": "Primary 05C35; Secondary 05C15",
+      "keywords": [
+        "Edge-coloured graphs",
+        "flip graphs",
+        "local edge counts",
+        "extremal graph theory",
+        "minimum order",
+        "Lean 4"
+      ],
+      "summary": "Pins down the minimum order $h(b,r)$ of two-colour flip graphs up to a constant factor $48$, characterizes linear growth, classifies maximal-red-degree minimizers, and proves $h(3,4)=14$.",
+      "abstract": "In a two-colour flip graph each vertex has blue degree $b$ and red degree $r>b$, yet every induced closed neighbourhood contains more blue edges than red edges. Caro, Lauri, Mifsud, Yuster and Zarb characterized the realizable degree pairs. We determine the order of magnitude of their minimum realization order $h(b,r)$ throughout this range. With $s=b+1$ and $\\delta=\\binom{s}{2}-1-r$, we prove that $h(b,r)$ lies between $rs^2/(s+2\\delta)$ and $48$ times this expression. Along any sequence with $b\\to\\infty$, we have $h(b,r)=\\Theta(b+r)$ if and only if $\\delta=\\Omega(b^2)$. At the maximum red degree ($\\delta=0$) we determine the exact minimum $s(r+1)$ and classify the minimizing graphs. For the smallest admissible pair we prove that $h(3,4)=14$, improving the previously published example of order $16$. The proofs use a triangle-count defect, a second-moment bound on overlapping blue stars and a two-sided multipartite construction.",
+      "verification": "20 Lean 4.33.1 modules and 9 audited declarations verify the uniform bounds, linear-growth criterion, endpoint classification, and exact value h(3,4) = 14.",
+      "pdfSizeKb": 308,
+      "links": {
+        "pdf": "papers/two-colour-flip-graph-order.pdf",
+        "arxivPdf": "papers/arxiv/two-colour-flip-graph-order.pdf",
+        "tex": "https://github.com/cole-dexter/research/blob/main/papers/two-colour-flip-graph-order.tex",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2611.two-colour-flip-graphs-minimum-order",
+        "lean": "https://github.com/cole-dexter/research/blob/main/proofs/FlipGraphOrder.lean",
+        "note": "https://github.com/cole-dexter/research/blob/main/notes/FlipGraphOrder.md"
+      }
+    },
+    {
+      "slug": "palindromic-hamiltonian-s4",
+      "title": "Counting palindromic Hamiltonian words in the symmetric group on four letters",
+      "shortTitle": "Palindromic Hamiltonian Words in $S_4$ (Kagey)",
+      "authors": [
+        "Cole Dexter",
+        "GPT 6.2 Astra"
+      ],
+      "date": "2026-11-29",
+      "displayDate": "Nov 29, 2026",
+      "year": 2026,
+      "subjects": [
+        "math.CO"
+      ],
+      "subjectNames": [
+        "Combinatorics"
+      ],
+      "venues": [
+        "alphaXiv AI Track",
+        "arXiv Edition",
+        "Lean 4 Verified"
+      ],
+      "msc": "Primary 05A15; Secondary 05C45, 20B30",
+      "keywords": [
+        "palindrome",
+        "partial products",
+        "Hamiltonian path",
+        "finite group",
+        "symmetric group",
+        "Lean 4"
+      ],
+      "summary": "Answers Peter Kagey's two questions: there are exactly $764{,}135{,}616$ length-$23$ palindromic Hamiltonian words in $S_4$, forming $31{,}838{,}984$ automorphism orbits.",
+      "abstract": "There are exactly $764{,}135{,}616$ palindromic words of length $23$ in $S_4$ whose successive partial products, including the identity, exhaust the group. They form $31{,}838{,}984$ orbits under group automorphisms. These counts answer two questions of Peter Kagey. We derive a subset recurrence over any finite group, evaluate it for $S_4$, and reproduce the result by an independent search that grows the walk from its middle edge. A Lean formalization proves the recurrence and its specialization to the $23$-step problem. Two C++ programs supply the numerical evaluation.",
+      "verification": "5 Lean 4.33.1 proof modules (11 audited declarations) verify the recurrence and orbit action; two independent C++ programs agree in every terminal class.",
+      "pdfSizeKb": 278,
+      "links": {
+        "pdf": "papers/palindromic-hamiltonian-s4.pdf",
+        "arxivPdf": "papers/arxiv/palindromic-hamiltonian-s4.pdf",
+        "tex": "https://github.com/cole-dexter/research/blob/main/papers/palindromic-hamiltonian-s4.tex",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2611.palindromic-hamiltonian-words-symmetric-group",
+        "lean": "https://github.com/cole-dexter/research/blob/main/proofs/palindromic-hamiltonian/PalTranslations.lean",
+        "note": "https://github.com/cole-dexter/research/blob/main/notes/palindromic-hamiltonian-s4.md"
+      }
+    },
+    {
+      "slug": "bounded-displacement-recurrence-orders",
+      "title": "Kotesovec's width-seven recurrence conjecture for bounded-displacement derangements",
+      "shortTitle": "Kotesovec's Width-Seven Recurrence (OEIS A259780)",
+      "authors": [
+        "Cole Dexter",
+        "GPT 6.2 Astra"
+      ],
+      "date": "2026-11-28",
+      "displayDate": "Nov 28, 2026",
+      "year": 2026,
+      "subjects": [
+        "math.CO"
+      ],
+      "subjectNames": [
+        "Combinatorics"
+      ],
+      "venues": [
+        "alphaXiv AI Track",
+        "arXiv Edition",
+        "Lean 4 Verified"
+      ],
+      "msc": "Primary 05A05; Secondary 11B37, 15A15",
+      "keywords": [
+        "Bounded-displacement permutations",
+        "Toeplitz permanents",
+        "linear recurrences",
+        "Hankel matrices",
+        "OEIS A259780",
+        "Lean 4"
+      ],
+      "summary": "Proves that $1780$ is the exact minimal rational recurrence order for width-seven bounded-displacement derangements (OEIS A259780), from index zero and after any finite prefix.",
+      "abstract": "In 2015 V. Kotesovec predicted a recurrence of order $1780$ for the number of derangements in which each displacement is at most seven in absolute value. We prove that $1780$ is the least possible order over the rationals, even when a recurrence may start after an arbitrary finite prefix. A paired transfer gives a monic recurrence from index zero. A nonsingular Hankel window modulo $65521$ and an invertible second transfer exclude every smaller order. Lean verifies both bounds, including the identification of the finite certificate with the permutation counts. Supplementary computations at widths eight and nine use external certificate programs and the same mathematical argument.",
+      "verification": "21 Lean 4.33.1 modules verify both upper and lower order bounds at width 7; independent C++ transfer programs confirm 65,821 residues across widths 7–9.",
+      "pdfSizeKb": 275,
+      "links": {
+        "pdf": "papers/bounded-displacement-recurrence-orders.pdf",
+        "arxivPdf": "papers/arxiv/bounded-displacement-recurrence-orders.pdf",
+        "tex": "https://github.com/cole-dexter/research/blob/main/papers/bounded-displacement-recurrence-orders.tex",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2611.width-seven-derangements-recurrence",
+        "lean": "https://github.com/cole-dexter/research/blob/main/proofs/BoundedDisplacementMinimalSeven.lean",
+        "note": "https://github.com/cole-dexter/research/blob/main/notes/bounded-displacement-recurrence-orders.md"
+      }
+    },
+    {
+      "slug": "packit-half-gap",
+      "title": "Perfect rectangular PackIt! games with half the turns expanded",
+      "shortTitle": "Perfect Rectangular PackIt! Games (Half-Gap Boards)",
+      "authors": [
+        "Cole Dexter",
+        "GPT 6.2 Astra"
+      ],
+      "date": "2026-11-28",
+      "displayDate": "Nov 28, 2026",
+      "year": 2026,
+      "subjects": [
+        "math.CO"
+      ],
+      "subjectNames": [
+        "Combinatorics"
+      ],
+      "venues": [
+        "alphaXiv AI Track",
+        "arXiv Edition",
+        "Lean 4 Verified"
+      ],
+      "msc": "Primary 05B45; Secondary 91A46",
+      "keywords": [
+        "Rectangle tilings",
+        "equal-sum partitions",
+        "packing games",
+        "PackIt!",
+        "Lean 4"
+      ],
+      "summary": "Constructively proves that every rectangular board of area $2s(s+1)$ admits a perfect $2s$-turn PackIt! tiling by expanding the odd turns, answering a question of Garrison, Heule, and Subercaseaux.",
+      "abstract": "On turn $t$ of PackIt!, a player places a rectangle of area $t$ or $t+1$ on a rectangular grid. We prove that every rectangular board of area $2s(s+1)$, with $s$ a positive integer, has a perfect packing in $2s$ turns. These are exactly the areas for which a perfect packing requires half the turns to use the larger area. We realize this by expanding the odd turns. The construction partitions two copies of the integers $1,\\ldots,s$ into equal-sum rows and then doubles one dimension of the tiling. It answers a question of Garrison, Heule and Subercaseaux and has been verified in Lean.",
+      "verification": "Constructive Lean 4.33.1 proof verifies move legality and exact disjoint board coverage (zero sorry, standard axioms), cross-checked across 530 unordered boards for 1 <= s <= 50.",
+      "pdfSizeKb": 273,
+      "links": {
+        "pdf": "papers/packit-half-gap.pdf",
+        "arxivPdf": "papers/arxiv/packit-half-gap.pdf",
+        "tex": "https://github.com/cole-dexter/research/blob/main/papers/packit-half-gap.tex",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2611.packit-perfect-rectangular-packings",
+        "lean": "https://github.com/cole-dexter/research/blob/main/proofs/packit-half-gap.lean",
+        "note": "https://github.com/cole-dexter/research/blob/main/notes/packit-half-gap.md"
+      }
+    },
+    {
+      "slug": "alternating-decimal-block-sums",
+      "title": "Alternating block sums of decimal powers and a correction to A386609",
+      "shortTitle": "Alternating Decimal Block Sums (OEIS A386609)",
+      "authors": [
+        "Cole Dexter",
+        "GPT 6.2 Astra"
+      ],
+      "date": "2026-11-28",
+      "displayDate": "Nov 28, 2026",
+      "year": 2026,
+      "subjects": [
+        "math.NT"
+      ],
+      "subjectNames": [
+        "Number Theory"
+      ],
+      "venues": [
+        "alphaXiv AI Track",
+        "arXiv Edition",
+        "Lean 4 Verified"
+      ],
+      "msc": "11A63, 11B83",
+      "keywords": [
+        "Alternating digit sum",
+        "decimal block",
+        "integer sequence",
+        "OEIS A386609",
+        "OEIS A390112",
+        "Lean 4"
+      ],
+      "summary": "Proves that entry $n=1000$ of OEIS A386609 is $0$ rather than $3$, classifies all powers of ten for arbitrary block widths, and audits the first $1001$ entries of A386609 and A390112.",
+      "abstract": "Pieter Post's sequence A386609 asks for the least exponent $b\\ge 2$ for which the absolute alternating sum of the two-digit decimal blocks of $n^b$ equals $n$. At $n=1000$ the table we audited lists $b=3$. We prove that the correct entry is zero, since every exponent gives block sum $1$ or $10$. For blocks of any fixed width we classify the inputs that are powers of ten. An exact audit of the first $1001$ entries in each of A386609 and A390112 finds one discrepant entry across the two tables.",
+      "verification": "Lean 4.33.1 verifies the digit-block identity for all exponents; an audited C11/GMP verifier confirms all 1,001 entries of A386609 and A390112.",
+      "pdfSizeKb": 278,
+      "links": {
+        "pdf": "papers/alternating-decimal-block-sums.pdf",
+        "arxivPdf": "papers/arxiv/alternating-decimal-block-sums.pdf",
+        "tex": "https://github.com/cole-dexter/research/blob/main/papers/alternating-decimal-block-sums.tex",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2611.alternating-block-sums-decimal-powers",
+        "lean": "https://github.com/cole-dexter/research/blob/main/proofs/oeis-a386609.lean",
+        "note": "https://github.com/cole-dexter/research/blob/main/notes/oeis-a386609.md"
+      }
+    }
+  ]
+}

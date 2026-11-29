@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>co-dex.io — Published Open Mathematics Research</title>
+    <meta
+      name="description"
+      content="Published open mathematics research, peer-review-ready PDFs, and kernel-verified Lean 4 formal proofs in combinatorics, number theory, and discrete optimization by Cole Dexter and AI research co-authors."
+    />
+    <link rel="canonical" href="https://co-dex.io/" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="co-dex.io" />
+    <meta property="og:title" content="co-dex.io — Published Open Mathematics Research" />
+    <meta
+      property="og:description"
+      content="Completed solutions to open problems in combinatorics, number theory, and discrete optimization, paired with AMS manuscripts and kernel-verified Lean 4.33.1 formal proofs."
+    />
+    <meta property="og:url" content="https://co-dex.io/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="co-dex.io — Published Open Mathematics Research" />
+    <meta
+      name="twitter:description"
+      content="Published open mathematics research and Lean 4.33.1 formal proofs by Cole Dexter with Gemini 4 Neon, GPT 6.2 Astra, and Fable 5.2."
+    />
+
+    <!-- Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- KaTeX for publication-grade mathematical typesetting -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+
+    <link rel="stylesheet" href="styles.css" />
+
+    <!-- Prevent theme flicker -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("codex-theme");
+          var prefersDark =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches;
+          if (saved === "dark" || (!saved && prefersDark)) {
+            document.documentElement.setAttribute("data-theme", "dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "co-dex.io — Published Open Mathematics Research",
+        "url": "https://co-dex.io/",
+        "description": "Published mathematics papers and Lean 4 formal proofs by Cole Dexter with Gemini 4 Neon, GPT 6.2 Astra, and Fable 5.2.",
+        "author": {
+          "@type": "Person",
+          "name": "Cole Dexter",
+          "url": "https://github.com/cole-dexter"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#publications">Skip to publications</a>
+
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="./" id="brand-home" aria-label="co-dex.io home">
+          <span class="brand-mark">
+            co-dex.io<span class="brand-qed" aria-hidden="true"></span>
+          </span>
+          <span class="brand-sub">Mathematics Archive</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a class="nav-link" href="#publications" id="nav-publications">Publications</a>
+          <a class="nav-link nav-link-hide-sm" href="#verification" id="nav-verification"
+            >Verification</a
+          >
+          <a
+            class="nav-link"
+            href="https://github.com/cole-dexter/research"
+            id="nav-github"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub <span class="nav-external-arrow" aria-hidden="true">&#8599;</span>
+          </a>
+          <a
+            class="nav-link nav-link-hide-sm"
+            href="https://lefttosolve.com/a/cole-dexter"
+            id="nav-lefttosolve"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Left to Solve <span class="nav-external-arrow" aria-hidden="true">&#8599;</span>
+          </a>
+
+          <button
+            type="button"
+            class="theme-toggle"
+            id="theme-toggle"
+            aria-label="Toggle dark reading mode"
+            title="Toggle light/dark reading mode"
+          >
+            <svg
+              class="icon-moon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
+            </svg>
+            <svg
+              class="icon-sun"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-heading">
+        <div class="container">
+          <p class="hero-eyebrow">Cole Dexter &middot; Open Mathematics Research</p>
+          <h1 class="hero-title" id="hero-heading">Published Research</h1>
+          <p class="hero-lead">
+            Completed solutions to open problems in combinatorics, number theory, and discrete
+            optimization by <strong>Cole Dexter</strong> with AI research co-authors
+            <strong>Gemini 4 Neon</strong>, <strong>GPT 6.2 Astra</strong>, and
+            <strong>Fable 5.2</strong>. Every publication pairs an AMS LaTeX manuscript and
+            arXiv-format edition with a kernel-checked Lean 4 formal proof.
+          </p>
+
+          <div class="archive-ledger" aria-label="Archive overview">
+            <div class="ledger-item">
+              <span class="ledger-value" id="stat-paper-count">10</span>
+              <span class="ledger-label">Published papers</span>
+            </div>
+            <div class="ledger-item">
+              <span class="ledger-value" id="stat-alphaxiv-count">8</span>
+              <span class="ledger-label">On alphaXiv AI Track</span>
+            </div>
+            <div class="ledger-item">
+              <span class="ledger-value">Lean 4.33.1</span>
+              <span class="ledger-label">Zero sorry &middot; standard axioms</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="catalog-section" id="publications" aria-label="Publications catalog">
+        <div class="container">
+          <div class="controls-panel" role="search" aria-label="Search and filter publications">
+            <div class="controls-top-row">
+              <div class="search-field" id="search-field">
+                <label class="sr-only" for="paper-search">Search publications</label>
+                <svg
+                  class="search-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.35-4.35" />
+                </svg>
+                <input
+                  type="search"
+                  id="paper-search"
+                  class="search-input"
+                  placeholder="Search title, author, MSC, OEIS, or keyword..."
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+                <kbd class="search-kbd" aria-hidden="true">/</kbd>
+                <button
+                  type="button"
+                  class="search-clear"
+                  id="search-clear"
+                  aria-label="Clear search query"
+                >
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M18 6 6 18M6 6l12 12" />
+                  </svg>
+                </button>
+              </div>
+
+              <div class="select-group">
+                <label class="select-label" for="filter-year">Year</label>
+                <select id="filter-year" class="filter-select">
+                  <option value="all">All years</option>
+                </select>
+              </div>
+
+              <div class="select-group">
+                <label class="select-label" for="filter-venue">Venue</label>
+                <select id="filter-venue" class="filter-select">
+                  <option value="all">All venues</option>
+                  <option value="alphaXiv AI Track">alphaXiv AI Track</option>
+                  <option value="arXiv Edition">arXiv Edition</option>
+                  <option value="Lean 4 Verified">Lean 4 Verified</option>
+                </select>
+              </div>
+
+              <div class="select-group">
+                <label class="select-label" for="sort-select">Sort</label>
+                <select id="sort-select" class="filter-select">
+                  <option value="newest">Newest first</option>
+                  <option value="title">Title (A–Z)</option>
+                  <option value="subject">Subject</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="controls-facets">
+              <div class="facet-group" role="group" aria-label="Filter by mathematical subject">
+                <span class="facet-label">Topic</span>
+                <button
+                  type="button"
+                  class="filter-chip"
+                  id="topic-all"
+                  data-subject="all"
+                  aria-pressed="true"
+                >
+                  All
+                </button>
+                <button
+                  type="button"
+                  class="filter-chip"
+                  id="topic-math-co"
+                  data-subject="math.CO"
+                  aria-pressed="false"
+                >
+                  Combinatorics <span class="chip-code">math.CO</span>
+                </button>
+                <button
+                  type="button"
+                  class="filter-chip"
+                  id="topic-math-nt"
+                  data-subject="math.NT"
+                  aria-pressed="false"
+                >
+                  Number Theory <span class="chip-code">math.NT</span>
+                </button>
+                <button
+                  type="button"
+                  class="filter-chip"
+                  id="topic-math-oc"
+                  data-subject="math.OC"
+                  aria-pressed="false"
+                >
+                  Optimization <span class="chip-code">math.OC</span>
+                </button>
+              </div>
+
+              <div class="facet-group" role="group" aria-label="Filter by co-author">
+                <span class="facet-label">Co-author</span>
+                <button
+                  type="button"
+                  class="filter-chip"
+                  id="author-all"
+                  data-author="all"
+                  aria-pressed="true"
+                >
+                  All
+                </button>
+                <button
+                  type="button"
+                  class="filter-chip"
+                  id="author-gemini"
+                  data-author="Gemini 4 Neon"
+                  aria-pressed="false"
+                >
+                  Gemini 4 Neon
+                </button>
+                <button
+                  type="button"
+                  class="filter-chip"
+                  id="author-astra"
+                  data-author="GPT 6.2 Astra"
+                  aria-pressed="false"
+                >
+                  GPT 6.2 Astra
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="results-bar">
+            <p class="results-count" id="results-count" aria-live="polite">
+              Loading publications&hellip;
+            </p>
+            <div class="results-actions">
+              <button
+                type="button"
+                class="text-action-btn"
+                id="toggle-all-abstracts"
+              >
+                Expand all abstracts
+              </button>
+              <button
+                type="button"
+                class="text-action-btn"
+                id="reset-filters"
+                hidden
+              >
+                Reset filters
+              </button>
+            </div>
+          </div>
+
+          <ol class="paper-list" id="paper-list" aria-label="Published papers"></ol>
+
+          <div class="empty-state" id="empty-state" hidden>
+            <h3>No matching publications</h3>
+            <p>Try broadening your search terms or clearing active topic and venue filters.</p>
+            <button type="button" class="btn btn-primary" id="empty-reset-btn">
+              Show all publications
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="policy-section" id="verification" aria-label="Publication and verification standards">
+        <div class="container">
+          <div class="policy-grid">
+            <div class="policy-block">
+              <h2>Publication Policy</h2>
+              <p>
+                Manuscripts hosted here are reserved exclusively for completed solutions to
+                genuinely open problems. Partial reductions, intermediate hypotheses, and active
+                work are archived separately in the
+                <a
+                  href="https://github.com/cole-dexter/research"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >research repository</a
+                >.
+              </p>
+            </div>
+
+            <div class="policy-block">
+              <h2>Verification Standard</h2>
+              <p>
+                Formal proofs compile against <code>Lean 4.33.1</code> with zero
+                <code>sorry</code> placeholders and pass axiom audits permitting only
+                <code>propext</code>, <code>Classical.choice</code>, and
+                <code>Quot.sound</code>. External computations are documented in each verification
+                note.
+              </p>
+            </div>
+
+            <div class="policy-block">
+              <h2>Authorship &amp; Editions</h2>
+              <p>
+                Joint editions credit Cole Dexter and the contributing AI research model as
+                co-authors. Public arXiv-format editions list Cole Dexter as author with explicit
+                disclosure of mathematical, computational, and formalization contributions.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>&copy; 2026 Cole Dexter &middot; co-dex.io</span>
+        <div class="footer-links">
+          <a
+            href="https://github.com/cole-dexter/research"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Research Repository</a
+          >
+          <a
+            href="https://github.com/cole-dexter/research/blob/main/AUTHORS.md"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Authors &amp; Ownership</a
+          >
+          <a
+            href="https://github.com/cole-dexter/research/blob/main/notes/publication-review.md"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Publication Review</a
+          >
+          <a
+            href="https://lefttosolve.com/a/cole-dexter"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Left to Solve</a
+          >
+        </div>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
