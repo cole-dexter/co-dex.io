@@ -67,13 +67,22 @@ async function init() {
   }
 }
 
+function syncThemeColor() {
+  const dark = document.documentElement.getAttribute("data-theme") === "dark";
+  document
+    .querySelectorAll('meta[name="theme-color"]')
+    .forEach((m) => m.setAttribute("content", dark ? "#000000" : "#ffffff"));
+}
+
 document.getElementById("theme-toggle").addEventListener("click", () => {
   const root = document.documentElement;
   const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
   root.setAttribute("data-theme", next);
+  syncThemeColor();
   try {
     localStorage.setItem("codex-theme", next);
   } catch {}
 });
 
+syncThemeColor();
 init();
