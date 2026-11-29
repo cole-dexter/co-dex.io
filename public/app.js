@@ -107,7 +107,7 @@ function renderMath(root) {
 function populateDynamicFilters(papers) {
   const years = Array.from(new Set(papers.map((p) => p.year))).sort((a, b) => b - a);
   els.yearSelect.innerHTML =
-    '<option value="all">All years</option>' +
+    '<option value="all">all</option>' +
     years.map((y) => `<option value="${y}">${y}</option>`).join("");
 
   if (els.statPaperCount) {
@@ -254,7 +254,7 @@ function renderPaperCard(paper, isHighlighted) {
     ? `<span class="tag tag-venue">alphaXiv AI Track</span>`
     : `<span class="tag tag-venue">arXiv Edition</span>`;
 
-  const verifiedTag = `<span class="tag tag-verified"><span class="tag-dot" aria-hidden="true"></span>Lean 4</span>`;
+  const verifiedTag = `<span class="tag tag-verified">lean4 ✓</span>`;
 
   const keywordButtons = paper.keywords
     .map(
@@ -269,7 +269,7 @@ function renderPaperCard(paper, isHighlighted) {
     ? `<a class="btn" href="${escapeHtml(
         paper.links.alphaxiv
       )}" target="_blank" rel="noopener noreferrer">
-        alphaXiv <span aria-hidden="true">&#8599;</span>
+        alphaxiv&#8599;
       </a>`
     : "";
 
@@ -334,14 +334,14 @@ function renderPaperCard(paper, isHighlighted) {
           ${isBibOpen ? "" : "hidden"}
         >
           <div class="bibtex-header">
-            <span>BibTeX citation</span>
+            <span>cite.bib</span>
             <button
               type="button"
               class="text-action-btn"
               data-action="copy-bibtex"
               data-slug="${escapeHtml(paper.slug)}"
             >
-              Copy BibTeX
+              [copy]
             </button>
           </div>
           <pre class="bibtex-pre"><code>${escapeHtml(bibtex)}</code></pre>
@@ -360,7 +360,7 @@ function renderPaperCard(paper, isHighlighted) {
                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
                 <polyline points="14 2 14 8 20 8"/>
               </svg>
-              PDF <span class="btn-size">${paper.pdfSizeKb} KB</span>
+              pdf <span class="btn-size">${paper.pdfSizeKb} KB</span>
             </a>
 
             <a
@@ -369,7 +369,7 @@ function renderPaperCard(paper, isHighlighted) {
               target="_blank"
               rel="noopener noreferrer"
             >
-              arXiv PDF
+              arxiv-pdf
             </a>
 
             ${alphaxivLink}
@@ -380,7 +380,7 @@ function renderPaperCard(paper, isHighlighted) {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Lean 4
+              lean
             </a>
 
             <a
@@ -389,7 +389,7 @@ function renderPaperCard(paper, isHighlighted) {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Note
+              note
             </a>
           </div>
 
@@ -402,7 +402,7 @@ function renderPaperCard(paper, isHighlighted) {
               aria-expanded="${isExpanded}"
               aria-controls="details-${escapeHtml(paper.slug)}"
             >
-              ${isExpanded ? "Hide abstract" : "Abstract"}
+              ${isExpanded ? "[- abstract]" : "[+ abstract]"}
             </button>
 
             <button
@@ -413,7 +413,7 @@ function renderPaperCard(paper, isHighlighted) {
               aria-expanded="${isBibOpen}"
               aria-controls="bibtex-${escapeHtml(paper.slug)}"
             >
-              Cite
+              [cite]
             </button>
           </div>
         </div>
@@ -431,16 +431,16 @@ function render() {
   const activeHash = window.location.hash.replace(/^#/, "");
 
   if (items.length === total) {
-    els.resultsCount.innerHTML = `Showing <strong>${total}</strong> published papers`;
+    els.resultsCount.innerHTML = `${total} papers`.replace(/^(\d+)/, "<strong>$1</strong>");
   } else {
-    els.resultsCount.innerHTML = `Showing <strong>${items.length}</strong> of ${total} published papers`;
+    els.resultsCount.innerHTML = `<strong>${items.length}</strong>/${total} papers matched`;
   }
 
   const allVisibleExpanded =
     items.length > 0 && items.every((p) => state.expanded.has(p.slug));
   els.toggleAllBtn.textContent = allVisibleExpanded
-    ? "Collapse all abstracts"
-    : "Expand all abstracts";
+    ? "[collapse all]"
+    : "[expand all]";
   els.toggleAllBtn.hidden = items.length === 0;
 
   if (items.length === 0) {
@@ -556,7 +556,7 @@ function bindEvents() {
       const text = buildBibtex(paper);
       try {
         await navigator.clipboard.writeText(text);
-        showToast("BibTeX copied to clipboard");
+        showToast("copied: cite.bib");
       } catch {
         // Fallback selection copy
         const ta = document.createElement("textarea");
@@ -567,7 +567,7 @@ function bindEvents() {
         ta.select();
         document.execCommand("copy");
         ta.remove();
-        showToast("BibTeX copied to clipboard");
+        showToast("copied: cite.bib");
       }
     }
   });

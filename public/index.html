@@ -27,15 +27,15 @@
       content="Published open mathematics research and Lean 4.33.1 formal proofs by Cole Dexter with Gemini 4 Neon, GPT 6.2 Astra, and Fable 5.2."
     />
 
-    <!-- Typography -->
+    <!-- Monospace Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
 
-    <!-- KaTeX for publication-grade mathematical typesetting -->
+    <!-- KaTeX for mathematical typesetting -->
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css"
@@ -94,16 +94,15 @@
     <header class="site-header" id="site-header">
       <div class="container header-inner">
         <a class="brand" href="./" id="brand-home" aria-label="co-dex.io home">
-          <span class="brand-mark">
-            co-dex.io<span class="brand-qed" aria-hidden="true"></span>
-          </span>
-          <span class="brand-sub">Mathematics Archive</span>
+          <span class="brand-prompt" aria-hidden="true">$</span>
+          <span class="brand-mark">co-dex.io</span>
+          <span class="brand-cursor" aria-hidden="true"></span>
         </a>
 
         <nav class="site-nav" aria-label="Primary navigation">
-          <a class="nav-link" href="#publications" id="nav-publications">Publications</a>
+          <a class="nav-link" href="#publications" id="nav-publications">papers</a>
           <a class="nav-link nav-link-hide-sm" href="#verification" id="nav-verification"
-            >Verification</a
+            >policy</a
           >
           <a
             class="nav-link"
@@ -112,7 +111,7 @@
             target="_blank"
             rel="noopener noreferrer"
           >
-            GitHub <span class="nav-external-arrow" aria-hidden="true">&#8599;</span>
+            github&#8599;
           </a>
           <a
             class="nav-link nav-link-hide-sm"
@@ -121,41 +120,18 @@
             target="_blank"
             rel="noopener noreferrer"
           >
-            Left to Solve <span class="nav-external-arrow" aria-hidden="true">&#8599;</span>
+            left-to-solve&#8599;
           </a>
 
           <button
             type="button"
             class="theme-toggle"
             id="theme-toggle"
-            aria-label="Toggle dark reading mode"
-            title="Toggle light/dark reading mode"
+            aria-label="Toggle light and OLED dark mode"
+            title="Toggle light / OLED dark mode"
           >
-            <svg
-              class="icon-moon"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
-            </svg>
-            <svg
-              class="icon-sun"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <circle cx="12" cy="12" r="4" />
-              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-            </svg>
+            <span class="theme-label-dark">dark</span>
+            <span class="theme-label-light">light</span>
           </button>
         </nav>
       </div>
@@ -164,29 +140,21 @@
     <main>
       <section class="hero" aria-labelledby="hero-heading">
         <div class="container">
-          <p class="hero-eyebrow">Cole Dexter &middot; Open Mathematics Research</p>
+          <p class="hero-eyebrow">cole-dexter / open-mathematics-research</p>
           <h1 class="hero-title" id="hero-heading">Published Research</h1>
           <p class="hero-lead">
             Completed solutions to open problems in combinatorics, number theory, and discrete
-            optimization by <strong>Cole Dexter</strong> with AI research co-authors
+            optimization by <strong>Cole Dexter</strong> with AI co-authors
             <strong>Gemini 4 Neon</strong>, <strong>GPT 6.2 Astra</strong>, and
-            <strong>Fable 5.2</strong>. Every publication pairs an AMS LaTeX manuscript and
-            arXiv-format edition with a kernel-checked Lean 4 formal proof.
+            <strong>Fable 5.2</strong>. Each entry pairs a joint PDF, arXiv-format PDF, and
+            kernel-checked Lean 4 proof.
           </p>
 
           <div class="archive-ledger" aria-label="Archive overview">
-            <div class="ledger-item">
-              <span class="ledger-value" id="stat-paper-count">10</span>
-              <span class="ledger-label">Published papers</span>
-            </div>
-            <div class="ledger-item">
-              <span class="ledger-value" id="stat-alphaxiv-count">8</span>
-              <span class="ledger-label">On alphaXiv AI Track</span>
-            </div>
-            <div class="ledger-item">
-              <span class="ledger-value">Lean 4.33.1</span>
-              <span class="ledger-label">Zero sorry &middot; standard axioms</span>
-            </div>
+            <span>papers:<strong id="stat-paper-count">10</strong></span>
+            <span>alphaxiv:<strong id="stat-alphaxiv-count">8</strong></span>
+            <span>lean:<strong>4.33.1</strong></span>
+            <span>sorry:<strong>0</strong></span>
           </div>
         </div>
       </section>
@@ -197,24 +165,12 @@
             <div class="controls-top-row">
               <div class="search-field" id="search-field">
                 <label class="sr-only" for="paper-search">Search publications</label>
-                <svg
-                  class="search-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <circle cx="11" cy="11" r="8" />
-                  <path d="m21 21-4.35-4.35" />
-                </svg>
+                <span class="search-prompt" aria-hidden="true">&gt;</span>
                 <input
                   type="search"
                   id="paper-search"
                   class="search-input"
-                  placeholder="Search title, author, MSC, OEIS, or keyword..."
+                  placeholder="search title, author, msc, oeis, keyword..."
                   autocomplete="off"
                   spellcheck="false"
                 />
@@ -225,33 +181,21 @@
                   id="search-clear"
                   aria-label="Clear search query"
                 >
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M18 6 6 18M6 6l12 12" />
-                  </svg>
+                  &times;
                 </button>
               </div>
 
               <div class="select-group">
-                <label class="select-label" for="filter-year">Year</label>
+                <label class="select-label" for="filter-year">year</label>
                 <select id="filter-year" class="filter-select">
-                  <option value="all">All years</option>
+                  <option value="all">all</option>
                 </select>
               </div>
 
               <div class="select-group">
-                <label class="select-label" for="filter-venue">Venue</label>
+                <label class="select-label" for="filter-venue">venue</label>
                 <select id="filter-venue" class="filter-select">
-                  <option value="all">All venues</option>
+                  <option value="all">all</option>
                   <option value="alphaXiv AI Track">alphaXiv AI Track</option>
                   <option value="arXiv Edition">arXiv Edition</option>
                   <option value="Lean 4 Verified">Lean 4 Verified</option>
@@ -259,18 +203,18 @@
               </div>
 
               <div class="select-group">
-                <label class="select-label" for="sort-select">Sort</label>
+                <label class="select-label" for="sort-select">sort</label>
                 <select id="sort-select" class="filter-select">
-                  <option value="newest">Newest first</option>
-                  <option value="title">Title (A–Z)</option>
-                  <option value="subject">Subject</option>
+                  <option value="newest">newest</option>
+                  <option value="title">title (a-z)</option>
+                  <option value="subject">subject</option>
                 </select>
               </div>
             </div>
 
             <div class="controls-facets">
               <div class="facet-group" role="group" aria-label="Filter by mathematical subject">
-                <span class="facet-label">Topic</span>
+                <span class="facet-label">topic:</span>
                 <button
                   type="button"
                   class="filter-chip"
@@ -278,7 +222,7 @@
                   data-subject="all"
                   aria-pressed="true"
                 >
-                  All
+                  all
                 </button>
                 <button
                   type="button"
@@ -287,7 +231,7 @@
                   data-subject="math.CO"
                   aria-pressed="false"
                 >
-                  Combinatorics <span class="chip-code">math.CO</span>
+                  math.CO
                 </button>
                 <button
                   type="button"
@@ -296,7 +240,7 @@
                   data-subject="math.NT"
                   aria-pressed="false"
                 >
-                  Number Theory <span class="chip-code">math.NT</span>
+                  math.NT
                 </button>
                 <button
                   type="button"
@@ -305,12 +249,12 @@
                   data-subject="math.OC"
                   aria-pressed="false"
                 >
-                  Optimization <span class="chip-code">math.OC</span>
+                  math.OC
                 </button>
               </div>
 
               <div class="facet-group" role="group" aria-label="Filter by co-author">
-                <span class="facet-label">Co-author</span>
+                <span class="facet-label">co-author:</span>
                 <button
                   type="button"
                   class="filter-chip"
@@ -318,7 +262,7 @@
                   data-author="all"
                   aria-pressed="true"
                 >
-                  All
+                  all
                 </button>
                 <button
                   type="button"
@@ -344,7 +288,7 @@
 
           <div class="results-bar">
             <p class="results-count" id="results-count" aria-live="polite">
-              Loading publications&hellip;
+              loading catalog...
             </p>
             <div class="results-actions">
               <button
@@ -352,7 +296,7 @@
                 class="text-action-btn"
                 id="toggle-all-abstracts"
               >
-                Expand all abstracts
+                [expand all]
               </button>
               <button
                 type="button"
@@ -360,7 +304,7 @@
                 id="reset-filters"
                 hidden
               >
-                Reset filters
+                [reset]
               </button>
             </div>
           </div>
@@ -368,10 +312,10 @@
           <ol class="paper-list" id="paper-list" aria-label="Published papers"></ol>
 
           <div class="empty-state" id="empty-state" hidden>
-            <h3>No matching publications</h3>
-            <p>Try broadening your search terms or clearing active topic and venue filters.</p>
+            <h3>no matching publications</h3>
+            <p>broaden the search query or clear active filters.</p>
             <button type="button" class="btn btn-primary" id="empty-reset-btn">
-              Show all publications
+              show all
             </button>
           </div>
         </div>
@@ -381,37 +325,33 @@
         <div class="container">
           <div class="policy-grid">
             <div class="policy-block">
-              <h2>Publication Policy</h2>
+              <h2>01 / publication policy</h2>
               <p>
-                Manuscripts hosted here are reserved exclusively for completed solutions to
-                genuinely open problems. Partial reductions, intermediate hypotheses, and active
-                work are archived separately in the
+                Hosted manuscripts are exclusively completed solutions to open problems. Partial
+                reductions and active work remain in
                 <a
                   href="https://github.com/cole-dexter/research"
                   target="_blank"
                   rel="noopener noreferrer"
-                  >research repository</a
+                  >cole-dexter/research</a
                 >.
               </p>
             </div>
 
             <div class="policy-block">
-              <h2>Verification Standard</h2>
+              <h2>02 / verification</h2>
               <p>
-                Formal proofs compile against <code>Lean 4.33.1</code> with zero
-                <code>sorry</code> placeholders and pass axiom audits permitting only
-                <code>propext</code>, <code>Classical.choice</code>, and
-                <code>Quot.sound</code>. External computations are documented in each verification
-                note.
+                Proofs compile against <code>Lean 4.33.1</code> with zero <code>sorry</code>s and
+                only standard axioms: <code>propext</code>, <code>Classical.choice</code>,
+                <code>Quot.sound</code>.
               </p>
             </div>
 
             <div class="policy-block">
-              <h2>Authorship &amp; Editions</h2>
+              <h2>03 / authorship</h2>
               <p>
-                Joint editions credit Cole Dexter and the contributing AI research model as
-                co-authors. Public arXiv-format editions list Cole Dexter as author with explicit
-                disclosure of mathematical, computational, and formalization contributions.
+                Joint PDFs list Cole Dexter and the AI co-author. Public arXiv editions list Cole
+                Dexter as author with explicit AI contribution disclosures.
               </p>
             </div>
           </div>
@@ -427,25 +367,25 @@
             href="https://github.com/cole-dexter/research"
             target="_blank"
             rel="noopener noreferrer"
-            >Research Repository</a
+            >research</a
           >
           <a
             href="https://github.com/cole-dexter/research/blob/main/AUTHORS.md"
             target="_blank"
             rel="noopener noreferrer"
-            >Authors &amp; Ownership</a
+            >authors</a
           >
           <a
             href="https://github.com/cole-dexter/research/blob/main/notes/publication-review.md"
             target="_blank"
             rel="noopener noreferrer"
-            >Publication Review</a
+            >review</a
           >
           <a
             href="https://lefttosolve.com/a/cole-dexter"
             target="_blank"
             rel="noopener noreferrer"
-            >Left to Solve</a
+            >left-to-solve</a
           >
         </div>
       </div>
