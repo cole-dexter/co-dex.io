@@ -1,7 +1,6 @@
 /* co-dex.io — minimal black/white portfolio
    Light: #fff / #000. Dark: true OLED #000 / #fff.
-   Everything is sized in rem, and the root font size scales fluidly with the
-   viewport, so the whole layout grows proportionally from phones up to 4K. */
+   Fixed 14px text and a fixed-width column on every screen size. */
 
 :root {
   color-scheme: light;
@@ -24,8 +23,7 @@
 }
 
 html {
-  /* 14px on phones → 15px at 1280 → ~17px at 1920 → ~20px at 2560 → 24px cap at 4K (100% scaling) */
-  font-size: clamp(14px, 0.42vw + 9.6px, 24px);
+  font-size: 14px;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   background: var(--bg);
@@ -56,11 +54,10 @@ a {
 }
 
 .page {
-  /* ~78 characters of readable measure at every size */
-  max-width: 48rem;
+  max-width: 720px;
   margin: 0 auto;
-  padding-top: clamp(1.75rem, 6vh, 5rem);
-  padding-bottom: clamp(3rem, 10vh, 7rem);
+  padding-top: 3rem;
+  padding-bottom: 4rem;
   padding-left: max(1.25rem, env(safe-area-inset-left));
   padding-right: max(1.25rem, env(safe-area-inset-right));
 }
@@ -71,7 +68,7 @@ a {
   align-items: baseline;
   justify-content: space-between;
   gap: 0.5rem 1rem;
-  margin-bottom: clamp(2rem, 6vh, 3.5rem);
+  margin-bottom: 3rem;
 }
 
 .name {
