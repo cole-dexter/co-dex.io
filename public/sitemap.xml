@@ -2,18 +2,118 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://co-dex.io/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://co-dex.io/papers/pain-odd-powers.pdf</loc>
-    <lastmod>2026-11-29</lastmod>
+    <loc>https://co-dex.io/papers/oeis-a186564.pdf</loc>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://co-dex.io/papers/meng-cube-free.pdf</loc>
-    <lastmod>2026-11-29</lastmod>
+    <loc>https://co-dex.io/papers/disk-tiling-generating-function.pdf</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://co-dex.io/papers/uniqueness-tetration-equation.pdf</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://co-dex.io/papers/oeis-a300859.pdf</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://co-dex.io/papers/kimberling-upper-approximants.pdf</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://co-dex.io/papers/powerful-residue-classes.pdf</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://co-dex.io/papers/tableau-row-growth.pdf</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://co-dex.io/papers/pain-odd-powers.pdf</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://co-dex.io/papers/fibonacci-bisection-prefixes.pdf</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://co-dex.io/papers/five-factor-records.pdf</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://co-dex.io/papers/anomalous-cancellation-base-fourteen.pdf</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://co-dex.io/papers/oeis-a145053.pdf</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://co-dex.io/papers/alternating-fibonacci-lucas-lengths.pdf</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://co-dex.io/papers/greedy-coprime-omega-permutation.pdf</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://co-dex.io/papers/mo-456138.pdf</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://co-dex.io/papers/farey-grid-coincidences.pdf</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://co-dex.io/papers/subgroups-of-prime-nondivisors.pdf</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://co-dex.io/papers/corner-toothpick-equality.pdf</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://co-dex.io/papers/divisor-fibonacci-growth.pdf</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://co-dex.io/papers/prime-square-sum-transform.pdf</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://co-dex.io/papers/oeis-a378980.pdf</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://co-dex.io/papers/palindromic-hamiltonian-s4.pdf</loc>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -37,11 +137,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://co-dex.io/papers/palindromic-hamiltonian-s4.pdf</loc>
-    <lastmod>2026-11-29</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://co-dex.io/papers/bounded-displacement-recurrence-orders.pdf</loc>
     <lastmod>2026-11-28</lastmod>
     <priority>0.8</priority>
@@ -54,6 +149,11 @@
   <url>
     <loc>https://co-dex.io/papers/alternating-decimal-block-sums.pdf</loc>
     <lastmod>2026-11-28</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://co-dex.io/papers/meng-cube-free.pdf</loc>
+    <lastmod>2026-11-29</lastmod>
     <priority>0.8</priority>
   </url>
 </urlset>

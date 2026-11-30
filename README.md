@@ -1,12 +1,12 @@
 # co-dex.io
 
-Published open mathematics research archive for [Cole Dexter](https://github.com/cole-dexter) and AI research co-authors (**Gemini 4 Neon**, **GPT 6.2 Astra**, and **Fable 5.2**), mirrored from [`cole-dexter/research`](https://github.com/cole-dexter/research).
+Mathematics papers by [Cole Dexter](https://github.com/cole-dexter) and the AI co-authors credited on each joint manuscript, mirrored from [`cole-dexter/research`](https://github.com/cole-dexter/research).
 
 ## Features
 
-- **Searchable & filterable publications catalog** — instant search across titles, abstracts, authors, MSC 2020 classifications, OEIS references, and keywords, with facets for topic (`math.CO`, `math.NT`, `math.OC`), venue (`alphaXiv AI Track`, `arXiv Edition`, `Lean 4 Verified`), year, and co-author.
-- **Direct edge-hosted PDFs** — serves both Joint PDFs (`/papers/<slug>.pdf`) and arXiv-format PDFs (`/papers/arxiv/<slug>.pdf`) inline via Cloudflare Pages, alongside direct links to alphaXiv records, Lean 4.33.1 proofs, and verification notes.
-- **KaTeX mathematical typesetting** & one-click **BibTeX** citation export, URL-synced filter state (`?subject=math.NT`), paper deep-links (`#<slug>`), and light/dark reading modes.
+- A chronological list with paper titles, joint co-authors, mathematical subjects, and links to proof sources. Preprints link to their alphaXiv records. Repository manuscripts link to their research notes.
+- Joint PDFs are served at `/papers/<slug>.pdf`. The published PDF link opens the public edition at `/papers/arxiv/<slug>.pdf`, or its archived release when a newer repository edition exists.
+- KaTeX mathematical typesetting, paper deep-links (`#<slug>`), and light/dark reading modes.
 - **Zero-build static deployment** — pure HTML, CSS, ES Modules, and JSON in `public/`.
 
 ## Repository Layout
@@ -15,7 +15,7 @@ Published open mathematics research archive for [Cole Dexter](https://github.com
 public/
   index.html            # Main publications catalog
   styles.css            # Archival editorial stylesheet (light/dark + print)
-  app.js                # Search, filtering, KaTeX rendering, BibTeX copy
+  app.js                # Publication list, KaTeX rendering, theme switch
   data/papers.json      # Structured metadata for all published papers
   papers/*.pdf          # Joint research PDFs
   papers/arxiv/*.pdf    # arXiv-format PDFs
@@ -47,7 +47,7 @@ When new completed papers are published in `cole-dexter/research`:
 python3 scripts/sync-from-research.py
 ```
 
-This copies the latest PDFs into `public/papers/` and `public/papers/arxiv/`, refreshes `pdfSizeKb`, and prints any new paper slugs to add to `public/data/papers.json`.
+This copies the joint, public, and archived alphaXiv PDFs, refreshes `pdfSizeKb`, and prints any new paper slugs. Add each new record to `public/data/papers.json` and its joint PDF to `public/sitemap.xml`. If the published copy differs from the current public edition, set `links.publishedPdf` to the archived release.
 
 ## Local Preview
 
