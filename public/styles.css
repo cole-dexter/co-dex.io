@@ -86,6 +86,10 @@ a {
   color: var(--muted);
 }
 
+.nav-sep {
+  user-select: none;
+}
+
 .theme-toggle {
   padding: 0;
   border: 0;
