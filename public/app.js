@@ -64,6 +64,10 @@ async function init() {
     papers.sort((a, b) => b.date.localeCompare(a.date));
     list.innerHTML = papers.map(renderItem).join("");
     renderMath();
+    if (window.location.hash) {
+      const paper = document.getElementById(window.location.hash.slice(1));
+      if (paper && list.contains(paper)) paper.scrollIntoView();
+    }
     window.addEventListener("load", renderMath);
   } catch (err) {
     console.error(err);
