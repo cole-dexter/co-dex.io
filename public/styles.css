@@ -8,6 +8,7 @@
   --ink: #000000;
   --muted: #6b6b6b;
   --rule: #e2e2e2;
+  --highlight: #fff0a3;
 }
 
 [data-theme="dark"] {
@@ -16,6 +17,7 @@
   --ink: #ffffff;
   --muted: #8f8f8f;
   --rule: #1f1f1f;
+  --highlight: #554522;
 }
 
 * {
@@ -134,6 +136,14 @@ a {
   overflow-wrap: break-word;
 }
 
+.work-title mark {
+  color: inherit;
+  background-color: var(--highlight);
+  padding: 0.06em 0.18em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
 .work-meta {
   color: var(--muted);
   overflow-wrap: break-word;
@@ -208,6 +218,7 @@ a {
     --ink: #000000;
     --muted: #555555;
     --rule: #cccccc;
+    --highlight: #fff0a3;
   }
 
   html {

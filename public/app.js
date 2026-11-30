@@ -19,10 +19,17 @@ function link(href, label) {
 
 function renderItem(p) {
   const coauthors = p.authors.filter((a) => a !== "Cole Dexter");
+  const title = esc(p.title);
+  const titleContent = p.featured ? `<mark>${title}</mark>` : title;
+  const description = p.featured ? ' aria-describedby="featured-description"' : "";
   const links = [
-    link(p.links.pdf, "pdf"),
-    p.links.alphaxiv && link(p.links.alphaxiv, "alphaxiv"),
+    link(p.links.pdf, "joint pdf"),
+    p.links.alphaxiv && link(p.links.publishedPdf || p.links.arxivPdf, "published pdf"),
+    p.links.alphaxiv
+      ? link(p.links.alphaxiv, "alphaxiv")
+      : p.links.note && link(p.links.note, "repository manuscript"),
     p.links.lean && link(p.links.lean, "lean"),
+    ...(p.links.leanAdditional || []).map((url, index) => link(url, `lean ${index + 2}`)),
   ].filter(Boolean);
 
   const meta = [
@@ -36,7 +43,7 @@ function renderItem(p) {
     <li class="work" id="${esc(p.slug)}">
       <span class="work-date">${y}-${m}</span>
       <div>
-        <a class="work-title" href="${esc(p.links.pdf)}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a>
+        <a class="work-title" href="${esc(p.links.pdf)}" target="_blank" rel="noopener noreferrer"${description}>${titleContent}</a>
         <div class="work-meta">${meta.join(" · ")}</div>
       </div>
     </li>`;

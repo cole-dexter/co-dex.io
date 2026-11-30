@@ -9,19 +9,331 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "updatedAt": "2026-11-29"
+    "updatedAt": "2026-11-30"
   },
   "papers": [
     {
+      "slug": "oeis-a186564",
+      "title": "Ternary arrays of width seven with commuting adjacent subblocks",
+      "shortTitle": "Ternary arrays with commuting subblocks",
+      "authors": [
+        "Cole Dexter",
+        "Opus 5.5"
+      ],
+      "date": "2026-11-30",
+      "displayDate": "Nov 30, 2026",
+      "year": 2026,
+      "manuscriptDate": "November 2026",
+      "subjects": [
+        "math.CO"
+      ],
+      "subjectNames": [
+        "Combinatorics"
+      ],
+      "venues": [
+        "alphaXiv AI Track",
+        "arXiv-format PDF",
+        "Lean 4 Verified"
+      ],
+      "msc": "Primary 05A15; Secondary 05C30",
+      "keywords": [
+        "transfer matrix",
+        "commuting matrices",
+        "integer arrays",
+        "rational generating functions"
+      ],
+      "summary": "A transfer calculation gives the generating function and order-seven recurrence for ternary arrays of width seven with commuting adjacent subblocks. The order is minimal and the recurrence starts at index 14.",
+      "abstract": "We count ternary arrays of width seven in which each $3\\times3$ subblock commutes with its horizontal and vertical neighbors. We prove the order-seven recurrence recorded by R. H. Hardin and the rational generating function conjectured by Colin Barker. There are $12\\,122$ possible initial three-row strips and $2617$ compatible ordered pairs. A componentwise identity for their extension counts propagates under the transfer matrix. The recurrence starts at the sharp index $14$, and its order is minimal over the rationals.",
+      "verification": "Lean verifies the recurrence from index 14 and the generating function from the array predicate. The paper proves minimality over the rationals and checks failure at index 13.",
+      "pdfSizeKb": 283,
+      "links": {
+        "pdf": "papers/oeis-a186564.pdf",
+        "arxivPdf": "papers/arxiv/oeis-a186564.pdf",
+        "tex": "https://github.com/cole-dexter/research/blob/main/papers/oeis-a186564.tex",
+        "arxivTex": "https://github.com/cole-dexter/research/blob/main/papers/arxiv/oeis-a186564.tex",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2611.ternary-width-seven-commuting-subblocks",
+        "lean": "https://github.com/cole-dexter/open-math-agents/blob/b64b895bdf78d6ec7ec3b72d83945e97a162ae60/proofs/oeis-a186564.lean",
+        "note": "https://github.com/cole-dexter/research/blob/main/papers/oeis-a186564.md"
+      }
+    },
+    {
+      "slug": "disk-tiling-generating-function",
+      "title": "A corrected quasipolynomial and a generating function for monohedral disk tilings",
+      "shortTitle": "A generating function for monohedral disk tilings",
+      "authors": [
+        "Cole Dexter",
+        "Opus 5.5"
+      ],
+      "date": "2026-11-30",
+      "displayDate": "Nov 30, 2026",
+      "year": 2026,
+      "manuscriptDate": "November 2026",
+      "subjects": [
+        "math.CO"
+      ],
+      "subjectNames": [
+        "Combinatorics"
+      ],
+      "venues": [
+        "alphaXiv AI Track",
+        "arXiv-format PDF",
+        "Lean 4 Verified"
+      ],
+      "msc": "Primary 05A15; Secondary 05B45",
+      "keywords": [
+        "Generating functions",
+        "quasipolynomials",
+        "binary necklaces",
+        "monohedral disk tilings",
+        "OEIS A296362"
+      ],
+      "summary": "A corrected quasipolynomial for one family of monohedral disk tilings gives 1,532 tilings at parameter two and yields Barker’s conjectured rational generating function.",
+      "abstract": "Haddley and Worsley counted the monohedral disk tilings in the family $C^t_{r,k}$ by a sum of binary necklace numbers. We use their general enumeration to correct the displayed quasipolynomial for $|C^t_{5,k}|$. The printed formula gives a noninteger at $k=2$, where the count is $1532$. The corrected formula also yields the rational generating function conjectured by Colin Barker for OEIS A296362.",
+      "verification": "Lean verifies the generating function from Howroyd’s necklace formula. The geometric interpretation uses Haddley and Worsley’s enumeration. The paper derives the corrected quasipolynomial.",
+      "pdfSizeKb": 290,
+      "links": {
+        "pdf": "papers/disk-tiling-generating-function.pdf",
+        "arxivPdf": "papers/arxiv/disk-tiling-generating-function.pdf",
+        "tex": "https://github.com/cole-dexter/research/blob/main/papers/disk-tiling-generating-function.tex",
+        "arxivTex": "https://github.com/cole-dexter/research/blob/main/papers/arxiv/disk-tiling-generating-function.tex",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2611.corrected-quasipolynomial-monohedral-disk-tilings",
+        "lean": "https://github.com/cole-dexter/open-math-agents/blob/c355b5835f3c09d7539a6e8ca783519831c98529/proofs/oeis-a296362.lean",
+        "note": "https://github.com/cole-dexter/research/blob/main/papers/disk-tiling-generating-function.md"
+      }
+    },
+    {
+      "slug": "uniqueness-tetration-equation",
+      "title": "A unique real root for an equation from tetration",
+      "shortTitle": "A unique real root for an equation from tetration",
+      "authors": [
+        "Cole Dexter",
+        "Opus 5.5",
+        "GPT 6.2 Astra"
+      ],
+      "date": "2026-11-30",
+      "displayDate": "Nov 30, 2026",
+      "year": 2026,
+      "manuscriptDate": "November 29, 2026",
+      "subjects": [
+        "math.CA"
+      ],
+      "subjectNames": [
+        "Classical Analysis and ODEs"
+      ],
+      "venues": [
+        "alphaXiv AI Track",
+        "arXiv-format PDF",
+        "Lean 4 Verified"
+      ],
+      "msc": "26A06, 26D07",
+      "keywords": [
+        "Tetration",
+        "real powers",
+        "monotonicity"
+      ],
+      "summary": "The tetration equation defining OEIS A356810 has exactly one real solution, lying strictly between $7/4$ and $2$.",
+      "abstract": "Baglioni and Ripà conjectured that the equation defining OEIS A356810 has no real solutions outside $[1,2]$. We prove that its only real root lies strictly between $7/4$ and $2$. The equation comes from setting the base equal to the height in the interpolation of tetration that Ueda proposed on this interval. An integral representation of the exponent makes it possible to compare a strictly increasing function with a strictly decreasing one. We also describe a Lean verification based on direct derivative bounds.",
+      "verification": "Lean verifies the uniqueness result on $x\\ge1$, $x\\ne e$. The paper treats $0<x<1$ and gives a separate integral proof of monotonicity.",
+      "pdfSizeKb": 232,
+      "links": {
+        "pdf": "papers/uniqueness-tetration-equation.pdf",
+        "arxivPdf": "papers/arxiv/uniqueness-tetration-equation.pdf",
+        "tex": "https://github.com/cole-dexter/research/blob/main/papers/uniqueness-tetration-equation.tex",
+        "arxivTex": "https://github.com/cole-dexter/research/blob/main/papers/arxiv/uniqueness-tetration-equation.tex",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2611.unique-real-root-tetration-equation",
+        "lean": "https://github.com/cole-dexter/open-math-agents/blob/e34ee3ece2613362def9159af0c72ba5c9b85d21/proofs/oeis-a356810.lean",
+        "note": "https://github.com/cole-dexter/research/blob/main/notes/open-problem-publication-review.md#L23"
+      }
+    },
+    {
+      "slug": "oeis-a300859",
+      "title": "Prime powers and records of the neutral counting function",
+      "shortTitle": "Prime powers and records of the neutral counting function",
+      "authors": [
+        "Cole Dexter",
+        "Opus 5.5"
+      ],
+      "date": "2026-11-30",
+      "displayDate": "Nov 30, 2026",
+      "year": 2026,
+      "manuscriptDate": "November 2026",
+      "subjects": [
+        "math.NT"
+      ],
+      "subjectNames": [
+        "Number Theory"
+      ],
+      "venues": [
+        "alphaXiv AI Track",
+        "arXiv-format PDF",
+        "Lean 4 Verified"
+      ],
+      "msc": "Primary 11A25",
+      "keywords": [
+        "arithmetic functions",
+        "Euler totient",
+        "divisor function",
+        "record values",
+        "prime powers"
+      ],
+      "summary": "No prime power greater than one sets a strict record for the number of smaller positive integers that neither divide it nor are coprime to it.",
+      "abstract": "For a positive integer $n$, let $f(n)$ count the integers $1\\le m<n$ that neither divide $n$ nor are coprime to $n$. We prove Michael De Vlieger's conjecture that no prime power greater than one sets a strict record for $f$. For an odd prime power $p^e$ with $e\\ge2$, the earlier index $2p^{e-1}$ attains at least the same value. For $2^e$ with $e\\ge4$, the index $15\\cdot2^{e-4}$ does so.",
+      "verification": "The linked Lean proof uses a record predicate over natural indices including zero. A replay with the positive-index OEIS convention verifies the same result and witnesses.",
+      "pdfSizeKb": 278,
+      "links": {
+        "pdf": "papers/oeis-a300859.pdf",
+        "arxivPdf": "papers/arxiv/oeis-a300859.pdf",
+        "tex": "https://github.com/cole-dexter/research/blob/main/papers/oeis-a300859.tex",
+        "arxivTex": "https://github.com/cole-dexter/research/blob/main/papers/arxiv/oeis-a300859.tex",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2611.prime-powers-neutral-counting-records",
+        "lean": "https://github.com/cole-dexter/open-math-agents/blob/06244e6fca80511c70f4dd111a5147a51c42a468/proofs/oeis-a300859.lean",
+        "note": "https://github.com/cole-dexter/research/blob/main/papers/oeis-a300859.md"
+      }
+    },
+    {
+      "slug": "kimberling-upper-approximants",
+      "title": "Convergents and determinants in Kimberling's array of upper approximates to the square root of two",
+      "shortTitle": "Kimberling's upper approximates",
+      "authors": [
+        "Cole Dexter",
+        "Opus 5.5"
+      ],
+      "date": "2026-11-30",
+      "displayDate": "Nov 30, 2026",
+      "year": 2026,
+      "manuscriptDate": "November 2026",
+      "subjects": [
+        "math.NT"
+      ],
+      "subjectNames": [
+        "Number Theory"
+      ],
+      "venues": [
+        "alphaXiv AI Track",
+        "arXiv-format PDF",
+        "Lean 4 Verified"
+      ],
+      "msc": "Primary 11J70; Secondary 11A55",
+      "keywords": [
+        "Continued fractions",
+        "one-sided Diophantine approximation",
+        "lattice points",
+        "OEIS A143528"
+      ],
+      "summary": "Successive lattice points in row $n$ of Kimberling’s array have determinant $n$, and their difference vector is a lower principal convergent to $\\sqrt{2}$.",
+      "abstract": "Clark Kimberling conjectured that successive entries in row $n$ of his array of best remaining upper approximates to $\\sqrt2$ have determinant $n$, and that their difference vector is directed along a lower principal convergent. We prove both assertions by assigning a positive integer to each lattice point above the line of slope $\\sqrt2$. This integer is the row in which its denominator occurs. The coordinates of the point in a pair of consecutive convergent directions determine its successor.",
+      "verification": "Lean constructs the rows by successive deletion and verifies both the determinant and convergent-step assertions for every positive row and column.",
+      "pdfSizeKb": 284,
+      "links": {
+        "pdf": "papers/kimberling-upper-approximants.pdf",
+        "arxivPdf": "papers/arxiv/kimberling-upper-approximants.pdf",
+        "tex": "https://github.com/cole-dexter/research/blob/main/papers/kimberling-upper-approximants.tex",
+        "arxivTex": "https://github.com/cole-dexter/research/blob/main/papers/arxiv/kimberling-upper-approximants.tex",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2611.kimberling-upper-approximates-square-root-two",
+        "lean": "https://github.com/cole-dexter/open-math-agents/blob/4bfd58f5c4fb3074cc2507d79487b7d1329202bb/proofs/oeis-a143528.lean",
+        "note": "https://github.com/cole-dexter/research/blob/main/papers/kimberling-upper-approximants.md"
+      }
+    },
+    {
+      "slug": "powerful-residue-classes",
+      "title": "A residue class for every powerful integer greater than four",
+      "shortTitle": "Residue classes of powerful integers",
+      "authors": [
+        "Cole Dexter",
+        "Opus 5.5"
+      ],
+      "date": "2026-11-30",
+      "displayDate": "Nov 30, 2026",
+      "year": 2026,
+      "manuscriptDate": "November 2026",
+      "subjects": [
+        "math.NT"
+      ],
+      "subjectNames": [
+        "Number Theory"
+      ],
+      "venues": [
+        "alphaXiv AI Track",
+        "arXiv-format PDF",
+        "Lean 4 Verified"
+      ],
+      "msc": "Primary 11A07; Secondary 11A25",
+      "keywords": [
+        "Powerful numbers",
+        "residue classes",
+        "radicals",
+        "OEIS A396324"
+      ],
+      "summary": "For every powerful integer $k>4$, the residue $k-\\operatorname{rad}(k)$ witnesses the property in the examples and program for A396324. A general criterion describes which unit multiples of the radical qualify.",
+      "abstract": "Michael De Vlieger conjectured that every powerful integer $k>4$ belongs to OEIS A396324. The residue-class condition in his examples and program admits the uniform witness $k-\\operatorname{rad}(k)$. More generally, among the multiples of $\\operatorname{rad}(k)$ indexed by units modulo $k/\\operatorname{rad}(k)$, we determine exactly which residues qualify. We also identify the discrepancy between the sequence name and its examples.",
+      "verification": "Lean verifies witness existence for powerful integers greater than four and the asserted strict inclusion. The paper gives the uniform witness and the exact criterion for unit multiples of the radical.",
+      "pdfSizeKb": 246,
+      "links": {
+        "pdf": "papers/powerful-residue-classes.pdf",
+        "arxivPdf": "papers/arxiv/powerful-residue-classes.pdf",
+        "tex": "https://github.com/cole-dexter/research/blob/main/papers/powerful-residue-classes.tex",
+        "arxivTex": "https://github.com/cole-dexter/research/blob/main/papers/arxiv/powerful-residue-classes.tex",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2611.residue-class-powerful-integers",
+        "lean": "https://github.com/cole-dexter/open-math-agents/blob/2de4498a755da2471d6f1b90b35b6fc51f3f1884/proofs/oeis-a396324.lean",
+        "note": "https://github.com/cole-dexter/research/blob/main/papers/powerful-residue-classes.md"
+      }
+    },
+    {
+      "slug": "tableau-row-growth",
+      "title": "A common growth constant for two row sums of tableau products",
+      "shortTitle": "Two row sums of tableau products",
+      "authors": [
+        "Cole Dexter",
+        "Opus 5.5",
+        "GPT 6.2 Astra"
+      ],
+      "date": "2026-11-30",
+      "displayDate": "Nov 30, 2026",
+      "year": 2026,
+      "manuscriptDate": "November 2026",
+      "subjects": [
+        "math.CO"
+      ],
+      "subjectNames": [
+        "Combinatorics"
+      ],
+      "venues": [
+        "alphaXiv AI Track",
+        "arXiv-format PDF",
+        "Lean 4 Verified"
+      ],
+      "msc": "Primary 05A16; Secondary 05E10",
+      "keywords": [
+        "Asymptotic enumeration",
+        "Young tableaux",
+        "product formulas",
+        "row sums"
+      ],
+      "summary": "Two tableau-product row sums have the same limiting $n^2$th-root growth constant, $1.113022855718664\\ldots$. A comparison of the products and an integral evaluation give its value.",
+      "abstract": "Václav Kotešovec conjectured that OEIS A186232 and A343032 have the same limit after taking the $n^2$th root of the $n$th term. An exact factor of $2^k$ relates corresponding products in their defining triangles. It gives a two-sided comparison of the row sums, despite the parity restriction in A186232. We evaluate their common limit as $1.113022855718664\\ldots$, the value Kotešovec had recorded for A343032.",
+      "verification": "Lean proves existence and equality of the two limits. The paper sharpens the comparison, evaluates the common limit by an integral and computes its numerical value.",
+      "pdfSizeKb": 270,
+      "links": {
+        "pdf": "papers/tableau-row-growth.pdf",
+        "arxivPdf": "papers/arxiv/tableau-row-growth.pdf",
+        "tex": "https://github.com/cole-dexter/research/blob/main/papers/tableau-row-growth.tex",
+        "arxivTex": "https://github.com/cole-dexter/research/blob/main/papers/arxiv/tableau-row-growth.tex",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2611.common-growth-tableau-row-sums",
+        "lean": "https://github.com/cole-dexter/open-math-agents/blob/d8186f42812f4ee2368febf7473eb952ca714e7c/proofs/oeis-a186232.lean",
+        "note": "https://github.com/cole-dexter/research/blob/main/papers/tableau-row-growth.md"
+      }
+    },
+    {
       "slug": "pain-odd-powers",
+      "featured": true,
       "title": "Shift-and-reverse maximizers for finite odd-convex permutation sums",
       "shortTitle": "Pain's Conjecture on Odd-Power Permutation Displacement Sums",
       "authors": [
         "Cole Dexter",
         "Gemini 4 Neon"
       ],
-      "date": "2026-11-29",
-      "displayDate": "Nov 29, 2026",
+      "date": "2026-11-30",
+      "displayDate": "Nov 30, 2026",
       "year": 2026,
       "subjects": [
         "math.CO",
@@ -32,7 +344,8 @@
         "Optimization and Control"
       ],
       "venues": [
-        "arXiv Edition",
+        "alphaXiv AI Track",
+        "arXiv-format PDF",
         "Lean 4 Verified"
       ],
       "msc": "Primary 05A05; Secondary 11B75, 90C05, 68V20",
@@ -47,66 +360,648 @@
         "Lean 4"
       ],
       "summary": "Proves that a shift-and-reverse permutation maximizes every finite odd-convex permutation displacement sum over $S_n$, resolving Jean-Christophe Pain's odd-power conjecture via explicit linear programming dual potentials.",
-      "abstract": "For any odd function $\\varphi\\colon\\mathbb{Z}\\to\\mathbb{Q}$ whose successive differences are nondecreasing on the positive integers, we prove that a shift-and-reverse permutation maximizes $\\sum_{k=1}^{n}\\varphi(k-\\sigma(k))$ over $S_n$. A maximizing shift can always be chosen with $0\\le s\\le\\lfloor n/3\\rfloor$, and with $s>0$ when $n\\ge 3$. Explicit dual potentials certify optimality on the finite assignment matrix. For every odd power $\\varphi(t)=t^q$, the same permutation attains the largest absolute displacement sum. This proves the candidate proposed by Jean-Christophe Pain for general odd powers. The cubic specialization recovers D. C. Blest's extremum and the four-factor formula recorded by V. Jovovic. We also obtain a factored quintic evaluation for each shift. Lean 4 verifies the finite maximum theorem, the odd-power bound, the cubic value at a maximizing shift, and the quintic evaluation.",
+      "abstract": "For any odd function $\\varphi\\colon\\mathbb{Z}\\to\\mathbb{Q}$ whose successive differences are nondecreasing on the positive integers, we prove that a shift-and-reverse permutation maximizes $\\sum_{k=1}^{n}\\varphi(k-\\sigma(k))$ over $S_n$. A maximizing shift can always be chosen with $0\\le s\\le\\lfloor n/3\\rfloor$, and with $s>0$ when $n\\ge 3$. Explicit dual potentials certify optimality on the finite assignment matrix. For each odd positive exponent $q$, a maximizing shift for $\\varphi(t)=t^q$ also attains the largest absolute displacement sum. This proves the candidate proposed by Jean-Christophe Pain for general odd powers. The cubic specialization recovers D. C. Blest's extremum and the four-factor formula recorded by V. Jovovic. We also obtain a factored quintic evaluation for each shift. Lean 4 verifies the finite maximum theorem, the odd-power bound, the cubic value at a maximizing shift, and the quintic evaluation.",
       "verification": "Lean 4.33.1 kernel-verified (zero sorry, standard axioms only): finite maximum theorem, all-odd-power bound, cubic optimum, and factored quintic evaluation.",
-      "pdfSizeKb": 462,
+      "pdfSizeKb": 464,
       "links": {
         "pdf": "papers/pain-odd-powers.pdf",
         "arxivPdf": "papers/arxiv/pain-odd-powers.pdf",
         "tex": "https://github.com/cole-dexter/research/blob/main/papers/pain-odd-powers.tex",
-        "alphaxiv": null,
+        "alphaxiv": "https://www.alphaxiv.org/abs/2611.finite-odd-convex-permutation-sums",
         "lean": "https://github.com/cole-dexter/research/blob/main/proofs/PainOddPowers.lean",
         "note": "https://github.com/cole-dexter/research/blob/main/notes/pain-odd-powers.md"
       }
     },
     {
-      "slug": "meng-cube-free",
-      "title": "A dimension classification for Meng's multiplier bound and the four-dimensional cube-free bound",
-      "shortTitle": "Meng's Conjecture 10 and Four-Dimensional Cube-Free Bound",
+      "slug": "fibonacci-bisection-prefixes",
+      "title": "First occurrences of prefixes across the two Fibonacci bisections",
+      "shortTitle": "First occurrences in Fibonacci bisections",
       "authors": [
         "Cole Dexter",
-        "Gemini 4 Neon",
+        "Opus 5.5",
+        "GPT 6.2 Astra"
+      ],
+      "date": "2026-11-30",
+      "displayDate": "Nov 30, 2026",
+      "year": 2026,
+      "manuscriptDate": "November 29, 2026",
+      "subjects": [
+        "math.CO"
+      ],
+      "subjectNames": [
+        "Combinatorics"
+      ],
+      "venues": [
+        "alphaXiv AI Track",
+        "arXiv-format PDF",
+        "Lean 4 Verified"
+      ],
+      "msc": "Primary 68R15; Secondary 11B39, 11K38",
+      "keywords": [
+        "Fibonacci word",
+        "bisections",
+        "first occurrences",
+        "irrational rotations"
+      ],
+      "summary": "The first occurrence of a length-$n$ prefix of either Fibonacci bisection in the other has position between $n/90$ and $100n$ for $n\\ge40$.",
+      "abstract": "Clark Kimberling asked whether the first positions of successively longer prefixes of one bisection of the Fibonacci word in the other take infinitely many distinct values. We answer this in both directions, for OEIS A339053 and A339054. More precisely, if $P(n)$ denotes either one-based first position for a prefix of length $n$, then $n/90<P(n)\\le100n$ for $n\\ge40$. The two words code the same irrational rotation at different starting points. Gap estimates for this rotation give the upper bound, and any sufficiently long match forces the difference of the starting points to be small. Every finite factor of either bisection occurs infinitely often in the other.",
+      "verification": "Separate Lean proofs verify the two qualitative first-occurrence conjectures, A339053 and A339054. The paper proves the explicit linear bounds and the result for every finite factor by irrational rotations.",
+      "pdfSizeKb": 296,
+      "links": {
+        "pdf": "papers/fibonacci-bisection-prefixes.pdf",
+        "arxivPdf": "papers/arxiv/fibonacci-bisection-prefixes.pdf",
+        "tex": "https://github.com/cole-dexter/research/blob/main/papers/fibonacci-bisection-prefixes.tex",
+        "arxivTex": "https://github.com/cole-dexter/research/blob/main/papers/arxiv/fibonacci-bisection-prefixes.tex",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2611.fibonacci-bisections-first-occurrences",
+        "lean": "https://github.com/lefttosolve2/open-math-agents/blob/61f06390c94a632ac87e4eb7705f2cac484b7795/proofs/oeis-a339053.lean",
+        "note": "https://github.com/cole-dexter/research/blob/main/papers/fibonacci-bisection-prefixes.md",
+        "leanAdditional": [
+          "https://github.com/lefttosolve2/open-math-agents/blob/3e09913bcfe8fc04134c324f1b47b30c6440f2bc/proofs/oeis-a339054.lean"
+        ]
+      }
+    },
+    {
+      "slug": "five-factor-records",
+      "title": "Prime divisors of records for five-factor multiplicative partitions",
+      "shortTitle": "Records for five-factor multiplicative partitions",
+      "authors": [
+        "Cole Dexter",
+        "Opus 5.5",
+        "GPT 6.2 Astra"
+      ],
+      "date": "2026-11-30",
+      "displayDate": "Nov 30, 2026",
+      "year": 2026,
+      "manuscriptDate": "November 29, 2026",
+      "subjects": [
+        "math.NT",
+        "math.CO"
+      ],
+      "subjectNames": [
+        "Number Theory",
+        "Combinatorics"
+      ],
+      "venues": [
+        "alphaXiv AI Track",
+        "arXiv-format PDF",
+        "Lean 4 Verified"
+      ],
+      "msc": "Primary 11A51, Secondary 05A17",
+      "keywords": [
+        "Multiplicative partitions",
+        "strict records",
+        "prime signature",
+        "A291834"
+      ],
+      "summary": "Every strict five-factor record has consecutive prime divisors starting at two, and every record after one is divisible by four. A bound on prime exponents extends to every fixed number of factors at least two.",
+      "abstract": "Michael De Vlieger conjectured that every strict record position for the number of unordered factorizations into five positive factors has an initial segment of primes as its support, and that every record after the first is divisible by the square of its least prime factor. We prove both assertions. For any fixed number of factors, a strict record $m$ satisfies $p<q^{v_q(m)+1}$ for every prime divisor $p$ and every other prime $q$. The proof encodes the exponents of $p$ and $q$ in a single exponent while preserving the number of factors.",
+      "verification": "Lean verifies both five-factor conjectures, including divisibility by the square of the least prime factor. The paper proves the exponent bound for arbitrary fixed arity.",
+      "pdfSizeKb": 328,
+      "links": {
+        "pdf": "papers/five-factor-records.pdf",
+        "arxivPdf": "papers/arxiv/five-factor-records.pdf",
+        "tex": "https://github.com/cole-dexter/research/blob/main/papers/five-factor-records.tex",
+        "arxivTex": "https://github.com/cole-dexter/research/blob/main/papers/arxiv/five-factor-records.tex",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2611.prime-divisors-five-factor-records",
+        "lean": "https://github.com/lefttosolve2/open-math-agents/blob/a6887e210657ad18974e7b0ad0fa1b62373dbfb9/proofs/oeis-a291834.lean",
+        "note": "https://github.com/cole-dexter/research/blob/main/notes/open-problem-publication-review.md#L12"
+      }
+    },
+    {
+      "slug": "anomalous-cancellation-base-fourteen",
+      "title": "A gap in anomalous cancellation in base fourteen",
+      "shortTitle": "A gap in anomalous cancellation in base fourteen",
+      "authors": [
+        "Cole Dexter",
+        "Opus 5.5",
+        "GPT 6.2 Astra"
+      ],
+      "date": "2026-11-30",
+      "displayDate": "Nov 30, 2026",
+      "year": 2026,
+      "manuscriptDate": "November 29, 2026",
+      "subjects": [
+        "math.NT"
+      ],
+      "subjectNames": [
+        "Number Theory"
+      ],
+      "venues": [
+        "alphaXiv AI Track",
+        "arXiv-format PDF",
+        "Lean 4 Verified"
+      ],
+      "msc": "11A63, 11D79",
+      "keywords": [
+        "Anomalous cancellation",
+        "digit cancellation",
+        "integer sequences"
+      ],
+      "summary": "Every 13-digit anomalous cancellation in base fourteen extends a shorter one, while a new solution appears at 15 digits. This gives a counterexample to the proposed absence of gaps.",
+      "abstract": "Saha, Gupta, Dutta and Chatterjee observed that, for equal-length anomalous cancellation in a fixed base, new solutions appeared at every length until saturation. We give a counterexample in base fourteen. Every nontrivial solution on thirteen digits extends a shorter solution, but a new solution occurs on fifteen digits. We prove exhaustiveness at thirteen digits by a divisor calculation and exhibit the fifteen-digit fraction explicitly. A Lean certificate verifies both parts.",
+      "verification": "Lean exhausts the candidate pairs at 13 digits and checks the explicit new 15-digit witness in base fourteen.",
+      "pdfSizeKb": 253,
+      "links": {
+        "pdf": "papers/anomalous-cancellation-base-fourteen.pdf",
+        "arxivPdf": "papers/arxiv/anomalous-cancellation-base-fourteen.pdf",
+        "tex": "https://github.com/cole-dexter/research/blob/main/papers/anomalous-cancellation-base-fourteen.tex",
+        "arxivTex": "https://github.com/cole-dexter/research/blob/main/papers/arxiv/anomalous-cancellation-base-fourteen.tex",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2611.anomalous-cancellation-base-fourteen",
+        "lean": "https://github.com/cole-dexter/open-math-agents/blob/6b8cce6bddb7d1e27c50c92911baf32a18f212a0/proofs/oeis-a366412.lean",
+        "note": "https://github.com/cole-dexter/research/blob/main/notes/open-problem-publication-review.md#L13"
+      }
+    },
+    {
+      "slug": "oeis-a145053",
+      "title": "Counting square arrays with sum two in every three-by-three window",
+      "shortTitle": "Arrays with prescribed window sum",
+      "authors": [
+        "Cole Dexter",
+        "Opus 5.5"
+      ],
+      "date": "2026-11-30",
+      "displayDate": "Nov 30, 2026",
+      "year": 2026,
+      "manuscriptDate": "November 2026",
+      "subjects": [
+        "math.CO"
+      ],
+      "subjectNames": [
+        "Combinatorics"
+      ],
+      "venues": [
+        "alphaXiv AI Track",
+        "arXiv-format PDF",
+        "Lean 4 Verified"
+      ],
+      "msc": "Primary 05A05; Secondary 05A15",
+      "keywords": [
+        "integer arrays",
+        "rectangular scans",
+        "enumeration",
+        "OEIS A145053"
+      ],
+      "summary": "A decomposition of square arrays with three-by-three window sum two gives closed counts in each residue class of the side length modulo three and proves the proposed second differences.",
+      "abstract": "Let $a(n)$ be one third of the number of $n$-by-$n$ nonnegative integer arrays whose contiguous $3$-by-$3$ windows all sum to two. We prove David A. Corneth's second-difference conjecture for OEIS A145053 and give closed formulas for the three residue classes of $n$ modulo three. An array that fails to have period three in either direction splits uniquely into a horizontally periodic array and a vertically periodic array, each of window sum one. Counting these pairs gives $a(15)=306435$.",
+      "verification": "Lean verifies the two consecutive-index second differences for every positive block index and the structural counting identities from which the paper derives its closed formulas.",
+      "pdfSizeKb": 292,
+      "links": {
+        "pdf": "papers/oeis-a145053.pdf",
+        "arxivPdf": "papers/arxiv/oeis-a145053.pdf",
+        "tex": "https://github.com/cole-dexter/research/blob/main/papers/oeis-a145053.tex",
+        "arxivTex": "https://github.com/cole-dexter/research/blob/main/papers/arxiv/oeis-a145053.tex",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2611.square-arrays-three-by-three-window-sum-two",
+        "lean": "https://github.com/lefttosolve2/open-math-agents/blob/cc2bbd1cb88f4b31bbf433c08d690d11986b8dce/proofs/oeis-a145053.lean",
+        "note": "https://github.com/cole-dexter/research/blob/main/papers/oeis-a145053.md"
+      }
+    },
+    {
+      "slug": "alternating-fibonacci-lucas-lengths",
+      "title": "Length differences in alternating Fibonacci and Lucas representations",
+      "shortTitle": "Alternating Fibonacci and Lucas representations",
+      "authors": [
+        "Cole Dexter",
+        "Opus 5.5",
+        "GPT 6.2 Astra"
+      ],
+      "date": "2026-11-30",
+      "displayDate": "Nov 30, 2026",
+      "year": 2026,
+      "manuscriptDate": "November 29, 2026",
+      "subjects": [
+        "math.NT"
+      ],
+      "subjectNames": [
+        "Number Theory"
+      ],
+      "venues": [
+        "alphaXiv AI Track",
+        "arXiv-format PDF",
+        "Lean 4 Verified"
+      ],
+      "msc": "Primary 11B39; Secondary 11A63",
+      "keywords": [
+        "Fibonacci numbers",
+        "Lucas numbers",
+        "greedy representations",
+        "integer sequences"
+      ],
+      "summary": "Every integer occurs infinitely often as the signed difference between the lengths of the two greedy alternating Fibonacci–Lucas representations.",
+      "abstract": "Clark Kimberling asked whether the two greedy representations obtained by alternating Fibonacci and Lucas numbers have equal length infinitely often and whether their signed length difference is unbounded in both directions. We prove that every integer occurs infinitely often as a length difference. Two explicit changes to the represented number transform a given difference $d$ into $d-2$ and $2-d$. The construction also gives infinite families with prescribed differences.",
+      "verification": "Lean verifies infinitely many equal lengths, unbounded differences in both directions and the two transformations of the difference. The paper uses these transformations to prove infinite occurrence for every integer.",
+      "pdfSizeKb": 255,
+      "links": {
+        "pdf": "papers/alternating-fibonacci-lucas-lengths.pdf",
+        "arxivPdf": "papers/arxiv/alternating-fibonacci-lucas-lengths.pdf",
+        "tex": "https://github.com/cole-dexter/research/blob/main/papers/alternating-fibonacci-lucas-lengths.tex",
+        "arxivTex": "https://github.com/cole-dexter/research/blob/main/papers/arxiv/alternating-fibonacci-lucas-lengths.tex",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2611.alternating-fibonacci-lucas-length-differences",
+        "lean": "https://github.com/cole-dexter/open-math-agents/blob/664b7cf5db090cf05e9bf5d7d9700369cede4c61/proofs/oeis-a353657.lean",
+        "note": "https://github.com/cole-dexter/research/blob/main/papers/alternating-fibonacci-lucas-lengths.md"
+      }
+    },
+    {
+      "slug": "greedy-coprime-omega-permutation",
+      "title": "A greedy permutation with coprime neighbors of different prime-factor counts",
+      "shortTitle": "A greedy coprime permutation",
+      "authors": [
+        "Cole Dexter",
+        "Opus 5.5",
+        "GPT 6.2 Astra"
+      ],
+      "date": "2026-11-30",
+      "displayDate": "Nov 30, 2026",
+      "year": 2026,
+      "manuscriptDate": "November 29, 2026",
+      "subjects": [
+        "math.NT"
+      ],
+      "subjectNames": [
+        "Number Theory"
+      ],
+      "venues": [
+        "alphaXiv AI Track",
+        "arXiv-format PDF",
+        "Lean 4 Verified"
+      ],
+      "msc": "Primary 11B83; Secondary 11A51",
+      "keywords": [
+        "greedy permutations",
+        "coprimality",
+        "distinct prime factors",
+        "integer sequences"
+      ],
+      "summary": "The least-unused rule with coprime neighbors of different prime-factor counts visits every positive integer, starting from any nonempty finite list of distinct positive integers.",
+      "abstract": "Scott R. Shannon conjectured that the sequence starting with $1,2$ and continuing with the least unused positive integer coprime to its predecessor and having a different number of distinct prime factors is a permutation of the positive integers. We prove this for every nonempty finite initial list of distinct positive integers. If an integer were omitted, some prime power would also be omitted. Its omission would force prime powers to appear arbitrarily late while simultaneously excluding the products of pairs of three suitably chosen primes. These requirements are incompatible.",
+      "verification": "Lean verifies that the original sequence seeded by 1, 2 is a bijection onto the positive integers. The paper proves the extension to every nonempty finite seed of distinct positive integers.",
+      "pdfSizeKb": 259,
+      "links": {
+        "pdf": "papers/greedy-coprime-omega-permutation.pdf",
+        "arxivPdf": "papers/arxiv/greedy-coprime-omega-permutation.pdf",
+        "tex": "https://github.com/cole-dexter/research/blob/main/papers/greedy-coprime-omega-permutation.tex",
+        "arxivTex": "https://github.com/cole-dexter/research/blob/main/papers/arxiv/greedy-coprime-omega-permutation.tex",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2611.greedy-coprime-permutation-prime-factor-counts",
+        "lean": "https://github.com/cole-dexter/open-math-agents/blob/f2227b51eacee3edeec7d53638ddd0244ab36502/proofs/oeis-a372974.lean",
+        "note": "https://github.com/cole-dexter/research/blob/main/papers/greedy-coprime-omega-permutation.md"
+      }
+    },
+    {
+      "slug": "mo-456138",
+      "title": "A binary recurrence for the ranks of powers of two among partition words",
+      "shortTitle": "A binary recurrence for partition ranks",
+      "authors": [
+        "Cole Dexter",
+        "GPT 6.2 Astra"
+      ],
+      "date": "2026-11-30",
+      "displayDate": "Nov 30, 2026",
+      "year": 2026,
+      "manuscriptDate": "November 29, 2026",
+      "subjects": [
+        "math.CO"
+      ],
+      "subjectNames": [
+        "Combinatorics"
+      ],
+      "venues": [
+        "alphaXiv AI Track",
+        "arXiv-format PDF",
+        "Lean 4 Verified"
+      ],
+      "msc": "Primary 05A17; Secondary 11B37",
+      "keywords": [
+        "Integer partitions",
+        "binary words",
+        "recursively defined sequences",
+        "OEIS A194602"
+      ],
+      "summary": "Complementing the bits after the leading one identifies the positive values of a binary recurrence with partition words and determines the ranks of powers of two in its sorted range.",
+      "abstract": "A MathOverflow question asks for the positions of the powers of two in the sorted range of a binary recurrence. We show that retaining the leading bit of each positive output and complementing the remaining bits gives exactly Tilman Piesk's partition words in OEIS A194602. This correspondence preserves bit length, so Piesk's rank formula gives $b(p(n))=2^{n-1}$ for $n\\ge1$, where $p(n)$ counts the partitions of $n$ and $b$ starts at index zero.",
+      "verification": "Lean verifies the partition-rank identity for the exact increasing range of the recurrence. The paper identifies the positive outputs with Piesk’s partition words.",
+      "pdfSizeKb": 305,
+      "links": {
+        "pdf": "papers/mo-456138.pdf",
+        "arxivPdf": "papers/arxiv/mo-456138.pdf",
+        "tex": "https://github.com/cole-dexter/research/blob/main/papers/mo-456138.tex",
+        "arxivTex": "https://github.com/cole-dexter/research/blob/main/papers/arxiv/mo-456138.tex",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2611.binary-recurrence-partition-word-ranks",
+        "lean": "https://github.com/lefttosolve2/open-math-agents/blob/f8565ee91daad94e81f915e6f62bf943dc48d1f4/proofs/mo-456138.lean",
+        "note": "https://github.com/cole-dexter/research/blob/main/papers/mo-456138.md"
+      }
+    },
+    {
+      "slug": "farey-grid-coincidences",
+      "title": "Rank coincidences between Farey fractions and an equally spaced grid",
+      "shortTitle": "Rank coincidences between Farey fractions and an equally spaced grid",
+      "authors": [
+        "Cole Dexter",
+        "Opus 5.5",
+        "GPT 6.2 Astra"
+      ],
+      "date": "2026-11-30",
+      "displayDate": "Nov 30, 2026",
+      "year": 2026,
+      "manuscriptDate": "November 29, 2026",
+      "subjects": [
+        "math.NT"
+      ],
+      "subjectNames": [
+        "Number Theory"
+      ],
+      "venues": [
+        "alphaXiv AI Track",
+        "arXiv-format PDF",
+        "Lean 4 Verified"
+      ],
+      "msc": "11B57, 11N37",
+      "keywords": [
+        "Farey fractions",
+        "divisor bounds",
+        "integer sequences"
+      ],
+      "summary": "The proportion of Farey fractions that match the equally spaced grid at their own rank tends to zero. Even allowing arbitrary ranks, only $O_\\varepsilon(n^{1+\\varepsilon})$ fractions of order $n$ lie on the grid.",
+      "abstract": "Andres Cicuttin asked whether the proportion of Farey fractions that agree with the equally spaced grid at the same rank tends to zero. We give an elementary affirmative answer. Among the Farey fractions of order $n$, even the number lying anywhere on that grid is $O_\\varepsilon(n^{1+\\varepsilon})$ for every $\\varepsilon>0$. The denominator of such a fraction must divide one less than the length of the Farey sequence. We give the exact divisor sum for this larger count and relate the resulting bound to a Lean proof of the proposed limit.",
+      "verification": "Lean verifies the zero limit for the proportion of same-rank coincidences. The paper gives the exact divisor sum and the bound for all intersections with the grid.",
+      "pdfSizeKb": 253,
+      "links": {
+        "pdf": "papers/farey-grid-coincidences.pdf",
+        "arxivPdf": "papers/arxiv/farey-grid-coincidences.pdf",
+        "tex": "https://github.com/cole-dexter/research/blob/main/papers/farey-grid-coincidences.tex",
+        "arxivTex": "https://github.com/cole-dexter/research/blob/main/papers/arxiv/farey-grid-coincidences.tex",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2611.farey-fractions-grid-rank-coincidences",
+        "lean": "https://github.com/lefttosolve2/open-math-agents/blob/7d8847aec7e76128e70c508a62c03bafa1daf264/proofs/oeis-a363321.lean",
+        "note": "https://github.com/cole-dexter/research/blob/main/notes/open-problem-publication-review.md#L18"
+      }
+    },
+    {
+      "slug": "subgroups-of-prime-nondivisors",
+      "title": "A subgroup containment for prime nondivisors of a modulus",
+      "shortTitle": "A subgroup containment for prime nondivisors of a modulus",
+      "authors": [
+        "Cole Dexter",
+        "Opus 5.5",
+        "GPT 6.2 Astra"
+      ],
+      "date": "2026-11-30",
+      "displayDate": "Nov 30, 2026",
+      "year": 2026,
+      "manuscriptDate": "November 29, 2026",
+      "subjects": [
+        "math.NT"
+      ],
+      "subjectNames": [
+        "Number Theory"
+      ],
+      "venues": [
+        "alphaXiv AI Track",
+        "arXiv-format PDF",
+        "Lean 4 Verified"
+      ],
+      "msc": "11A07, 11B83",
+      "keywords": [
+        "Residue class",
+        "multiplicative subgroup",
+        "integer sequence"
+      ],
+      "summary": "If every least nonnegative residue of a product $p^iq^j$ modulo $k$ with $i,j\\ge0$ is one or divisible by $p$ or $q$, then $q$ belongs to the subgroup generated by $p$ for unit representatives $1<p<q<k$.",
+      "abstract": "Craig Beisel's sequence A351899 concerns two primes $p<q$ that are units modulo $k$. It requires every least nonnegative residue of $p^i q^j$ to equal one or to be divisible by $p$ or $q$. We show that under this hypothesis $q$ lies in the subgroup generated by $p$, proving Beisel's conjectured containment. The proof works for any two units represented by integers $1<p<q<k$. Its two steps are a descent on the positive residues and an examination of the largest power of $p$ below $k$.",
+      "verification": "Lean verifies the cyclic subgroup containment for every admissible prime pair. The paper extends the result to arbitrary unit representatives in the stated range.",
+      "pdfSizeKb": 266,
+      "links": {
+        "pdf": "papers/subgroups-of-prime-nondivisors.pdf",
+        "arxivPdf": "papers/arxiv/subgroups-of-prime-nondivisors.pdf",
+        "tex": "https://github.com/cole-dexter/research/blob/main/papers/subgroups-of-prime-nondivisors.tex",
+        "arxivTex": "https://github.com/cole-dexter/research/blob/main/papers/arxiv/subgroups-of-prime-nondivisors.tex",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2611.subgroup-containment-prime-nondivisors",
+        "lean": "https://github.com/lefttosolve2/open-math-agents/blob/9371fc5e6600e97a87962dc6a2c28f28e5617c36/proofs/oeis-a351899.lean",
+        "note": "https://github.com/cole-dexter/research/blob/main/notes/open-problem-publication-review.md#L19"
+      }
+    },
+    {
+      "slug": "corner-toothpick-equality",
+      "title": "Equality in the triangular bound for the corner toothpick sequence",
+      "shortTitle": "Equality in the corner toothpick bound",
+      "authors": [
+        "Cole Dexter",
+        "Opus 5.5"
+      ],
+      "date": "2026-11-30",
+      "displayDate": "Nov 30, 2026",
+      "year": 2026,
+      "manuscriptDate": "November 29, 2026",
+      "subjects": [
+        "math.CO"
+      ],
+      "subjectNames": [
+        "Combinatorics"
+      ],
+      "venues": [
+        "alphaXiv AI Track",
+        "arXiv-format PDF",
+        "Lean 4 Verified"
+      ],
+      "msc": "Primary 05A15; Secondary 11B83",
+      "keywords": [
+        "Toothpick sequence",
+        "cellular automaton",
+        "triangular number",
+        "OEIS A153010"
+      ],
+      "summary": "The corner toothpick count equals the triangular number exactly at stage two and stages $2^k-1$. The minimum deficit on each intervening block is $2^{k-1}-1$.",
+      "abstract": "Let $C(n)$ count the toothpicks present after $n$ stages in the corner toothpick construction of Applegate, Pol and Sloane. At stages $2^k-1$ the count is known to equal the triangular number $n(n+1)/2$. We prove that the only other equality occurs at stage two. More precisely, on the interval $2^k\\le n\\le2^{k+1}-2$, the minimum difference $n(n+1)/2-C(n)$ is $2^{k-1}-1$ for $k\\ge1$. This settles Pol's zero-set question and Barker's formulas for OEIS A153010.",
+      "verification": "Lean verifies the classification of equality stages, their generating function and recurrence starting from the known toothpick series. The paper proves the minimum deficit on each intervening block.",
+      "pdfSizeKb": 324,
+      "links": {
+        "pdf": "papers/corner-toothpick-equality.pdf",
+        "arxivPdf": "papers/arxiv/corner-toothpick-equality.pdf",
+        "tex": "https://github.com/cole-dexter/research/blob/main/papers/corner-toothpick-equality.tex",
+        "arxivTex": "https://github.com/cole-dexter/research/blob/main/papers/arxiv/corner-toothpick-equality.tex",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2611.corner-toothpick-triangular-equality",
+        "lean": "https://github.com/cole-dexter/open-math-agents/blob/db2d87115082ef80fa98a5da0daeeec72ae3a648/proofs/oeis-a153010.lean",
+        "note": "https://github.com/cole-dexter/research/blob/main/papers/corner-toothpick-equality.md"
+      }
+    },
+    {
+      "slug": "divisor-fibonacci-growth",
+      "title": "Golden-ratio growth in a recurrence over divisors of consecutive integers",
+      "shortTitle": "Golden-ratio growth in a divisor recurrence",
+      "authors": [
+        "Cole Dexter",
+        "Opus 5.5"
+      ],
+      "date": "2026-11-30",
+      "displayDate": "Nov 30, 2026",
+      "year": 2026,
+      "manuscriptDate": "November 29, 2026",
+      "subjects": [
+        "math.NT"
+      ],
+      "subjectNames": [
+        "Number Theory"
+      ],
+      "venues": [
+        "alphaXiv AI Track",
+        "arXiv-format PDF",
+        "Lean 4 Verified"
+      ],
+      "msc": "Primary 11B37; Secondary 11A25, 11B39",
+      "keywords": [
+        "Divisor sums",
+        "Fibonacci numbers",
+        "asymptotic constant",
+        "OEIS A293636"
+      ],
+      "summary": "A recurrence summing over the divisors of two consecutive indices grows as a positive constant times a power of the golden ratio. An explicit series certifies fourteen decimal places of the constant.",
+      "abstract": "Starting from two ones, form each successive term by adding the earlier terms indexed by the positive divisors of the preceding two indices. Ilya Gutkovskiy predicted that the resulting sequence grows as a constant times the $n$th power of the golden ratio. We prove his prediction and certify the fourteen decimal places he gave for the constant. Proper divisors contribute an error of order $2^{n/2}$ to the Fibonacci recurrence. An explicit convolution gives the leading constant as an absolutely convergent series.",
+      "verification": "Lean verifies the golden-ratio asymptotic and the reported decimal prefix of its constant. The paper gives an explicit convolution error estimate and a rational interval certificate.",
+      "pdfSizeKb": 323,
+      "links": {
+        "pdf": "papers/divisor-fibonacci-growth.pdf",
+        "arxivPdf": "papers/arxiv/divisor-fibonacci-growth.pdf",
+        "tex": "https://github.com/cole-dexter/research/blob/main/papers/divisor-fibonacci-growth.tex",
+        "arxivTex": "https://github.com/cole-dexter/research/blob/main/papers/arxiv/divisor-fibonacci-growth.tex",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2611.golden-ratio-growth-divisor-recurrence",
+        "lean": "https://github.com/cole-dexter/open-math-agents/blob/cbaed72e023f9ae1c853a6ea4ec6d7bb8b5e3840/proofs/oeis-a293636.lean",
+        "note": "https://github.com/cole-dexter/research/blob/main/papers/divisor-fibonacci-growth.md"
+      }
+    },
+    {
+      "slug": "prime-square-sum-transform",
+      "title": "The first nonintegral term of the product transform of OEIS A137326",
+      "shortTitle": "The product transform of OEIS A137326",
+      "authors": [
+        "Cole Dexter",
+        "Opus 5.5"
+      ],
+      "date": "2026-11-30",
+      "displayDate": "Nov 30, 2026",
+      "year": 2026,
+      "manuscriptDate": "November 2026",
+      "subjects": [
+        "math.NT"
+      ],
+      "subjectNames": [
+        "Number Theory"
+      ],
+      "venues": [
+        "alphaXiv AI Track",
+        "arXiv-format PDF",
+        "Lean 4 Verified"
+      ],
+      "msc": "Primary 11B83; Secondary 11Y55",
+      "keywords": [
+        "Integer sequences",
+        "product transform",
+        "consecutive differences",
+        "prime sums of squares"
+      ],
+      "summary": "Scheuerle’s product transform of the prime-square-sum sequence A137326 first takes a nonintegral value at index 58, where its reduced denominator is nine.",
+      "abstract": "Thomas Scheuerle conjectured that his product transform maps the increasing sequence of square roots in Zak Seidov's greedy prime-sum construction to an integer sequence. We show that the first failure occurs at index $58$, where the reduced denominator is $9$. The obstruction arises from two consecutive gaps of $54$ at the end of the prefix.",
+      "verification": "Lean certifies the greedy prefix and failure of divisibility at index 58. Independent exact arithmetic establishes that all earlier terms are integral and that the reduced denominator at 58 is nine.",
+      "pdfSizeKb": 271,
+      "links": {
+        "pdf": "papers/prime-square-sum-transform.pdf",
+        "arxivPdf": "papers/arxiv/prime-square-sum-transform.pdf",
+        "tex": "https://github.com/cole-dexter/research/blob/main/papers/prime-square-sum-transform.tex",
+        "arxivTex": "https://github.com/cole-dexter/research/blob/main/papers/arxiv/prime-square-sum-transform.tex",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2611.first-nonintegral-prime-square-sum-transform",
+        "lean": "https://github.com/cole-dexter/open-math-agents/blob/11400cd85d6c12adec2cbbd0d03f1e9e809ee8cc/proofs/oeis-a356639.lean",
+        "note": "https://github.com/cole-dexter/research/blob/main/papers/prime-square-sum-transform.md"
+      }
+    },
+    {
+      "slug": "oeis-a378980",
+      "title": "A counterexample to Karttunen's prime-shift coprimality conjecture",
+      "shortTitle": "A counterexample for the prime shift",
+      "authors": [
+        "Cole Dexter",
+        "GPT 6.2 Astra"
+      ],
+      "date": "2026-11-30",
+      "displayDate": "Nov 30, 2026",
+      "year": 2026,
+      "manuscriptDate": "November 29, 2026",
+      "subjects": [
+        "math.NT"
+      ],
+      "subjectNames": [
+        "Number Theory"
+      ],
+      "venues": [
+        "alphaXiv AI Track",
+        "arXiv-format PDF",
+        "Lean 4 Verified"
+      ],
+      "msc": "Primary 11A25; Secondary 11Y55",
+      "keywords": [
+        "Prime shift",
+        "sum of divisors",
+        "coprimality",
+        "integer sequences"
+      ],
+      "summary": "The integer 25,734,745,255,498 satisfies Karttunen’s divisibility condition with quotient 1,029, while its greatest common divisor with its prime shift is 37. The odd-only conjecture remains open.",
+      "abstract": "Let $T$ be the completely multiplicative function that sends each prime to the next prime, and let $\\sigma$ denote the sum of divisors. Karttunen conjectured that $T(k)-2k\\mid T(k)-\\sigma(k)$ implies $\\gcd(k,T(k))=1$ for every positive integer $k\\ne6$. For $k=25\\,734\\,745\\,255\\,498$ the divisibility quotient is $1029$ and $\\gcd(k,T(k))=37$. This disproves the conjecture in OEIS A378980.",
+      "verification": "Lean verifies the prime successors, both arithmetic functions, divisibility and failure of coprimality for the explicit even counterexample.",
+      "pdfSizeKb": 281,
+      "links": {
+        "pdf": "papers/oeis-a378980.pdf",
+        "arxivPdf": "papers/arxiv/oeis-a378980.pdf",
+        "tex": "https://github.com/cole-dexter/research/blob/main/papers/oeis-a378980.tex",
+        "arxivTex": "https://github.com/cole-dexter/research/blob/main/papers/arxiv/oeis-a378980.tex",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2611.karttunen-prime-shift-coprimality",
+        "lean": "https://github.com/cole-dexter/open-math-agents/blob/58083906df09f53fa3d5d227369c83472bf48d30/proofs/oeis-a378980.lean",
+        "note": "https://github.com/cole-dexter/research/blob/main/notes/oeis-a378980.md"
+      }
+    },
+    {
+      "slug": "palindromic-hamiltonian-s4",
+      "title": "Counting palindromic Hamiltonian words in the symmetric group on four letters",
+      "shortTitle": "Palindromic Hamiltonian Words in $S_4$ (Kagey)",
+      "authors": [
+        "Cole Dexter",
         "GPT 6.2 Astra"
       ],
       "date": "2026-11-29",
       "displayDate": "Nov 29, 2026",
       "year": 2026,
       "subjects": [
-        "math.CO",
-        "math.NT"
+        "math.CO"
       ],
       "subjectNames": [
-        "Combinatorics",
-        "Number Theory"
+        "Combinatorics"
       ],
       "venues": [
-        "arXiv Edition",
+        "alphaXiv AI Track",
+        "arXiv-format PDF",
         "Lean 4 Verified"
       ],
-      "msc": "Primary 11B75; Secondary 05D10, 11B30, 68V20",
+      "msc": "Primary 05A15; Secondary 05C45, 20B30",
       "keywords": [
-        "Projective cube-free sets",
-        "multiple-free sets",
-        "cyclic groups",
-        "3-adic dual weights",
-        "Meng's conjecture",
+        "palindrome",
+        "partial products",
+        "Hamiltonian path",
+        "finite group",
+        "symmetric group",
         "Lean 4"
       ],
-      "summary": "Classifies Meng's multiplier bound across all dimensions—proving it holds if and only if $2\\le d\\le 4$—and establishes the sharp $3N/4$ bound for every projective $4$-cube-free subset of $\\mathbb{Z}_N$.",
-      "abstract": "Yuchen Meng asked whether a subset of $\\mathbb{Z}_N$ omitting at least one of $x,2x,\\ldots,(d-1)x$ for every nonzero $x$ has size at most $(d-1)N/d$ whenever $d\\mid N$. We prove that the bound holds for precisely the dimensions $2\\le d\\le 4$. For $d=4$, a $3$-adic weight gives $4|A|\\le 3N$ for every modulus when the multiplier condition includes zero. Rounding gives the nonzero-generator bound when $4\\mid N$. Meng's reduction gives $4|A|\\le 3N$ for every projective $4$-cube-free set at every modulus. For every $d\\ge 5$, finite cyclic versions of Chapman's integer valuation construction give counterexamples on infinitely many moduli. In July 2026, hypnopump had already refuted the multiplier conjecture at $(5,40)$, lifted that example to every $(5,40q)$, and exhibited examples for $d=7,8$. We give the dimension classification, formal proofs in Lean, and a separate finite computation for the smallest counterexample modulus and the extremal problems at $(5,40)$.",
-      "verification": "Lean 4.33.1 formal proofs (primary proof + supplement, zero sorry, standard axioms) plus reproducible exhaustive finite verifier covering all 111 eligible pairs below 40.",
-      "pdfSizeKb": 469,
+      "summary": "Answers Peter Kagey's two questions: there are exactly $764{,}135{,}616$ length-$23$ palindromic Hamiltonian words in $S_4$, forming $31{,}838{,}984$ automorphism orbits.",
+      "abstract": "There are exactly $764{,}135{,}616$ palindromic words of length $23$ in $S_4$ whose successive partial products, including the identity, exhaust the group. They form $31{,}838{,}984$ orbits under group automorphisms. These counts answer two questions of Peter Kagey. We derive a subset recurrence over any finite group, evaluate it for $S_4$, and reproduce the result by an independent search that grows the walk from its middle edge. A Lean certificate evaluates the recurrence and proves both cardinalities. Two independent C++ enumerations agree on the count for each terminal cycle type.",
+      "verification": "The revised manuscript includes a Lean 4.33.1 certificate for both exact cardinalities. Its 295,796 states and 1,367,248 edges reproduce the counts from two independent C++ enumerations. The certificate replay uses only the three standard axioms.",
+      "pdfSizeKb": 301,
       "links": {
-        "pdf": "papers/meng-cube-free.pdf",
-        "arxivPdf": "papers/arxiv/meng-cube-free.pdf",
-        "tex": "https://github.com/cole-dexter/research/blob/main/papers/meng-cube-free.tex",
-        "alphaxiv": null,
-        "lean": "https://github.com/cole-dexter/research/blob/main/proofs/MengCubeFree.lean",
-        "note": "https://github.com/cole-dexter/research/blob/main/notes/meng-cube-free.md"
-      }
+        "pdf": "papers/palindromic-hamiltonian-s4.pdf",
+        "arxivPdf": "papers/arxiv/palindromic-hamiltonian-s4.pdf",
+        "tex": "https://github.com/cole-dexter/research/blob/main/papers/palindromic-hamiltonian-s4.tex",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2611.palindromic-hamiltonian-words-symmetric-group",
+        "lean": "https://github.com/cole-dexter/research/tree/main/proofs/palindromic-hamiltonian",
+        "note": "https://github.com/cole-dexter/research/blob/main/notes/palindromic-hamiltonian-s4.md",
+        "publishedPdf": "papers/alphaxiv/v1/palindromic-hamiltonian-s4.pdf"
+      },
+      "editionNote": "The linked repository PDFs include the later Lean certificate for both cardinalities. The alphaXiv link points to the earlier published version."
     },
     {
       "slug": "triangle-regular-spectrum",
+      "featured": true,
       "title": "Forbidden triangle degrees at deficits of order $r^{3/2}$",
       "shortTitle": "Forbidden Triangle Degrees (Sheffield–Xi & HKLY)",
       "authors": [
@@ -124,7 +1019,7 @@
       ],
       "venues": [
         "alphaXiv AI Track",
-        "arXiv Edition",
+        "arXiv-format PDF",
         "Lean 4 Verified"
       ],
       "msc": "Primary 05C35; Secondary 05C07",
@@ -168,7 +1063,7 @@
       ],
       "venues": [
         "alphaXiv AI Track",
-        "arXiv Edition",
+        "arXiv-format PDF",
         "Lean 4 Verified"
       ],
       "msc": "Primary 05C35; Secondary 05C07, 05C30",
@@ -212,7 +1107,7 @@
       ],
       "venues": [
         "alphaXiv AI Track",
-        "arXiv Edition",
+        "arXiv-format PDF",
         "Lean 4 Verified"
       ],
       "msc": "Primary 05B45; Secondary 05A15, 05C31, 05C70",
@@ -240,6 +1135,7 @@
     },
     {
       "slug": "two-colour-flip-graph-order",
+      "featured": true,
       "title": "The minimum order of two-colour flip graphs",
       "shortTitle": "Minimum Order of Two-Colour Flip Graphs",
       "authors": [
@@ -257,7 +1153,7 @@
       ],
       "venues": [
         "alphaXiv AI Track",
-        "arXiv Edition",
+        "arXiv-format PDF",
         "Lean 4 Verified"
       ],
       "msc": "Primary 05C35; Secondary 05C15",
@@ -283,9 +1179,9 @@
       }
     },
     {
-      "slug": "palindromic-hamiltonian-s4",
-      "title": "Counting palindromic Hamiltonian words in the symmetric group on four letters",
-      "shortTitle": "Palindromic Hamiltonian Words in $S_4$ (Kagey)",
+      "slug": "bounded-displacement-recurrence-orders",
+      "title": "Kotesovec's width-seven recurrence conjecture for bounded-displacement derangements",
+      "shortTitle": "Kotesovec's Width-Seven Recurrence (OEIS A259780)",
       "authors": [
         "Cole Dexter",
         "GPT 6.2 Astra"
@@ -301,51 +1197,7 @@
       ],
       "venues": [
         "alphaXiv AI Track",
-        "arXiv Edition",
-        "Lean 4 Verified"
-      ],
-      "msc": "Primary 05A15; Secondary 05C45, 20B30",
-      "keywords": [
-        "palindrome",
-        "partial products",
-        "Hamiltonian path",
-        "finite group",
-        "symmetric group",
-        "Lean 4"
-      ],
-      "summary": "Answers Peter Kagey's two questions: there are exactly $764{,}135{,}616$ length-$23$ palindromic Hamiltonian words in $S_4$, forming $31{,}838{,}984$ automorphism orbits.",
-      "abstract": "There are exactly $764{,}135{,}616$ palindromic words of length $23$ in $S_4$ whose successive partial products, including the identity, exhaust the group. They form $31{,}838{,}984$ orbits under group automorphisms. These counts answer two questions of Peter Kagey. We derive a subset recurrence over any finite group, evaluate it for $S_4$, and reproduce the result by an independent search that grows the walk from its middle edge. A Lean formalization proves the recurrence and its specialization to the $23$-step problem. Two C++ programs supply the numerical evaluation.",
-      "verification": "5 Lean 4.33.1 proof modules (11 audited declarations) verify the recurrence and orbit action; two independent C++ programs agree in every terminal class.",
-      "pdfSizeKb": 278,
-      "links": {
-        "pdf": "papers/palindromic-hamiltonian-s4.pdf",
-        "arxivPdf": "papers/arxiv/palindromic-hamiltonian-s4.pdf",
-        "tex": "https://github.com/cole-dexter/research/blob/main/papers/palindromic-hamiltonian-s4.tex",
-        "alphaxiv": "https://www.alphaxiv.org/abs/2611.palindromic-hamiltonian-words-symmetric-group",
-        "lean": "https://github.com/cole-dexter/research/blob/main/proofs/palindromic-hamiltonian/PalTranslations.lean",
-        "note": "https://github.com/cole-dexter/research/blob/main/notes/palindromic-hamiltonian-s4.md"
-      }
-    },
-    {
-      "slug": "bounded-displacement-recurrence-orders",
-      "title": "Kotesovec's width-seven recurrence conjecture for bounded-displacement derangements",
-      "shortTitle": "Kotesovec's Width-Seven Recurrence (OEIS A259780)",
-      "authors": [
-        "Cole Dexter",
-        "GPT 6.2 Astra"
-      ],
-      "date": "2026-11-28",
-      "displayDate": "Nov 28, 2026",
-      "year": 2026,
-      "subjects": [
-        "math.CO"
-      ],
-      "subjectNames": [
-        "Combinatorics"
-      ],
-      "venues": [
-        "alphaXiv AI Track",
-        "arXiv Edition",
+        "arXiv-format PDF",
         "Lean 4 Verified"
       ],
       "msc": "Primary 05A05; Secondary 11B37, 15A15",
@@ -378,8 +1230,8 @@
         "Cole Dexter",
         "GPT 6.2 Astra"
       ],
-      "date": "2026-11-28",
-      "displayDate": "Nov 28, 2026",
+      "date": "2026-11-29",
+      "displayDate": "Nov 29, 2026",
       "year": 2026,
       "subjects": [
         "math.CO"
@@ -389,7 +1241,7 @@
       ],
       "venues": [
         "alphaXiv AI Track",
-        "arXiv Edition",
+        "arXiv-format PDF",
         "Lean 4 Verified"
       ],
       "msc": "Primary 05B45; Secondary 91A46",
@@ -421,8 +1273,8 @@
         "Cole Dexter",
         "GPT 6.2 Astra"
       ],
-      "date": "2026-11-28",
-      "displayDate": "Nov 28, 2026",
+      "date": "2026-11-29",
+      "displayDate": "Nov 29, 2026",
       "year": 2026,
       "subjects": [
         "math.NT"
@@ -432,7 +1284,7 @@
       ],
       "venues": [
         "alphaXiv AI Track",
-        "arXiv Edition",
+        "arXiv-format PDF",
         "Lean 4 Verified"
       ],
       "msc": "11A63, 11B83",
@@ -456,6 +1308,53 @@
         "lean": "https://github.com/cole-dexter/research/blob/main/proofs/oeis-a386609.lean",
         "note": "https://github.com/cole-dexter/research/blob/main/notes/oeis-a386609.md"
       }
+    },
+    {
+      "slug": "meng-cube-free",
+      "title": "A dimension classification for Meng's multiplier bound and the four-dimensional cube-free bound",
+      "shortTitle": "Meng's multiplier bound by dimension and the four-dimensional cube-free bound",
+      "authors": [
+        "Cole Dexter",
+        "Gemini 4 Neon",
+        "GPT 6.2 Astra"
+      ],
+      "date": "2026-11-29",
+      "displayDate": "Nov 29, 2026",
+      "year": 2026,
+      "subjects": [
+        "math.CO",
+        "math.NT"
+      ],
+      "subjectNames": [
+        "Combinatorics",
+        "Number Theory"
+      ],
+      "venues": [
+        "arXiv-format PDF",
+        "Lean 4 Verified"
+      ],
+      "msc": "Primary 11B75; Secondary 05D10, 11B30, 68V20",
+      "keywords": [
+        "Projective cube-free sets",
+        "multiple-free sets",
+        "cyclic groups",
+        "3-adic dual weights",
+        "Meng's conjecture",
+        "Lean 4"
+      ],
+      "summary": "Classifies Meng's multiplier bound across all dimensions—proving it holds if and only if $2\\le d\\le 4$—and establishes the sharp $3N/4$ bound for every projective $4$-cube-free subset of $\\mathbb{Z}_N$.",
+      "abstract": "Yuchen Meng asked whether a subset of $\\mathbb{Z}_N$ omitting at least one of $x,2x,\\ldots,(d-1)x$ for every nonzero $x$ has size at most $(d-1)N/d$ whenever $d\\mid N$. We prove that the bound holds for precisely the dimensions $2\\le d\\le 4$. For $d=4$, a $3$-adic weight gives $4|A|\\le 3N$ for every modulus when the multiplier condition includes zero. Rounding gives the nonzero-generator bound when $4\\mid N$. Meng's reduction gives $4|A|\\le 3N$ for every projective $4$-cube-free set at every modulus. For every $d\\ge 5$, finite cyclic versions of Chapman's integer valuation construction give counterexamples on infinitely many moduli. In July 2026, hypnopump had already refuted the multiplier conjecture at $(5,40)$, lifted that example to every $(5,40q)$, and exhibited examples for $d=7,8$. We give the dimension classification, formal proofs in Lean, and a separate finite computation for the smallest counterexample modulus and the extremal problems at $(5,40)$.",
+      "verification": "Lean 4.33.1 formal proofs (primary proof + supplement, zero sorry, standard axioms) plus reproducible exhaustive finite verifier covering all 111 eligible pairs below 40.",
+      "pdfSizeKb": 469,
+      "links": {
+        "pdf": "papers/meng-cube-free.pdf",
+        "arxivPdf": "papers/arxiv/meng-cube-free.pdf",
+        "tex": "https://github.com/cole-dexter/research/blob/main/papers/meng-cube-free.tex",
+        "alphaxiv": null,
+        "lean": "https://github.com/cole-dexter/research/blob/main/proofs/MengCubeFree.lean",
+        "note": "https://github.com/cole-dexter/research/blob/main/notes/meng-cube-free.md"
+      },
+      "editionNote": "Repository manuscript. The universal multiplier conjecture already had a counterexample. The paper classifies the dimensions and proves the four-dimensional cube-free bound. The general projective-cube conjecture remains open."
     }
   ]
 }

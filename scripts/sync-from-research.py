@@ -48,6 +48,11 @@ def sync_from_dir(research_dir: Path) -> None:
             shutil.copy2(pdf, PUBLIC_ARXIV / pdf.name)
             arxiv_copied += 1
 
+    for pdf in sorted((src_papers / "alphaxiv").rglob("*.pdf")):
+        archive_path = PUBLIC_PAPERS / pdf.relative_to(src_papers)
+        archive_path.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(pdf, archive_path)
+
     catalog = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
     cataloged_slugs: set[str] = set()
     for paper in catalog.get("papers", []):
