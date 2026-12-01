@@ -9,7 +9,7 @@
   --muted: #6b6b6b;
   --rule: #e2e2e2;
   --rule-strong: #000000;
-  --highlight: #fff0a3;
+  --highlight: #e6e6e6;
 }
 
 [data-theme="dark"] {
@@ -19,7 +19,7 @@
   --muted: #8f8f8f;
   --rule: #1f1f1f;
   --rule-strong: #ffffff;
-  --highlight: #554522;
+  --highlight: #262626;
 }
 
 * {
@@ -416,7 +416,7 @@ a {
     --muted: #555555;
     --rule: #cccccc;
     --rule-strong: #000000;
-    --highlight: #fff0a3;
+    --highlight: #e6e6e6;
   }
 
   html {
