@@ -76,7 +76,8 @@
         "alphaxiv": null,
         "lean": "https://github.com/cole-dexter/research/tree/main/proofs/renyi-subadditivity-rank-thresholds",
         "note": "https://github.com/cole-dexter/research/blob/main/papers/renyi-subadditivity-rank-thresholds.md"
-      }
+      },
+      "featured": true
     },
     {
       "slug": "minmax-scenario-completion",
@@ -110,7 +111,8 @@
         "alphaxiv": null,
         "lean": "https://github.com/cole-dexter/research/blob/main/proofs/minmax-scenario-completion/Gap.lean",
         "note": "https://github.com/cole-dexter/research/blob/main/papers/minmax-scenario-completion.md"
-      }
+      },
+      "featured": true
     },
     {
       "slug": "seeded-subtraction-periods",
