@@ -49,30 +49,34 @@
       })();
     </script>
   </head>
-  <body>
+  <body id="top">
     <div class="page">
       <header class="header">
-        <h1 class="name">cole dexter</h1>
+        <h1 class="name"><a href="./">cole dexter</a></h1>
         <nav class="nav" aria-label="Links">
           <a href="https://github.com/cole-dexter/research" target="_blank" rel="noopener noreferrer"
             >research</a
           >
-          <span class="nav-sep" aria-hidden="true">•</span>
+          <span class="nav-sep" aria-hidden="true">&bull;</span>
           <a href="https://github.com/cole-dexter" target="_blank" rel="noopener noreferrer"
             >github</a
           >
-          <span class="nav-sep" aria-hidden="true">•</span>
+          <span class="nav-sep" aria-hidden="true">&bull;</span>
           <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
             <span class="label-dark">dark</span><span class="label-light">light</span>
           </button>
         </nav>
       </header>
 
-      <main>
-        <h2 class="section-label">papers</h2>
+      <nav class="cat-nav" id="cat-nav" aria-label="Categories"></nav>
+
+      <main id="catalog" aria-live="polite">
         <span id="featured-description" hidden>Featured paper</span>
-        <ol class="work-list" id="work-list" aria-label="Papers"></ol>
       </main>
+
+      <footer class="footer">
+        <a href="#top" class="back-top">↑ top</a>
+      </footer>
     </div>
 
     <script type="module" src="app.js"></script>

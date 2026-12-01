@@ -9,9 +9,274 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "updatedAt": "2026-11-30"
+    "updatedAt": "2026-12-01"
   },
   "papers": [
+    {
+      "slug": "qutrit-bell-schmidt-number",
+      "title": "Two-block positivity and Schmidt number for Bell-diagonal qutrit pairs",
+      "authors": [
+        "Cole Dexter",
+        "GPT 6.2 Astra"
+      ],
+      "date": "2026-12-01",
+      "displayDate": "Dec 1, 2026",
+      "year": 2026,
+      "category": "quantum-information",
+      "subjects": [
+        "quant-ph"
+      ],
+      "subjectNames": [
+        "Quantum Physics"
+      ],
+      "venues": [
+        "Repository Edition",
+        "arXiv Edition",
+        "Lean 4 Verified"
+      ],
+      "pdfSizeKb": 353,
+      "links": {
+        "pdf": "papers/qutrit-bell-schmidt-number.pdf",
+        "arxivPdf": "papers/arxiv/qutrit-bell-schmidt-number.pdf",
+        "tex": "https://github.com/cole-dexter/research/blob/main/papers/qutrit-bell-schmidt-number.tex",
+        "alphaxiv": null,
+        "lean": "https://github.com/cole-dexter/research/tree/main/proofs/qutrit-bell-schmidt-number",
+        "note": "https://github.com/cole-dexter/research/blob/main/papers/qutrit-bell-schmidt-number.md"
+      }
+    },
+    {
+      "slug": "renyi-subadditivity-rank-thresholds",
+      "title": "Sharp joint-rank thresholds for Rényi subadditivity and entanglement distribution",
+      "authors": [
+        "Cole Dexter",
+        "GPT 6.2 Astra"
+      ],
+      "date": "2026-12-01",
+      "displayDate": "Dec 1, 2026",
+      "year": 2026,
+      "category": "quantum-information",
+      "subjects": [
+        "quant-ph",
+        "math-ph"
+      ],
+      "subjectNames": [
+        "Quantum Physics",
+        "Mathematical Physics"
+      ],
+      "venues": [
+        "Repository Edition",
+        "arXiv Edition",
+        "Lean 4 Verified"
+      ],
+      "pdfSizeKb": 309,
+      "links": {
+        "pdf": "papers/renyi-subadditivity-rank-thresholds.pdf",
+        "arxivPdf": "papers/arxiv/renyi-subadditivity-rank-thresholds.pdf",
+        "tex": "https://github.com/cole-dexter/research/blob/main/papers/renyi-subadditivity-rank-thresholds.tex",
+        "alphaxiv": null,
+        "lean": "https://github.com/cole-dexter/research/tree/main/proofs/renyi-subadditivity-rank-thresholds",
+        "note": "https://github.com/cole-dexter/research/blob/main/papers/renyi-subadditivity-rank-thresholds.md"
+      }
+    },
+    {
+      "slug": "minmax-scenario-completion",
+      "title": "A tight approximation threshold for worst-case total completion time under scenarios",
+      "authors": [
+        "Cole Dexter",
+        "GPT 6.2 Astra"
+      ],
+      "date": "2026-12-01",
+      "displayDate": "Dec 1, 2026",
+      "year": 2026,
+      "category": "computer-science",
+      "subjects": [
+        "cs.DS",
+        "math.OC"
+      ],
+      "subjectNames": [
+        "Data Structures and Algorithms",
+        "Optimization and Control"
+      ],
+      "venues": [
+        "Repository Edition",
+        "arXiv Edition",
+        "Lean 4 Verified"
+      ],
+      "pdfSizeKb": 266,
+      "links": {
+        "pdf": "papers/minmax-scenario-completion.pdf",
+        "arxivPdf": "papers/arxiv/minmax-scenario-completion.pdf",
+        "tex": "https://github.com/cole-dexter/research/blob/main/papers/minmax-scenario-completion.tex",
+        "alphaxiv": null,
+        "lean": "https://github.com/cole-dexter/research/blob/main/proofs/minmax-scenario-completion/Gap.lean",
+        "note": "https://github.com/cole-dexter/research/blob/main/papers/minmax-scenario-completion.md"
+      }
+    },
+    {
+      "slug": "seeded-subtraction-periods",
+      "title": "The exact period of the Miklós–Post subtraction game",
+      "authors": [
+        "Cole Dexter",
+        "GPT 6.2 Astra"
+      ],
+      "date": "2026-12-01",
+      "displayDate": "Dec 1, 2026",
+      "year": 2026,
+      "category": "combinatorics",
+      "subjects": [
+        "math.CO",
+        "cs.DM"
+      ],
+      "subjectNames": [
+        "Combinatorics",
+        "Discrete Mathematics"
+      ],
+      "venues": [
+        "Repository Edition",
+        "arXiv Edition",
+        "Lean 4 Verified"
+      ],
+      "pdfSizeKb": 316,
+      "links": {
+        "pdf": "papers/seeded-subtraction-periods.pdf",
+        "arxivPdf": "papers/arxiv/seeded-subtraction-periods.pdf",
+        "tex": "https://github.com/cole-dexter/research/blob/main/papers/seeded-subtraction-periods.tex",
+        "alphaxiv": null,
+        "lean": "https://github.com/cole-dexter/research/blob/main/proofs/seeded-subtraction-periods/Interlacing.lean",
+        "note": "https://github.com/cole-dexter/research/blob/main/papers/seeded-subtraction-periods.md"
+      }
+    },
+    {
+      "slug": "fixed-hamming-levenshtein-levels",
+      "title": "Counting words at every fixed Hamming–Levenshtein gap",
+      "authors": [
+        "Cole Dexter",
+        "GPT 6.2 Astra"
+      ],
+      "date": "2026-12-01",
+      "displayDate": "Dec 1, 2026",
+      "year": 2026,
+      "category": "computer-science",
+      "subjects": [
+        "cs.DM",
+        "math.CO"
+      ],
+      "subjectNames": [
+        "Discrete Mathematics",
+        "Combinatorics"
+      ],
+      "venues": [
+        "Repository Edition",
+        "arXiv Edition"
+      ],
+      "pdfSizeKb": 322,
+      "links": {
+        "pdf": "papers/fixed-hamming-levenshtein-levels.pdf",
+        "arxivPdf": "papers/arxiv/fixed-hamming-levenshtein-levels.pdf",
+        "tex": "https://github.com/cole-dexter/research/blob/main/papers/fixed-hamming-levenshtein-levels.tex",
+        "alphaxiv": null,
+        "lean": null,
+        "note": "https://github.com/cole-dexter/research/blob/main/papers/fixed-hamming-levenshtein-levels.md"
+      }
+    },
+    {
+      "slug": "extremal-graph-localization",
+      "title": "Extremal vertex and edge metric dimensions of leafless graphs",
+      "authors": [
+        "Cole Dexter",
+        "GPT 6.2 Astra"
+      ],
+      "date": "2026-12-01",
+      "displayDate": "Dec 1, 2026",
+      "year": 2026,
+      "category": "graph-theory",
+      "subjects": [
+        "math.CO"
+      ],
+      "subjectNames": [
+        "Combinatorics"
+      ],
+      "venues": [
+        "Repository Edition",
+        "arXiv Edition",
+        "Lean 4 Verified"
+      ],
+      "pdfSizeKb": 310,
+      "links": {
+        "pdf": "papers/extremal-graph-localization.pdf",
+        "arxivPdf": "papers/arxiv/extremal-graph-localization.pdf",
+        "tex": "https://github.com/cole-dexter/research/blob/main/papers/extremal-graph-localization.tex",
+        "alphaxiv": null,
+        "lean": "https://github.com/cole-dexter/research/blob/main/proofs/extremal-graph-localization/Midpoint.lean",
+        "note": "https://github.com/cole-dexter/research/blob/main/papers/extremal-graph-localization.md"
+      }
+    },
+    {
+      "slug": "almost-uniform-social-golfer",
+      "title": "Exact round counts for social golfer schedules with adjacent group sizes",
+      "authors": [
+        "Cole Dexter",
+        "GPT 6.2 Astra"
+      ],
+      "date": "2026-12-01",
+      "displayDate": "Dec 1, 2026",
+      "year": 2026,
+      "category": "combinatorics",
+      "subjects": [
+        "math.CO"
+      ],
+      "subjectNames": [
+        "Combinatorics"
+      ],
+      "venues": [
+        "Repository Edition",
+        "arXiv Edition",
+        "Lean 4 Verified"
+      ],
+      "pdfSizeKb": 285,
+      "links": {
+        "pdf": "papers/almost-uniform-social-golfer.pdf",
+        "arxivPdf": "papers/arxiv/almost-uniform-social-golfer.pdf",
+        "tex": "https://github.com/cole-dexter/research/blob/main/papers/almost-uniform-social-golfer.tex",
+        "alphaxiv": null,
+        "lean": "https://github.com/cole-dexter/research/blob/main/proofs/almost-uniform-social-golfer/ScheduleMoments.lean",
+        "note": "https://github.com/cole-dexter/research/blob/main/papers/almost-uniform-social-golfer.md"
+      }
+    },
+    {
+      "slug": "three-run-hamming-levenshtein",
+      "title": "Three-run words and the deficit-four class of the Hamming–Levenshtein gap",
+      "authors": [
+        "Cole Dexter",
+        "GPT 6.2 Astra"
+      ],
+      "date": "2026-12-01",
+      "displayDate": "Dec 1, 2026",
+      "year": 2026,
+      "category": "computer-science",
+      "subjects": [
+        "cs.DM",
+        "cs.DS"
+      ],
+      "subjectNames": [
+        "Discrete Mathematics",
+        "Data Structures and Algorithms"
+      ],
+      "venues": [
+        "Repository Edition",
+        "arXiv Edition",
+        "Lean 4 Verified"
+      ],
+      "pdfSizeKb": 374,
+      "links": {
+        "pdf": "papers/three-run-hamming-levenshtein.pdf",
+        "arxivPdf": "papers/arxiv/three-run-hamming-levenshtein.pdf",
+        "tex": "https://github.com/cole-dexter/research/blob/main/papers/three-run-hamming-levenshtein.tex",
+        "alphaxiv": null,
+        "lean": "https://github.com/cole-dexter/research/tree/main/proofs/three-run-edit-gap",
+        "note": "https://github.com/cole-dexter/research/blob/main/papers/three-run-hamming-levenshtein.md"
+      }
+    },
     {
       "slug": "oeis-a186564",
       "title": "Ternary arrays of width seven with commuting adjacent subblocks",
@@ -54,7 +319,8 @@
         "alphaxiv": "https://www.alphaxiv.org/abs/2611.ternary-width-seven-commuting-subblocks",
         "lean": "https://github.com/cole-dexter/open-math-agents/blob/b64b895bdf78d6ec7ec3b72d83945e97a162ae60/proofs/oeis-a186564.lean",
         "note": "https://github.com/cole-dexter/research/blob/main/papers/oeis-a186564.md"
-      }
+      },
+      "category": "combinatorics"
     },
     {
       "slug": "disk-tiling-generating-function",
@@ -99,7 +365,8 @@
         "alphaxiv": "https://www.alphaxiv.org/abs/2611.corrected-quasipolynomial-monohedral-disk-tilings",
         "lean": "https://github.com/cole-dexter/open-math-agents/blob/c355b5835f3c09d7539a6e8ca783519831c98529/proofs/oeis-a296362.lean",
         "note": "https://github.com/cole-dexter/research/blob/main/papers/disk-tiling-generating-function.md"
-      }
+      },
+      "category": "combinatorics"
     },
     {
       "slug": "uniqueness-tetration-equation",
@@ -143,7 +410,8 @@
         "alphaxiv": "https://www.alphaxiv.org/abs/2611.unique-real-root-tetration-equation",
         "lean": "https://github.com/cole-dexter/open-math-agents/blob/e34ee3ece2613362def9159af0c72ba5c9b85d21/proofs/oeis-a356810.lean",
         "note": "https://github.com/cole-dexter/research/blob/main/notes/open-problem-publication-review.md#L23"
-      }
+      },
+      "category": "analysis"
     },
     {
       "slug": "oeis-a300859",
@@ -188,7 +456,8 @@
         "alphaxiv": "https://www.alphaxiv.org/abs/2611.prime-powers-neutral-counting-records",
         "lean": "https://github.com/cole-dexter/open-math-agents/blob/06244e6fca80511c70f4dd111a5147a51c42a468/proofs/oeis-a300859.lean",
         "note": "https://github.com/cole-dexter/research/blob/main/papers/oeis-a300859.md"
-      }
+      },
+      "category": "number-theory"
     },
     {
       "slug": "kimberling-upper-approximants",
@@ -232,7 +501,8 @@
         "alphaxiv": "https://www.alphaxiv.org/abs/2611.kimberling-upper-approximates-square-root-two",
         "lean": "https://github.com/cole-dexter/open-math-agents/blob/4bfd58f5c4fb3074cc2507d79487b7d1329202bb/proofs/oeis-a143528.lean",
         "note": "https://github.com/cole-dexter/research/blob/main/papers/kimberling-upper-approximants.md"
-      }
+      },
+      "category": "number-theory"
     },
     {
       "slug": "powerful-residue-classes",
@@ -276,7 +546,8 @@
         "alphaxiv": "https://www.alphaxiv.org/abs/2611.residue-class-powerful-integers",
         "lean": "https://github.com/cole-dexter/open-math-agents/blob/2de4498a755da2471d6f1b90b35b6fc51f3f1884/proofs/oeis-a396324.lean",
         "note": "https://github.com/cole-dexter/research/blob/main/papers/powerful-residue-classes.md"
-      }
+      },
+      "category": "number-theory"
     },
     {
       "slug": "tableau-row-growth",
@@ -321,7 +592,8 @@
         "alphaxiv": "https://www.alphaxiv.org/abs/2611.common-growth-tableau-row-sums",
         "lean": "https://github.com/cole-dexter/open-math-agents/blob/d8186f42812f4ee2368febf7473eb952ca714e7c/proofs/oeis-a186232.lean",
         "note": "https://github.com/cole-dexter/research/blob/main/papers/tableau-row-growth.md"
-      }
+      },
+      "category": "combinatorics"
     },
     {
       "slug": "pain-odd-powers",
@@ -370,7 +642,8 @@
         "alphaxiv": "https://www.alphaxiv.org/abs/2611.finite-odd-convex-permutation-sums",
         "lean": "https://github.com/cole-dexter/research/blob/main/proofs/PainOddPowers.lean",
         "note": "https://github.com/cole-dexter/research/blob/main/notes/pain-odd-powers.md"
-      }
+      },
+      "category": "combinatorics"
     },
     {
       "slug": "fibonacci-bisection-prefixes",
@@ -418,7 +691,8 @@
         "leanAdditional": [
           "https://github.com/lefttosolve2/open-math-agents/blob/3e09913bcfe8fc04134c324f1b47b30c6440f2bc/proofs/oeis-a339054.lean"
         ]
-      }
+      },
+      "category": "combinatorics"
     },
     {
       "slug": "five-factor-records",
@@ -465,7 +739,8 @@
         "alphaxiv": "https://www.alphaxiv.org/abs/2611.prime-divisors-five-factor-records",
         "lean": "https://github.com/lefttosolve2/open-math-agents/blob/a6887e210657ad18974e7b0ad0fa1b62373dbfb9/proofs/oeis-a291834.lean",
         "note": "https://github.com/cole-dexter/research/blob/main/notes/open-problem-publication-review.md#L12"
-      }
+      },
+      "category": "number-theory"
     },
     {
       "slug": "anomalous-cancellation-base-fourteen",
@@ -509,7 +784,8 @@
         "alphaxiv": "https://www.alphaxiv.org/abs/2611.anomalous-cancellation-base-fourteen",
         "lean": "https://github.com/cole-dexter/open-math-agents/blob/6b8cce6bddb7d1e27c50c92911baf32a18f212a0/proofs/oeis-a366412.lean",
         "note": "https://github.com/cole-dexter/research/blob/main/notes/open-problem-publication-review.md#L13"
-      }
+      },
+      "category": "number-theory"
     },
     {
       "slug": "oeis-a145053",
@@ -553,7 +829,8 @@
         "alphaxiv": "https://www.alphaxiv.org/abs/2611.square-arrays-three-by-three-window-sum-two",
         "lean": "https://github.com/lefttosolve2/open-math-agents/blob/cc2bbd1cb88f4b31bbf433c08d690d11986b8dce/proofs/oeis-a145053.lean",
         "note": "https://github.com/cole-dexter/research/blob/main/papers/oeis-a145053.md"
-      }
+      },
+      "category": "combinatorics"
     },
     {
       "slug": "alternating-fibonacci-lucas-lengths",
@@ -598,7 +875,8 @@
         "alphaxiv": "https://www.alphaxiv.org/abs/2611.alternating-fibonacci-lucas-length-differences",
         "lean": "https://github.com/cole-dexter/open-math-agents/blob/664b7cf5db090cf05e9bf5d7d9700369cede4c61/proofs/oeis-a353657.lean",
         "note": "https://github.com/cole-dexter/research/blob/main/papers/alternating-fibonacci-lucas-lengths.md"
-      }
+      },
+      "category": "number-theory"
     },
     {
       "slug": "greedy-coprime-omega-permutation",
@@ -643,7 +921,8 @@
         "alphaxiv": "https://www.alphaxiv.org/abs/2611.greedy-coprime-permutation-prime-factor-counts",
         "lean": "https://github.com/cole-dexter/open-math-agents/blob/f2227b51eacee3edeec7d53638ddd0244ab36502/proofs/oeis-a372974.lean",
         "note": "https://github.com/cole-dexter/research/blob/main/papers/greedy-coprime-omega-permutation.md"
-      }
+      },
+      "category": "number-theory"
     },
     {
       "slug": "mo-456138",
@@ -687,7 +966,8 @@
         "alphaxiv": "https://www.alphaxiv.org/abs/2611.binary-recurrence-partition-word-ranks",
         "lean": "https://github.com/lefttosolve2/open-math-agents/blob/f8565ee91daad94e81f915e6f62bf943dc48d1f4/proofs/mo-456138.lean",
         "note": "https://github.com/cole-dexter/research/blob/main/papers/mo-456138.md"
-      }
+      },
+      "category": "combinatorics"
     },
     {
       "slug": "farey-grid-coincidences",
@@ -731,7 +1011,8 @@
         "alphaxiv": "https://www.alphaxiv.org/abs/2611.farey-fractions-grid-rank-coincidences",
         "lean": "https://github.com/lefttosolve2/open-math-agents/blob/7d8847aec7e76128e70c508a62c03bafa1daf264/proofs/oeis-a363321.lean",
         "note": "https://github.com/cole-dexter/research/blob/main/notes/open-problem-publication-review.md#L18"
-      }
+      },
+      "category": "number-theory"
     },
     {
       "slug": "subgroups-of-prime-nondivisors",
@@ -775,7 +1056,8 @@
         "alphaxiv": "https://www.alphaxiv.org/abs/2611.subgroup-containment-prime-nondivisors",
         "lean": "https://github.com/lefttosolve2/open-math-agents/blob/9371fc5e6600e97a87962dc6a2c28f28e5617c36/proofs/oeis-a351899.lean",
         "note": "https://github.com/cole-dexter/research/blob/main/notes/open-problem-publication-review.md#L19"
-      }
+      },
+      "category": "number-theory"
     },
     {
       "slug": "corner-toothpick-equality",
@@ -819,7 +1101,8 @@
         "alphaxiv": "https://www.alphaxiv.org/abs/2611.corner-toothpick-triangular-equality",
         "lean": "https://github.com/cole-dexter/open-math-agents/blob/db2d87115082ef80fa98a5da0daeeec72ae3a648/proofs/oeis-a153010.lean",
         "note": "https://github.com/cole-dexter/research/blob/main/papers/corner-toothpick-equality.md"
-      }
+      },
+      "category": "combinatorics"
     },
     {
       "slug": "divisor-fibonacci-growth",
@@ -863,7 +1146,8 @@
         "alphaxiv": "https://www.alphaxiv.org/abs/2611.golden-ratio-growth-divisor-recurrence",
         "lean": "https://github.com/cole-dexter/open-math-agents/blob/cbaed72e023f9ae1c853a6ea4ec6d7bb8b5e3840/proofs/oeis-a293636.lean",
         "note": "https://github.com/cole-dexter/research/blob/main/papers/divisor-fibonacci-growth.md"
-      }
+      },
+      "category": "number-theory"
     },
     {
       "slug": "prime-square-sum-transform",
@@ -907,7 +1191,8 @@
         "alphaxiv": "https://www.alphaxiv.org/abs/2611.first-nonintegral-prime-square-sum-transform",
         "lean": "https://github.com/cole-dexter/open-math-agents/blob/11400cd85d6c12adec2cbbd0d03f1e9e809ee8cc/proofs/oeis-a356639.lean",
         "note": "https://github.com/cole-dexter/research/blob/main/papers/prime-square-sum-transform.md"
-      }
+      },
+      "category": "number-theory"
     },
     {
       "slug": "oeis-a378980",
@@ -951,7 +1236,8 @@
         "alphaxiv": "https://www.alphaxiv.org/abs/2611.karttunen-prime-shift-coprimality",
         "lean": "https://github.com/cole-dexter/open-math-agents/blob/58083906df09f53fa3d5d227369c83472bf48d30/proofs/oeis-a378980.lean",
         "note": "https://github.com/cole-dexter/research/blob/main/notes/oeis-a378980.md"
-      }
+      },
+      "category": "number-theory"
     },
     {
       "slug": "palindromic-hamiltonian-s4",
@@ -997,7 +1283,8 @@
         "note": "https://github.com/cole-dexter/research/blob/main/notes/palindromic-hamiltonian-s4.md",
         "publishedPdf": "papers/alphaxiv/v1/palindromic-hamiltonian-s4.pdf"
       },
-      "editionNote": "The linked repository PDFs include the later Lean certificate for both cardinalities. The alphaXiv link points to the earlier published version."
+      "editionNote": "The linked repository PDFs include the later Lean certificate for both cardinalities. The alphaXiv link points to the earlier published version.",
+      "category": "combinatorics"
     },
     {
       "slug": "triangle-regular-spectrum",
@@ -1042,7 +1329,8 @@
         "alphaxiv": "https://www.alphaxiv.org/abs/2611.forbidden-triangle-degrees-deficits",
         "lean": "https://github.com/cole-dexter/research/blob/main/proofs/triangle-regular-spectrum/TriangleSpectrum.lean",
         "note": "https://github.com/cole-dexter/research/blob/main/notes/triangle-regular-spectrum.md"
-      }
+      },
+      "category": "graph-theory"
     },
     {
       "slug": "small-triangle-regular-graphs",
@@ -1086,7 +1374,8 @@
         "alphaxiv": "https://www.alphaxiv.org/abs/2611.triangle-regular-graphs-minimum-orders",
         "lean": "https://github.com/cole-dexter/research/blob/main/proofs/small-triangle-regular-graphs/SmallTriangleMinima.lean",
         "note": "https://github.com/cole-dexter/research/blob/main/notes/small-triangle-regular-graphs.md"
-      }
+      },
+      "category": "graph-theory"
     },
     {
       "slug": "fixed-lozenge-polynomials",
@@ -1131,7 +1420,8 @@
         "alphaxiv": "https://www.alphaxiv.org/abs/2611.triangular-honeycomb-matchings",
         "lean": "https://github.com/cole-dexter/research/blob/main/proofs/fixed-lozenges/LozengeMain.lean",
         "note": "https://github.com/cole-dexter/research/blob/main/notes/fixed-lozenge-polynomials.md"
-      }
+      },
+      "category": "combinatorics"
     },
     {
       "slug": "two-colour-flip-graph-order",
@@ -1176,7 +1466,8 @@
         "alphaxiv": "https://www.alphaxiv.org/abs/2611.two-colour-flip-graphs-minimum-order",
         "lean": "https://github.com/cole-dexter/research/blob/main/proofs/FlipGraphOrder.lean",
         "note": "https://github.com/cole-dexter/research/blob/main/notes/FlipGraphOrder.md"
-      }
+      },
+      "category": "graph-theory"
     },
     {
       "slug": "bounded-displacement-recurrence-orders",
@@ -1220,7 +1511,8 @@
         "alphaxiv": "https://www.alphaxiv.org/abs/2611.width-seven-derangements-recurrence",
         "lean": "https://github.com/cole-dexter/research/blob/main/proofs/BoundedDisplacementMinimalSeven.lean",
         "note": "https://github.com/cole-dexter/research/blob/main/notes/bounded-displacement-recurrence-orders.md"
-      }
+      },
+      "category": "combinatorics"
     },
     {
       "slug": "packit-half-gap",
@@ -1263,7 +1555,8 @@
         "alphaxiv": "https://www.alphaxiv.org/abs/2611.packit-perfect-rectangular-packings",
         "lean": "https://github.com/cole-dexter/research/blob/main/proofs/packit-half-gap.lean",
         "note": "https://github.com/cole-dexter/research/blob/main/notes/packit-half-gap.md"
-      }
+      },
+      "category": "combinatorics"
     },
     {
       "slug": "alternating-decimal-block-sums",
@@ -1307,7 +1600,8 @@
         "alphaxiv": "https://www.alphaxiv.org/abs/2611.alternating-block-sums-decimal-powers",
         "lean": "https://github.com/cole-dexter/research/blob/main/proofs/oeis-a386609.lean",
         "note": "https://github.com/cole-dexter/research/blob/main/notes/oeis-a386609.md"
-      }
+      },
+      "category": "number-theory"
     },
     {
       "slug": "meng-cube-free",
@@ -1354,7 +1648,34 @@
         "lean": "https://github.com/cole-dexter/research/blob/main/proofs/MengCubeFree.lean",
         "note": "https://github.com/cole-dexter/research/blob/main/notes/meng-cube-free.md"
       },
-      "editionNote": "Repository manuscript. The universal multiplier conjecture already had a counterexample. The paper classifies the dimensions and proves the four-dimensional cube-free bound. The general projective-cube conjecture remains open."
+      "editionNote": "Repository manuscript. The universal multiplier conjecture already had a counterexample. The paper classifies the dimensions and proves the four-dimensional cube-free bound. The general projective-cube conjecture remains open.",
+      "category": "combinatorics"
+    }
+  ],
+  "categories": [
+    {
+      "id": "combinatorics",
+      "label": "combinatorics"
+    },
+    {
+      "id": "number-theory",
+      "label": "number theory"
+    },
+    {
+      "id": "graph-theory",
+      "label": "graph theory"
+    },
+    {
+      "id": "computer-science",
+      "label": "computer science"
+    },
+    {
+      "id": "quantum-information",
+      "label": "quantum information"
+    },
+    {
+      "id": "analysis",
+      "label": "analysis"
     }
   ]
 }
