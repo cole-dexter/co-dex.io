@@ -9,9 +9,75 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "updatedAt": "2026-12-01"
+    "updatedAt": "2026-12-02"
   },
   "papers": [
+    {
+      "slug": "oeis-a146123-square-four-arrays",
+      "title": "Complete resolution of Colin Barker's conjecture for OEIS A146123 via strip-automaton transfer matrices and finite-difference polynomiality",
+      "authors": [
+        "Cole Dexter",
+        "Gemini 4 Neon"
+      ],
+      "date": "2026-12-02",
+      "displayDate": "Dec 2, 2026",
+      "year": 2026,
+      "category": "combinatorics",
+      "subjects": [
+        "math.CO"
+      ],
+      "subjectNames": [
+        "Combinatorics"
+      ],
+      "venues": [
+        "Repository Edition",
+        "arXiv Edition",
+        "Lean 4 Verified"
+      ],
+      "pdfSizeKb": 350,
+      "links": {
+        "pdf": "papers/oeis-a146123-square-four-arrays.pdf",
+        "arxivPdf": "papers/arxiv/oeis-a146123-square-four-arrays.pdf",
+        "tex": "https://github.com/cole-dexter/research/blob/main/papers/oeis-a146123-square-four-arrays.tex",
+        "alphaxiv": null,
+        "lean": "https://github.com/cole-dexter/research/blob/main/proofs/OEISA146123.lean",
+        "note": "https://github.com/cole-dexter/research/blob/main/notes/oeis-a146123.md"
+      }
+    },
+    {
+      "slug": "ola-tree-encodings",
+      "title": "Ordered leaf attachment encodings of phylogenetic trees: SPR perturbation bounds, negative-entry laws, and agreement-forest constants",
+      "authors": [
+        "Cole Dexter",
+        "Gemini 4 Neon"
+      ],
+      "date": "2026-12-02",
+      "displayDate": "Dec 2, 2026",
+      "year": 2026,
+      "category": "quantitative-biology",
+      "subjects": [
+        "q-bio.PE",
+        "math.CO"
+      ],
+      "subjectNames": [
+        "Populations and Evolution",
+        "Combinatorics"
+      ],
+      "venues": [
+        "Repository Edition",
+        "arXiv Edition",
+        "Lean 4 Verified"
+      ],
+      "pdfSizeKb": 440,
+      "links": {
+        "pdf": "papers/ola-tree-encodings.pdf",
+        "arxivPdf": "papers/arxiv/ola-tree-encodings.pdf",
+        "tex": "https://github.com/cole-dexter/research/blob/main/papers/ola-tree-encodings.tex",
+        "alphaxiv": null,
+        "lean": "https://github.com/cole-dexter/research/tree/main/proofs/ola-tree-encodings",
+        "note": "https://github.com/cole-dexter/research/blob/main/papers/ola-tree-encodings.md"
+      }
+    },
     {
       "slug": "qutrit-bell-schmidt-number",
       "title": "Two-block positivity and Schmidt number for Bell-diagonal qutrit pairs",
@@ -1674,6 +1740,10 @@
     {
       "id": "quantum-information",
       "label": "quantum information"
+    },
+    {
+      "id": "quantitative-biology",
+      "label": "quantitative biology"
     },
     {
       "id": "analysis",

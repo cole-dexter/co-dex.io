@@ -4,9 +4,9 @@ Mathematics papers by [Cole Dexter](https://github.com/cole-dexter) and the AI c
 
 ## Features
 
-- A chronological list with paper titles, joint co-authors, mathematical subjects, and links to proof sources. Preprints link to their alphaXiv records. Repository manuscripts link to their research notes.
+- A categorized chronological list (`combinatorics`, `number theory`, `graph theory`, `computer science`, `quantum information`, `quantitative biology`, `analysis`) with paper titles, joint co-authors, subjects, and links to proof sources. Preprints link to their alphaXiv records; repository manuscripts link to their research notes.
 - Joint PDFs are served at `/papers/<slug>.pdf`. The published PDF link opens the public edition at `/papers/arxiv/<slug>.pdf`, or its archived release when a newer repository edition exists.
-- KaTeX mathematical typesetting, paper deep-links (`#<slug>`), and light/dark reading modes.
+- KaTeX mathematical typesetting, URL-synced category filtering (`?cat=<id>`), paper deep-links (`#<slug>`), and monochrome light / OLED dark modes.
 - **Zero-build static deployment** — pure HTML, CSS, ES Modules, and JSON in `public/`.
 
 ## Repository Layout
