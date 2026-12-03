@@ -299,12 +299,36 @@ document.getElementById("theme-toggle").addEventListener("click", () => {
   } catch {}
 });
 
+const PROJECT_ICONS = {
+  // Rising breakthrough index / constellation trajectory
+  novum: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+    <path d="M3 20H21"/>
+    <path d="M4 16L9 12L13 14L20 5"/>
+    <circle cx="9" cy="12" r="1.5" fill="currentColor" stroke="none"/>
+    <circle cx="13" cy="14" r="1.5" fill="currentColor" stroke="none"/>
+    <circle cx="20" cy="5" r="2" fill="currentColor" stroke="none"/>
+    <path d="M4 9H7M4 5H10" opacity="0.45"/>
+  </svg>`,
+  // Topographic climate contours & wildfire spread front
+  climate: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 3.5C14.8 7 17 9.6 17 13a5 5 0 0 1-10 0c0-2 1-3.9 2.3-5.6.3 1.5 1.1 2.2 2 2.4C10.9 7.6 11.4 5.5 12 3.5Z"/>
+    <path d="M12 18a2 2 0 0 0 2-2c0-1.1-.8-2-2-3.2-1.2 1.2-2 2.1-2 3.2a2 2 0 0 0 2 2Z" opacity="0.55"/>
+    <path d="M3.5 19.5c2.2-1 4.2-1 6.4 0s4.2 1 6.4 0 3.2-.8 4.2-.3" opacity="0.45"/>
+  </svg>`,
+  default: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true">
+    <rect x="4" y="4" width="16" height="16"/>
+    <path d="M8 9l3 3-3 3M13 15h3"/>
+  </svg>`,
+};
+
 function renderProjects(projects) {
   if (!projectList) return;
   if (projectsCount) projectsCount.textContent = String(projects.length);
   projectList.innerHTML = projects
     .map((proj) => {
       const primaryUrl = proj.links?.live || proj.links?.github || "#";
+      const iconSvg = PROJECT_ICONS[proj.icon] || PROJECT_ICONS.default;
+      const blurb = proj.tagline || proj.description || "";
       const links = [
         proj.links?.live && link(proj.links.live, "live"),
         proj.links?.github && link(proj.links.github, "github"),
@@ -312,14 +336,19 @@ function renderProjects(projects) {
 
       return `
         <li class="project" id="${esc(proj.slug)}">
-          <div class="project-head">
-            <a class="project-name" href="${esc(primaryUrl)}" target="_blank" rel="noopener noreferrer">${esc(
+          <div class="project-top">
+            <span class="project-icon">${iconSvg}</span>
+            <div class="project-heading">
+              <a class="project-name" href="${esc(primaryUrl)}" target="_blank" rel="noopener noreferrer">${esc(
         proj.name
       )}</a>
+            </div>
+          </div>
+          ${blurb ? `<p class="project-desc">${esc(blurb)}</p>` : ""}
+          <div class="project-foot">
+            <span class="project-links">${links.join("")}</span>
             ${proj.stack ? `<span class="project-stack">${esc(proj.stack)}</span>` : ""}
           </div>
-          ${proj.description ? `<p class="project-desc">${esc(proj.description)}</p>` : ""}
-          ${links.length ? `<div class="project-links">${links.join("")}</div>` : ""}
         </li>`;
     })
     .join("");
