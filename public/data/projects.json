@@ -1,0 +1,24 @@
+{
+  "projects": [
+    {
+      "slug": "novum-index",
+      "name": "novum-index",
+      "description": "Open-source interactive tracker, visualization suite, and transparent impact ranking of AI-assisted and AI-led scientific breakthroughs (1969–2026).",
+      "stack": "JavaScript",
+      "links": {
+        "live": "https://novumindex.org",
+        "github": "https://github.com/cole-dexter/novum-index"
+      }
+    },
+    {
+      "slug": "california-climate-model",
+      "name": "california-climate-model",
+      "description": "Homelab-ready California climate observatory & wildfire risk engine — live NOAA/NIFC/USGS feeds, Canadian FWI, 2D Rothermel spread, Monte Carlo ensembles, FastAPI/Leaflet UI & k3s/Proxmox.",
+      "stack": "Python",
+      "links": {
+        "live": null,
+        "github": "https://github.com/cole-dexter/california-climate-model"
+      }
+    }
+  ]
+}

@@ -3,6 +3,9 @@
  * To add work, append an entry to public/data/papers.json.
  */
 
+const projectList = document.getElementById("project-list");
+const projectsCount = document.getElementById("projects-count");
+const papersCount = document.getElementById("papers-count");
 const searchRow = document.getElementById("search-row");
 const searchInput = document.getElementById("paper-search");
 const searchStatus = document.getElementById("search-status");
@@ -296,11 +299,46 @@ document.getElementById("theme-toggle").addEventListener("click", () => {
   } catch {}
 });
 
+function renderProjects(projects) {
+  if (!projectList) return;
+  if (projectsCount) projectsCount.textContent = String(projects.length);
+  projectList.innerHTML = projects
+    .map((proj) => {
+      const primaryUrl = proj.links?.live || proj.links?.github || "#";
+      const links = [
+        proj.links?.live && link(proj.links.live, "live"),
+        proj.links?.github && link(proj.links.github, "github"),
+      ].filter(Boolean);
+
+      return `
+        <li class="project" id="${esc(proj.slug)}">
+          <div class="project-head">
+            <a class="project-name" href="${esc(primaryUrl)}" target="_blank" rel="noopener noreferrer">${esc(
+        proj.name
+      )}</a>
+            ${proj.stack ? `<span class="project-stack">${esc(proj.stack)}</span>` : ""}
+          </div>
+          ${proj.description ? `<p class="project-desc">${esc(proj.description)}</p>` : ""}
+          ${links.length ? `<div class="project-links">${links.join("")}</div>` : ""}
+        </li>`;
+    })
+    .join("");
+}
+
 async function init() {
   syncThemeColor();
   try {
-    const res = await fetch("data/papers.json", { cache: "no-cache" });
-    const data = await res.json();
+    const [papersRes, projectsRes] = await Promise.all([
+      fetch("data/papers.json", { cache: "no-cache" }),
+      fetch("data/projects.json", { cache: "no-cache" }).catch(() => null),
+    ]);
+
+    if (projectsRes && projectsRes.ok) {
+      const projData = await projectsRes.json();
+      renderProjects(Array.isArray(projData.projects) ? projData.projects : []);
+    }
+
+    const data = await papersRes.json();
     state.categories = Array.isArray(data.categories) ? data.categories : [];
     const catLabels = new Map(state.categories.map((c) => [c.id, c.label]));
     state.papers = (Array.isArray(data.papers) ? data.papers : []).map((p) => ({
@@ -309,6 +347,7 @@ async function init() {
     }));
     state.papers.sort((a, b) => b.date.localeCompare(a.date));
 
+    if (papersCount) papersCount.textContent = String(state.papers.length);
     searchInput.placeholder = `search ${state.papers.length} papers...`;
 
     const params = new URLSearchParams(window.location.search);
@@ -330,7 +369,7 @@ async function init() {
         render(false);
         target = document.getElementById(targetId);
       }
-      if (target && catalog.contains(target)) target.scrollIntoView();
+      if (target) target.scrollIntoView();
     }
 
     window.addEventListener("load", renderMath);

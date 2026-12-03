@@ -68,36 +68,51 @@
         </nav>
       </header>
 
-      <section class="filter-bar" role="search" aria-label="Search and filter papers">
-        <div class="search-row" id="search-row">
-          <label class="sr-only" for="paper-search">Search papers</label>
-          <span class="search-prompt" aria-hidden="true">&gt;</span>
-          <input
-            type="search"
-            id="paper-search"
-            class="search-input"
-            placeholder="search papers..."
-            autocomplete="off"
-            spellcheck="false"
-          />
-          <span class="search-status" id="search-status" aria-live="polite"></span>
-          <kbd class="search-kbd" aria-hidden="true">/</kbd>
-          <button
-            type="button"
-            class="search-clear"
-            id="search-clear"
-            aria-label="Clear search"
-            hidden
-          >
-            &times;
-          </button>
+      <section class="projects-section" id="projects" aria-labelledby="projects-heading">
+        <div class="section-header">
+          <h2 class="section-label" id="projects-heading">projects</h2>
+          <span class="section-count" id="projects-count"></span>
         </div>
-        <nav class="cat-nav" id="cat-nav" aria-label="Categories"></nav>
+        <ol class="project-list" id="project-list" aria-label="Projects"></ol>
       </section>
 
-      <main id="catalog" aria-live="polite">
-        <span id="featured-description" hidden>Featured paper</span>
-      </main>
+      <section class="papers-section" id="papers" aria-labelledby="papers-heading">
+        <div class="section-header papers-top-header">
+          <h2 class="section-label" id="papers-heading">papers</h2>
+          <span class="section-count" id="papers-count"></span>
+        </div>
+
+        <div class="filter-bar" role="search" aria-label="Search and filter papers">
+          <div class="search-row" id="search-row">
+            <label class="sr-only" for="paper-search">Search papers</label>
+            <span class="search-prompt" aria-hidden="true">&gt;</span>
+            <input
+              type="search"
+              id="paper-search"
+              class="search-input"
+              placeholder="search papers..."
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <span class="search-status" id="search-status" aria-live="polite"></span>
+            <kbd class="search-kbd" aria-hidden="true">/</kbd>
+            <button
+              type="button"
+              class="search-clear"
+              id="search-clear"
+              aria-label="Clear search"
+              hidden
+            >
+              &times;
+            </button>
+          </div>
+          <nav class="cat-nav" id="cat-nav" aria-label="Categories"></nav>
+        </div>
+
+        <main id="catalog" aria-live="polite">
+          <span id="featured-description" hidden>Featured paper</span>
+        </main>
+      </section>
 
       <footer class="footer">
         <a href="#top" class="back-top">↑ top</a>
