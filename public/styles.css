@@ -57,6 +57,18 @@ a {
   outline-offset: 3px;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .page {
   max-width: 720px;
   margin: 0 auto;
@@ -73,7 +85,7 @@ a {
   align-items: baseline;
   justify-content: space-between;
   gap: 0.5rem 1rem;
-  margin-bottom: 2rem;
+  margin-bottom: 1.75rem;
 }
 
 .name {
@@ -111,14 +123,103 @@ a {
   display: inline;
 }
 
-/* Category bar */
+/* Unified Search + Category Filter Bar */
+.filter-bar {
+  border: 1px solid var(--rule);
+  margin-bottom: 2.25rem;
+  transition: border-color 120ms ease;
+}
+
+.filter-bar:focus-within {
+  border-color: var(--rule-strong);
+}
+
+.search-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 0.75rem;
+  min-height: 2.6rem;
+}
+
+.search-prompt {
+  color: var(--muted);
+  font-weight: 600;
+  user-select: none;
+  flex: 0 0 auto;
+}
+
+.search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0.5rem 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--ink);
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.search-input::placeholder {
+  color: var(--muted);
+}
+
+.search-input:focus {
+  outline: none;
+}
+
+.search-input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.search-status {
+  flex: 0 0 auto;
+  font-size: 0.82rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.search-kbd {
+  flex: 0 0 auto;
+  padding: 0.05rem 0.38rem;
+  border: 1px solid var(--rule);
+  font: inherit;
+  font-size: 0.78rem;
+  color: var(--muted);
+  user-select: none;
+}
+
+.search-clear {
+  flex: 0 0 auto;
+  padding: 0.1rem 0.35rem;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 1.1rem;
+  line-height: 1;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.search-clear[hidden] {
+  display: none;
+}
+
+.search-row.has-query .search-kbd {
+  display: none;
+}
+
+/* Integrated category row */
 .cat-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1rem;
-  margin-bottom: 2.25rem;
-  padding-bottom: 0.65rem;
-  border-bottom: 1px solid var(--rule);
+  gap: 0.15rem 1rem;
+  padding: 0.45rem 0.75rem 0.55rem;
+  border-top: 1px solid var(--rule);
 }
 
 .cat-btn {
@@ -127,7 +228,7 @@ a {
   border-bottom: 1px solid transparent;
   background: none;
   font: inherit;
-  font-size: 0.92rem;
+  font-size: 0.88rem;
   color: var(--muted);
   cursor: pointer;
   white-space: nowrap;
@@ -139,10 +240,34 @@ a {
   border-bottom-color: var(--rule-strong);
 }
 
+.cat-btn.is-empty {
+  opacity: 0.38;
+}
+
 .cat-count {
   color: var(--muted);
   font-weight: 400;
   margin-left: 0.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Empty state */
+.empty-state {
+  padding: 2rem 0;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.empty-action {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
 }
 
 /* Category sections */
@@ -270,6 +395,7 @@ a {
   .nav a:hover,
   .theme-toggle:hover,
   .cat-btn:hover,
+  .search-clear:hover,
   .work-links a:hover,
   .back-top:hover {
     color: var(--ink);
@@ -289,6 +415,18 @@ a {
     align-items: center;
     min-height: 40px;
     margin: -0.5rem 0;
+  }
+
+  .search-clear {
+    min-width: 36px;
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .search-clear[hidden] {
+    display: none;
   }
 
   .cat-btn {
@@ -321,17 +459,27 @@ a {
     gap: 0.55rem;
   }
 
-  /* Single-line horizontally scrollable category bar on mobile */
+  .filter-bar {
+    margin-bottom: 1.65rem;
+  }
+
+  /* 16px on mobile prevents iOS Safari auto-zoom on input focus */
+  .search-input {
+    font-size: 16px;
+  }
+
+  .search-kbd {
+    display: none;
+  }
+
+  /* Single-line horizontally scrollable category strip inside the filter bar */
   .cat-nav {
     flex-wrap: nowrap;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
-    gap: 1.1rem;
-    margin-bottom: 1.65rem;
-    padding-bottom: 0;
-    margin-inline: -1rem;
-    padding-inline: 1rem;
+    gap: 1.05rem;
+    padding: 0 0.75rem;
   }
 
   .cat-nav::-webkit-scrollbar {
@@ -340,9 +488,9 @@ a {
 
   .cat-btn {
     flex: 0 0 auto;
-    padding: 0.45rem 0 0.6rem;
+    padding: 0.5rem 0 0.55rem;
     margin-bottom: -1px;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
   }
 
   .category-section + .category-section {
@@ -403,7 +551,7 @@ a {
     margin-bottom: 1rem;
   }
 
-  .cat-nav {
+  .filter-bar {
     margin-bottom: 1.25rem;
   }
 }
@@ -424,7 +572,7 @@ a {
   }
 
   .nav,
-  .cat-nav,
+  .filter-bar,
   .footer {
     display: none;
   }

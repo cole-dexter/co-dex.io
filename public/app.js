@@ -1,8 +1,12 @@
 /**
- * co-dex.io — renders categorized work from data/papers.json.
+ * co-dex.io — renders searchable, categorized work from data/papers.json.
  * To add work, append an entry to public/data/papers.json.
  */
 
+const searchRow = document.getElementById("search-row");
+const searchInput = document.getElementById("paper-search");
+const searchStatus = document.getElementById("search-status");
+const searchClear = document.getElementById("search-clear");
 const catNav = document.getElementById("cat-nav");
 const catalog = document.getElementById("catalog");
 
@@ -10,6 +14,7 @@ const state = {
   categories: [],
   papers: [],
   activeCategory: "all",
+  query: "",
 };
 
 function esc(s) {
@@ -22,6 +27,36 @@ function esc(s) {
 
 function link(href, label) {
   return `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+}
+
+function buildSearchText(p, catLabels) {
+  return [
+    p.title,
+    p.shortTitle || "",
+    (p.authors || []).join(" "),
+    (p.subjects || []).join(" "),
+    (p.subjectNames || []).join(" "),
+    catLabels.get(p.category) || p.category || "",
+    p.date || "",
+    p.displayDate || "",
+    p.slug || "",
+    p.msc || "",
+    (p.keywords || []).join(" "),
+    p.summary || "",
+    p.abstract || "",
+  ]
+    .join(" ")
+    .toLowerCase();
+}
+
+function getQueryMatches() {
+  const terms = state.query
+    .trim()
+    .toLowerCase()
+    .split(/\s+/)
+    .filter(Boolean);
+  if (terms.length === 0) return state.papers;
+  return state.papers.filter((p) => terms.every((t) => p._search.includes(t)));
 }
 
 function renderItem(p) {
@@ -69,24 +104,36 @@ function renderItem(p) {
     </li>`;
 }
 
-function renderNav() {
-  const counts = new Map();
+function renderNav(queryMatches) {
+  const totalCounts = new Map();
   for (const p of state.papers) {
-    counts.set(p.category, (counts.get(p.category) || 0) + 1);
+    totalCounts.set(p.category, (totalCounts.get(p.category) || 0) + 1);
   }
 
+  const matchCounts = new Map();
+  for (const p of queryMatches) {
+    matchCounts.set(p.category, (matchCounts.get(p.category) || 0) + 1);
+  }
+
+  const hasQuery = state.query.trim().length > 0;
+
   const buttons = [
-    `<button type="button" class="cat-btn" data-cat="all" aria-pressed="${
+    `<button type="button" class="cat-btn${
+      hasQuery && queryMatches.length === 0 ? " is-empty" : ""
+    }" data-cat="all" aria-pressed="${
       state.activeCategory === "all"
-    }">all<span class="cat-count">${state.papers.length}</span></button>`,
+    }">all<span class="cat-count">${queryMatches.length}</span></button>`,
     ...state.categories
-      .filter((c) => counts.get(c.id) > 0)
-      .map(
-        (c) =>
-          `<button type="button" class="cat-btn" data-cat="${esc(c.id)}" aria-pressed="${
-            state.activeCategory === c.id
-          }">${esc(c.label)}<span class="cat-count">${counts.get(c.id)}</span></button>`
-      ),
+      .filter((c) => totalCounts.get(c.id) > 0)
+      .map((c) => {
+        const count = matchCounts.get(c.id) || 0;
+        const emptyCls = hasQuery && count === 0 ? " is-empty" : "";
+        return `<button type="button" class="cat-btn${emptyCls}" data-cat="${esc(
+          c.id
+        )}" aria-pressed="${state.activeCategory === c.id}">${esc(
+          c.label
+        )}<span class="cat-count">${count}</span></button>`;
+      }),
   ];
 
   catNav.innerHTML = buttons.join("");
@@ -100,15 +147,46 @@ function renderMath() {
   });
 }
 
-function renderCatalog() {
+function syncUrl() {
+  const params = new URLSearchParams(window.location.search);
+  const q = state.query.trim();
+  if (q) params.set("q", q);
+  else params.delete("q");
+
+  if (state.activeCategory === "all") params.delete("cat");
+  else params.set("cat", state.activeCategory);
+
+  const qs = params.toString();
+  const next = `${window.location.pathname}${qs ? `?${qs}` : ""}${window.location.hash}`;
+  window.history.replaceState(null, "", next);
+}
+
+function render(updateUrl = true) {
+  const queryMatches = getQueryMatches();
+  const hasQuery = state.query.trim().length > 0;
+
+  searchRow.classList.toggle("has-query", hasQuery);
+  searchClear.hidden = !hasQuery;
+
   const visibleCats =
     state.activeCategory === "all"
       ? state.categories
       : state.categories.filter((c) => c.id === state.activeCategory);
 
+  const visibleItems =
+    state.activeCategory === "all"
+      ? queryMatches
+      : queryMatches.filter((p) => p.category === state.activeCategory);
+
+  searchStatus.textContent = hasQuery
+    ? `${visibleItems.length}/${state.papers.length}`
+    : "";
+
+  renderNav(queryMatches);
+
   const sections = visibleCats
     .map((cat) => {
-      const items = state.papers.filter((p) => p.category === cat.id);
+      const items = queryMatches.filter((p) => p.category === cat.id);
       if (items.length === 0) return "";
       return `
         <section class="category-section" id="cat-${esc(cat.id)}" aria-labelledby="heading-${esc(
@@ -123,35 +201,82 @@ function renderCatalog() {
     })
     .filter(Boolean);
 
-  catalog.innerHTML =
-    `<span id="featured-description" hidden>Featured paper</span>` + sections.join("");
-  renderMath();
-}
-
-function setCategory(catId, updateUrl = true) {
-  const valid = catId === "all" || state.categories.some((c) => c.id === catId);
-  state.activeCategory = valid ? catId : "all";
-  renderNav();
-  renderCatalog();
-
-  if (updateUrl) {
-    const params = new URLSearchParams(window.location.search);
-    if (state.activeCategory === "all") {
-      params.delete("cat");
-    } else {
-      params.set("cat", state.activeCategory);
-    }
-    const qs = params.toString();
-    const next = `${window.location.pathname}${qs ? `?${qs}` : ""}${window.location.hash}`;
-    window.history.replaceState(null, "", next);
+  if (sections.length === 0) {
+    const activeCatObj = state.categories.find((c) => c.id === state.activeCategory);
+    const otherMatches = state.activeCategory !== "all" ? queryMatches.length : 0;
+    const msg =
+      otherMatches > 0
+        ? `no matches in ${esc(activeCatObj ? activeCatObj.label : state.activeCategory)} — <button type="button" class="empty-action" data-action="show-all-cat">search all (${otherMatches})</button>`
+        : `no matching papers — <button type="button" class="empty-action" data-action="clear-all">clear</button>`;
+    catalog.innerHTML = `<div class="empty-state">${msg}</div>`;
+  } else {
+    catalog.innerHTML =
+      `<span id="featured-description" hidden>Featured paper</span>` + sections.join("");
+    renderMath();
   }
+
+  if (updateUrl) syncUrl();
 }
+
+searchInput.addEventListener("input", (e) => {
+  state.query = e.target.value;
+  render(true);
+});
+
+searchClear.addEventListener("click", () => {
+  state.query = "";
+  searchInput.value = "";
+  searchInput.focus();
+  render(true);
+});
 
 catNav.addEventListener("click", (e) => {
   const btn = e.target.closest("[data-cat]");
   if (!btn) return;
-  setCategory(btn.dataset.cat);
-  btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+  const nextCat = btn.dataset.cat;
+  state.activeCategory =
+    nextCat === "all" || state.categories.some((c) => c.id === nextCat) ? nextCat : "all";
+  render(true);
+  const activeBtn = catNav.querySelector(`[data-cat="${state.activeCategory}"]`);
+  if (activeBtn) {
+    activeBtn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+  }
+});
+
+catalog.addEventListener("click", (e) => {
+  const actionBtn = e.target.closest("[data-action]");
+  if (!actionBtn) return;
+  if (actionBtn.dataset.action === "show-all-cat") {
+    state.activeCategory = "all";
+    render(true);
+  } else if (actionBtn.dataset.action === "clear-all") {
+    state.query = "";
+    state.activeCategory = "all";
+    searchInput.value = "";
+    searchInput.focus();
+    render(true);
+  }
+});
+
+document.addEventListener("keydown", (e) => {
+  if (
+    e.key === "/" &&
+    !e.metaKey &&
+    !e.ctrlKey &&
+    !e.altKey &&
+    !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || "")
+  ) {
+    e.preventDefault();
+    searchInput.focus();
+  } else if (e.key === "Escape" && document.activeElement === searchInput) {
+    if (state.query) {
+      state.query = "";
+      searchInput.value = "";
+      render(true);
+    } else {
+      searchInput.blur();
+    }
+  }
 });
 
 function syncThemeColor() {
@@ -177,17 +302,32 @@ async function init() {
     const res = await fetch("data/papers.json", { cache: "no-cache" });
     const data = await res.json();
     state.categories = Array.isArray(data.categories) ? data.categories : [];
-    state.papers = Array.isArray(data.papers) ? data.papers : [];
+    const catLabels = new Map(state.categories.map((c) => [c.id, c.label]));
+    state.papers = (Array.isArray(data.papers) ? data.papers : []).map((p) => ({
+      ...p,
+      _search: buildSearchText(p, catLabels),
+    }));
     state.papers.sort((a, b) => b.date.localeCompare(a.date));
 
-    const urlCat = new URLSearchParams(window.location.search).get("cat") || "all";
-    setCategory(urlCat, false);
+    searchInput.placeholder = `search ${state.papers.length} papers...`;
+
+    const params = new URLSearchParams(window.location.search);
+    state.query = params.get("q") || "";
+    searchInput.value = state.query;
+    const urlCat = params.get("cat") || "all";
+    state.activeCategory =
+      urlCat === "all" || state.categories.some((c) => c.id === urlCat) ? urlCat : "all";
+
+    render(false);
 
     if (window.location.hash) {
       const targetId = window.location.hash.slice(1);
       let target = document.getElementById(targetId);
-      if (!target && state.activeCategory !== "all") {
-        setCategory("all", false);
+      if (!target && (state.activeCategory !== "all" || state.query)) {
+        state.activeCategory = "all";
+        state.query = "";
+        searchInput.value = "";
+        render(false);
         target = document.getElementById(targetId);
       }
       if (target && catalog.contains(target)) target.scrollIntoView();

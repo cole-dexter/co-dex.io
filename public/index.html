@@ -68,7 +68,32 @@
         </nav>
       </header>
 
-      <nav class="cat-nav" id="cat-nav" aria-label="Categories"></nav>
+      <section class="filter-bar" role="search" aria-label="Search and filter papers">
+        <div class="search-row" id="search-row">
+          <label class="sr-only" for="paper-search">Search papers</label>
+          <span class="search-prompt" aria-hidden="true">&gt;</span>
+          <input
+            type="search"
+            id="paper-search"
+            class="search-input"
+            placeholder="search papers..."
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <span class="search-status" id="search-status" aria-live="polite"></span>
+          <kbd class="search-kbd" aria-hidden="true">/</kbd>
+          <button
+            type="button"
+            class="search-clear"
+            id="search-clear"
+            aria-label="Clear search"
+            hidden
+          >
+            &times;
+          </button>
+        </div>
+        <nav class="cat-nav" id="cat-nav" aria-label="Categories"></nav>
+      </section>
 
       <main id="catalog" aria-live="polite">
         <span id="featured-description" hidden>Featured paper</span>
