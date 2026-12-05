@@ -9,9 +9,43 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "updatedAt": "2026-12-02"
+    "updatedAt": "2026-12-05"
   },
   "papers": [
+    {
+      "slug": "planar-triangulation-inequality",
+      "title": "The planar Brunn–Minkowski inequality for triangulation counts",
+      "authors": [
+        "Cole Dexter",
+        "GPT 6.2 Astra"
+      ],
+      "date": "2026-12-03",
+      "displayDate": "Dec 3, 2026",
+      "year": 2026,
+      "category": "combinatorics",
+      "subjects": [
+        "math.CO",
+        "math.MG"
+      ],
+      "subjectNames": [
+        "Combinatorics",
+        "Metric Geometry"
+      ],
+      "venues": [
+        "Repository Edition",
+        "arXiv Edition",
+        "Lean 4 Verified"
+      ],
+      "pdfSizeKb": 379,
+      "links": {
+        "pdf": "papers/planar-triangulation-inequality.pdf",
+        "arxivPdf": "papers/arxiv/planar-triangulation-inequality.pdf",
+        "tex": "https://github.com/cole-dexter/research/blob/main/papers/planar-triangulation-inequality.tex",
+        "alphaxiv": null,
+        "lean": "https://github.com/cole-dexter/research/tree/main/proofs/planar-triangulation-inequality",
+        "note": "https://github.com/cole-dexter/research/blob/main/papers/planar-triangulation-inequality.md"
+      }
+    },
     {
       "slug": "oeis-a146123-square-four-arrays",
       "title": "Complete resolution of Colin Barker's conjecture for OEIS A146123 via strip-automaton transfer matrices and finite-difference polynomiality",
