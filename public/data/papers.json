@@ -3,13 +3,13 @@
     "repository": "https://github.com/cole-dexter/research",
     "website": "https://co-dex.io",
     "leftToSolve": "https://lefttosolve.com/a/cole-dexter",
-    "leanVersion": "4.33.1",
     "axioms": [
       "propext",
       "Classical.choice",
       "Quot.sound"
     ],
-    "updatedAt": "2026-12-05"
+    "updatedAt": "2026-12-11",
+    "verificationGuide": "https://github.com/cole-dexter/research/blob/main/proofs/README.md"
   },
   "papers": [
     {
@@ -32,9 +32,7 @@
         "Metric Geometry"
       ],
       "venues": [
-        "Repository Edition",
-        "arXiv Edition",
-        "Lean 4 Verified"
+        "Repository Edition"
       ],
       "pdfSizeKb": 347,
       "links": {
@@ -45,7 +43,23 @@
         "lean": "https://github.com/cole-dexter/research/tree/main/proofs/planar-triangulation-inequality",
         "note": "https://github.com/cole-dexter/research/blob/main/papers/planar-triangulation-inequality.md"
       },
-      "featured": true
+      "featured": true,
+      "revisedAt": "2026-12-11",
+      "revisionNote": "Updated sources and verification instructions.",
+      "verification": "The written proof combines geometric and analytic arguments with finite arithmetic checks and ten scalar lemmas verified in Lean 4.33.1.",
+      "keywords": [
+        "Matolcsi",
+        "Ruzsa",
+        "conjecture",
+        "1",
+        "sumsets",
+        "triangle",
+        "count",
+        "Minkowski",
+        "addition",
+        "discrete",
+        "geometry"
+      ]
     },
     {
       "slug": "oeis-a146123-square-four-arrays",
@@ -65,9 +79,7 @@
         "Combinatorics"
       ],
       "venues": [
-        "Repository Edition",
-        "arXiv Edition",
-        "Lean 4 Verified"
+        "Repository Edition"
       ],
       "pdfSizeKb": 350,
       "links": {
@@ -99,11 +111,9 @@
         "Combinatorics"
       ],
       "venues": [
-        "Repository Edition",
-        "arXiv Edition",
-        "Lean 4 Verified"
+        "Repository Edition"
       ],
-      "pdfSizeKb": 440,
+      "pdfSizeKb": 439,
       "links": {
         "pdf": "papers/ola-tree-encodings.pdf",
         "arxivPdf": "papers/arxiv/ola-tree-encodings.pdf",
@@ -112,7 +122,25 @@
         "lean": "https://github.com/cole-dexter/research/tree/main/proofs/ola-tree-encodings",
         "note": "https://github.com/cole-dexter/research/blob/main/papers/ola-tree-encodings.md"
       },
-      "featured": true
+      "featured": true,
+      "revisedAt": "2026-12-11",
+      "revisionNote": "Clarified the distance-one case in Theorem 4.",
+      "verification": "Lean 4.36.0 verifies parts of the argument alongside written proofs and C++ and Python checks.",
+      "keywords": [
+        "OLA",
+        "rSPR",
+        "phylogeny",
+        "phylogenetics",
+        "subtree",
+        "prune",
+        "regraft",
+        "rooted",
+        "trees",
+        "optimal",
+        "permutation",
+        "Yule",
+        "Harding"
+      ]
     },
     {
       "slug": "qutrit-bell-schmidt-number",
@@ -132,9 +160,7 @@
         "Quantum Physics"
       ],
       "venues": [
-        "Repository Edition",
-        "arXiv Edition",
-        "Lean 4 Verified"
+        "Repository Edition"
       ],
       "pdfSizeKb": 353,
       "links": {
@@ -166,9 +192,7 @@
         "Mathematical Physics"
       ],
       "venues": [
-        "Repository Edition",
-        "arXiv Edition",
-        "Lean 4 Verified"
+        "Repository Edition"
       ],
       "pdfSizeKb": 309,
       "links": {
@@ -201,9 +225,7 @@
         "Optimization and Control"
       ],
       "venues": [
-        "Repository Edition",
-        "arXiv Edition",
-        "Lean 4 Verified"
+        "Repository Edition"
       ],
       "pdfSizeKb": 266,
       "links": {
@@ -236,9 +258,7 @@
         "Discrete Mathematics"
       ],
       "venues": [
-        "Repository Edition",
-        "arXiv Edition",
-        "Lean 4 Verified"
+        "Repository Edition"
       ],
       "pdfSizeKb": 316,
       "links": {
@@ -270,8 +290,7 @@
         "Combinatorics"
       ],
       "venues": [
-        "Repository Edition",
-        "arXiv Edition"
+        "Repository Edition"
       ],
       "pdfSizeKb": 322,
       "links": {
@@ -301,9 +320,7 @@
         "Combinatorics"
       ],
       "venues": [
-        "Repository Edition",
-        "arXiv Edition",
-        "Lean 4 Verified"
+        "Repository Edition"
       ],
       "pdfSizeKb": 310,
       "links": {
@@ -333,9 +350,7 @@
         "Combinatorics"
       ],
       "venues": [
-        "Repository Edition",
-        "arXiv Edition",
-        "Lean 4 Verified"
+        "Repository Edition"
       ],
       "pdfSizeKb": 285,
       "links": {
@@ -367,9 +382,7 @@
         "Data Structures and Algorithms"
       ],
       "venues": [
-        "Repository Edition",
-        "arXiv Edition",
-        "Lean 4 Verified"
+        "Repository Edition"
       ],
       "pdfSizeKb": 374,
       "links": {
@@ -400,9 +413,7 @@
         "Combinatorics"
       ],
       "venues": [
-        "alphaXiv AI Track",
-        "arXiv-format PDF",
-        "Lean 4 Verified"
+        "alphaXiv AI Track"
       ],
       "msc": "Primary 05A15; Secondary 05C30",
       "keywords": [
@@ -445,9 +456,7 @@
         "Combinatorics"
       ],
       "venues": [
-        "alphaXiv AI Track",
-        "arXiv-format PDF",
-        "Lean 4 Verified"
+        "alphaXiv AI Track"
       ],
       "msc": "Primary 05A15; Secondary 05B45",
       "keywords": [
@@ -492,9 +501,7 @@
         "Classical Analysis and ODEs"
       ],
       "venues": [
-        "alphaXiv AI Track",
-        "arXiv-format PDF",
-        "Lean 4 Verified"
+        "alphaXiv AI Track"
       ],
       "msc": "26A06, 26D07",
       "keywords": [
@@ -513,7 +520,7 @@
         "arxivTex": "https://github.com/cole-dexter/research/blob/main/papers/arxiv/uniqueness-tetration-equation.tex",
         "alphaxiv": "https://www.alphaxiv.org/abs/2611.unique-real-root-tetration-equation",
         "lean": "https://github.com/cole-dexter/open-math-agents/blob/e34ee3ece2613362def9159af0c72ba5c9b85d21/proofs/oeis-a356810.lean",
-        "note": "https://github.com/cole-dexter/research/blob/main/notes/open-problem-publication-review.md#L23"
+        "note": "https://github.com/cole-dexter/research/blob/4a407e027fe29c31706961c33323d3562995904c/notes/open-problem-publication-review.md?plain=1#L61"
       },
       "category": "analysis"
     },
@@ -536,9 +543,7 @@
         "Number Theory"
       ],
       "venues": [
-        "alphaXiv AI Track",
-        "arXiv-format PDF",
-        "Lean 4 Verified"
+        "alphaXiv AI Track"
       ],
       "msc": "Primary 11A25",
       "keywords": [
@@ -582,9 +587,7 @@
         "Number Theory"
       ],
       "venues": [
-        "alphaXiv AI Track",
-        "arXiv-format PDF",
-        "Lean 4 Verified"
+        "alphaXiv AI Track"
       ],
       "msc": "Primary 11J70; Secondary 11A55",
       "keywords": [
@@ -627,9 +630,7 @@
         "Number Theory"
       ],
       "venues": [
-        "alphaXiv AI Track",
-        "arXiv-format PDF",
-        "Lean 4 Verified"
+        "alphaXiv AI Track"
       ],
       "msc": "Primary 11A07; Secondary 11A25",
       "keywords": [
@@ -673,9 +674,7 @@
         "Combinatorics"
       ],
       "venues": [
-        "alphaXiv AI Track",
-        "arXiv-format PDF",
-        "Lean 4 Verified"
+        "alphaXiv AI Track"
       ],
       "msc": "Primary 05A16; Secondary 05E10",
       "keywords": [
@@ -719,9 +718,7 @@
         "Optimization and Control"
       ],
       "venues": [
-        "alphaXiv AI Track",
-        "arXiv-format PDF",
-        "Lean 4 Verified"
+        "alphaXiv AI Track"
       ],
       "msc": "Primary 05A05; Secondary 11B75, 90C05, 68V20",
       "keywords": [
@@ -768,9 +765,7 @@
         "Combinatorics"
       ],
       "venues": [
-        "alphaXiv AI Track",
-        "arXiv-format PDF",
-        "Lean 4 Verified"
+        "alphaXiv AI Track"
       ],
       "msc": "Primary 68R15; Secondary 11B39, 11K38",
       "keywords": [
@@ -819,9 +814,7 @@
         "Combinatorics"
       ],
       "venues": [
-        "alphaXiv AI Track",
-        "arXiv-format PDF",
-        "Lean 4 Verified"
+        "alphaXiv AI Track"
       ],
       "msc": "Primary 11A51, Secondary 05A17",
       "keywords": [
@@ -841,7 +834,7 @@
         "arxivTex": "https://github.com/cole-dexter/research/blob/main/papers/arxiv/five-factor-records.tex",
         "alphaxiv": "https://www.alphaxiv.org/abs/2611.prime-divisors-five-factor-records",
         "lean": "https://github.com/lefttosolve2/open-math-agents/blob/a6887e210657ad18974e7b0ad0fa1b62373dbfb9/proofs/oeis-a291834.lean",
-        "note": "https://github.com/cole-dexter/research/blob/main/notes/open-problem-publication-review.md#L12"
+        "note": "https://github.com/cole-dexter/research/blob/4a407e027fe29c31706961c33323d3562995904c/notes/open-problem-publication-review.md?plain=1#L50"
       },
       "category": "number-theory"
     },
@@ -865,9 +858,7 @@
         "Number Theory"
       ],
       "venues": [
-        "alphaXiv AI Track",
-        "arXiv-format PDF",
-        "Lean 4 Verified"
+        "alphaXiv AI Track"
       ],
       "msc": "11A63, 11D79",
       "keywords": [
@@ -886,7 +877,7 @@
         "arxivTex": "https://github.com/cole-dexter/research/blob/main/papers/arxiv/anomalous-cancellation-base-fourteen.tex",
         "alphaxiv": "https://www.alphaxiv.org/abs/2611.anomalous-cancellation-base-fourteen",
         "lean": "https://github.com/cole-dexter/open-math-agents/blob/6b8cce6bddb7d1e27c50c92911baf32a18f212a0/proofs/oeis-a366412.lean",
-        "note": "https://github.com/cole-dexter/research/blob/main/notes/open-problem-publication-review.md#L13"
+        "note": "https://github.com/cole-dexter/research/blob/4a407e027fe29c31706961c33323d3562995904c/notes/open-problem-publication-review.md?plain=1#L51"
       },
       "category": "number-theory"
     },
@@ -909,9 +900,7 @@
         "Combinatorics"
       ],
       "venues": [
-        "alphaXiv AI Track",
-        "arXiv-format PDF",
-        "Lean 4 Verified"
+        "alphaXiv AI Track"
       ],
       "msc": "Primary 05A05; Secondary 05A15",
       "keywords": [
@@ -955,9 +944,7 @@
         "Number Theory"
       ],
       "venues": [
-        "alphaXiv AI Track",
-        "arXiv-format PDF",
-        "Lean 4 Verified"
+        "alphaXiv AI Track"
       ],
       "msc": "Primary 11B39; Secondary 11A63",
       "keywords": [
@@ -1001,9 +988,7 @@
         "Number Theory"
       ],
       "venues": [
-        "alphaXiv AI Track",
-        "arXiv-format PDF",
-        "Lean 4 Verified"
+        "alphaXiv AI Track"
       ],
       "msc": "Primary 11B83; Secondary 11A51",
       "keywords": [
@@ -1046,9 +1031,7 @@
         "Combinatorics"
       ],
       "venues": [
-        "alphaXiv AI Track",
-        "arXiv-format PDF",
-        "Lean 4 Verified"
+        "alphaXiv AI Track"
       ],
       "msc": "Primary 05A17; Secondary 11B37",
       "keywords": [
@@ -1092,9 +1075,7 @@
         "Number Theory"
       ],
       "venues": [
-        "alphaXiv AI Track",
-        "arXiv-format PDF",
-        "Lean 4 Verified"
+        "alphaXiv AI Track"
       ],
       "msc": "11B57, 11N37",
       "keywords": [
@@ -1113,7 +1094,7 @@
         "arxivTex": "https://github.com/cole-dexter/research/blob/main/papers/arxiv/farey-grid-coincidences.tex",
         "alphaxiv": "https://www.alphaxiv.org/abs/2611.farey-fractions-grid-rank-coincidences",
         "lean": "https://github.com/lefttosolve2/open-math-agents/blob/7d8847aec7e76128e70c508a62c03bafa1daf264/proofs/oeis-a363321.lean",
-        "note": "https://github.com/cole-dexter/research/blob/main/notes/open-problem-publication-review.md#L18"
+        "note": "https://github.com/cole-dexter/research/blob/4a407e027fe29c31706961c33323d3562995904c/notes/open-problem-publication-review.md?plain=1#L56"
       },
       "category": "number-theory"
     },
@@ -1137,9 +1118,7 @@
         "Number Theory"
       ],
       "venues": [
-        "alphaXiv AI Track",
-        "arXiv-format PDF",
-        "Lean 4 Verified"
+        "alphaXiv AI Track"
       ],
       "msc": "11A07, 11B83",
       "keywords": [
@@ -1158,7 +1137,7 @@
         "arxivTex": "https://github.com/cole-dexter/research/blob/main/papers/arxiv/subgroups-of-prime-nondivisors.tex",
         "alphaxiv": "https://www.alphaxiv.org/abs/2611.subgroup-containment-prime-nondivisors",
         "lean": "https://github.com/lefttosolve2/open-math-agents/blob/9371fc5e6600e97a87962dc6a2c28f28e5617c36/proofs/oeis-a351899.lean",
-        "note": "https://github.com/cole-dexter/research/blob/main/notes/open-problem-publication-review.md#L19"
+        "note": "https://github.com/cole-dexter/research/blob/4a407e027fe29c31706961c33323d3562995904c/notes/open-problem-publication-review.md?plain=1#L57"
       },
       "category": "number-theory"
     },
@@ -1181,9 +1160,7 @@
         "Combinatorics"
       ],
       "venues": [
-        "alphaXiv AI Track",
-        "arXiv-format PDF",
-        "Lean 4 Verified"
+        "alphaXiv AI Track"
       ],
       "msc": "Primary 05A15; Secondary 11B83",
       "keywords": [
@@ -1226,9 +1203,7 @@
         "Number Theory"
       ],
       "venues": [
-        "alphaXiv AI Track",
-        "arXiv-format PDF",
-        "Lean 4 Verified"
+        "alphaXiv AI Track"
       ],
       "msc": "Primary 11B37; Secondary 11A25, 11B39",
       "keywords": [
@@ -1271,9 +1246,7 @@
         "Number Theory"
       ],
       "venues": [
-        "alphaXiv AI Track",
-        "arXiv-format PDF",
-        "Lean 4 Verified"
+        "alphaXiv AI Track"
       ],
       "msc": "Primary 11B83; Secondary 11Y55",
       "keywords": [
@@ -1316,9 +1289,7 @@
         "Number Theory"
       ],
       "venues": [
-        "alphaXiv AI Track",
-        "arXiv-format PDF",
-        "Lean 4 Verified"
+        "alphaXiv AI Track"
       ],
       "msc": "Primary 11A25; Secondary 11Y55",
       "keywords": [
@@ -1360,9 +1331,7 @@
         "Combinatorics"
       ],
       "venues": [
-        "alphaXiv AI Track",
-        "arXiv-format PDF",
-        "Lean 4 Verified"
+        "alphaXiv AI Track"
       ],
       "msc": "Primary 05A15; Secondary 05C45, 20B30",
       "keywords": [
@@ -1408,9 +1377,7 @@
         "Combinatorics"
       ],
       "venues": [
-        "alphaXiv AI Track",
-        "arXiv-format PDF",
-        "Lean 4 Verified"
+        "alphaXiv AI Track"
       ],
       "msc": "Primary 05C35; Secondary 05C07",
       "keywords": [
@@ -1453,9 +1420,7 @@
         "Combinatorics"
       ],
       "venues": [
-        "alphaXiv AI Track",
-        "arXiv-format PDF",
-        "Lean 4 Verified"
+        "alphaXiv AI Track"
       ],
       "msc": "Primary 05C35; Secondary 05C07, 05C30",
       "keywords": [
@@ -1498,9 +1463,7 @@
         "Combinatorics"
       ],
       "venues": [
-        "alphaXiv AI Track",
-        "arXiv-format PDF",
-        "Lean 4 Verified"
+        "alphaXiv AI Track"
       ],
       "msc": "Primary 05B45; Secondary 05A15, 05C31, 05C70",
       "keywords": [
@@ -1544,9 +1507,7 @@
         "Combinatorics"
       ],
       "venues": [
-        "alphaXiv AI Track",
-        "arXiv-format PDF",
-        "Lean 4 Verified"
+        "alphaXiv AI Track"
       ],
       "msc": "Primary 05C35; Secondary 05C15",
       "keywords": [
@@ -1589,9 +1550,7 @@
         "Combinatorics"
       ],
       "venues": [
-        "alphaXiv AI Track",
-        "arXiv-format PDF",
-        "Lean 4 Verified"
+        "alphaXiv AI Track"
       ],
       "msc": "Primary 05A05; Secondary 11B37, 15A15",
       "keywords": [
@@ -1634,9 +1593,7 @@
         "Combinatorics"
       ],
       "venues": [
-        "alphaXiv AI Track",
-        "arXiv-format PDF",
-        "Lean 4 Verified"
+        "alphaXiv AI Track"
       ],
       "msc": "Primary 05B45; Secondary 91A46",
       "keywords": [
@@ -1678,9 +1635,7 @@
         "Number Theory"
       ],
       "venues": [
-        "alphaXiv AI Track",
-        "arXiv-format PDF",
-        "Lean 4 Verified"
+        "alphaXiv AI Track"
       ],
       "msc": "11A63, 11B83",
       "keywords": [
@@ -1726,8 +1681,7 @@
         "Number Theory"
       ],
       "venues": [
-        "arXiv-format PDF",
-        "Lean 4 Verified"
+        "Repository Edition"
       ],
       "msc": "Primary 11B75; Secondary 05D10, 11B30, 68V20",
       "keywords": [
@@ -1751,7 +1705,8 @@
         "note": "https://github.com/cole-dexter/research/blob/main/notes/meng-cube-free.md"
       },
       "editionNote": "Repository manuscript. The universal multiplier conjecture already had a counterexample. The paper classifies the dimensions and proves the four-dimensional cube-free bound. The general projective-cube conjecture remains open.",
-      "category": "combinatorics"
+      "category": "combinatorics",
+      "scope": "partial result · the general cube-free question remains open"
     }
   ],
   "categories": [

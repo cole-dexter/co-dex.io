@@ -28,3 +28,14 @@ public/
 ```bash
 python3 -m http.server 8080 --directory public
 ```
+
+## Publication updates
+
+Use the public research checkout for manuscript files. Add each title once to `public/data/papers.json`. Keep the original date and use `revisedAt` and `revisionNote` for a new edition. Update the corresponding last-modified dates in `public/sitemap.xml`. The dated links in `public/index.html` distinguish revised papers from formal proof contributions.
+
+~~~sh
+python3 scripts/sync-from-research.py ../research
+python3 scripts/check-catalog.py ../research
+~~~
+
+The checker compares local files with the public research checkout. An arXiv-format file is a submission edition. Link an external preprint only when a public record exists. For a revised manuscript, preserve any distinct posted version using `publishedPdf`. Cloudflare deploys from GitHub.

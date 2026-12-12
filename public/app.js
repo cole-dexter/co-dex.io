@@ -33,7 +33,7 @@ function link(href, label) {
 }
 
 function buildSearchText(p, catLabels) {
-  return [
+  return normalizeSearch([
     p.title,
     p.shortTitle || "",
     (p.authors || []).join(" "),
@@ -41,6 +41,10 @@ function buildSearchText(p, catLabels) {
     (p.subjectNames || []).join(" "),
     catLabels.get(p.category) || p.category || "",
     p.date || "",
+    p.revisedAt || "",
+    p.revisedAt ? "revised" : "",
+    p.scope || "",
+    (p.venues || []).join(" "),
     p.displayDate || "",
     p.slug || "",
     p.msc || "",
@@ -48,14 +52,15 @@ function buildSearchText(p, catLabels) {
     p.summary || "",
     p.abstract || "",
   ]
-    .join(" ")
-    .toLowerCase();
+    .join(" "));
+}
+
+function normalizeSearch(text) {
+  return text.normalize("NFKD").replace(/\p{M}/gu, "").replace(/[‐‑–—-]/g, " ").toLowerCase();
 }
 
 function getQueryMatches() {
-  const terms = state.query
-    .trim()
-    .toLowerCase()
+  const terms = normalizeSearch(state.query).trim()
     .split(/\s+/)
     .filter(Boolean);
   if (terms.length === 0) return state.papers;
@@ -71,9 +76,8 @@ function renderItem(p) {
   const links = [
     link(p.links.pdf, "joint pdf"),
     p.links.alphaxiv && link(p.links.publishedPdf || p.links.arxivPdf, "published pdf"),
-    p.links.alphaxiv
-      ? link(p.links.alphaxiv, "alphaxiv")
-      : p.links.note && link(p.links.note, "repository manuscript"),
+    p.links.alphaxiv && link(p.links.alphaxiv, "alphaxiv"),
+    p.links.note && link(p.links.note, "notes"),
     p.links.lean && link(p.links.lean, "lean"),
     ...(p.links.leanAdditional || []).map((url, index) => link(url, `lean ${index + 2}`)),
   ].filter(Boolean);
@@ -99,6 +103,8 @@ function renderItem(p) {
           <span>${subjects}</span>
         </div>
         <a class="work-title" href="${esc(p.links.pdf)}" target="_blank" rel="noopener noreferrer"${description}>${titleContent}</a>
+        ${p.revisedAt ? `<p class="revision">revised <time datetime="${esc(p.revisedAt)}">${esc(p.revisedAt)}</time> · ${esc(p.revisionNote)}</p>` : ""}
+        ${p.scope ? `<p class="revision">${esc(p.scope)}</p>` : ""}
         <div class="work-meta">
           ${desktopInfo ? `<span class="work-info">${desktopInfo}</span>` : ""}
           <span class="work-links">${links.join("")}</span>
@@ -388,18 +394,24 @@ async function init() {
 
     render(false);
 
-    if (window.location.hash) {
-      const targetId = window.location.hash.slice(1);
-      let target = document.getElementById(targetId);
-      if (!target && (state.activeCategory !== "all" || state.query)) {
+    function revealPaper() {
+      const id = window.location.hash.slice(1);
+      if (!id || !state.papers.some((p) => p.slug === id)) return;
+      if (!document.getElementById(id)) {
         state.activeCategory = "all";
         state.query = "";
         searchInput.value = "";
-        render(false);
-        target = document.getElementById(targetId);
+        render(true);
       }
-      if (target) target.scrollIntoView();
+      document.getElementById(id)?.scrollIntoView();
     }
+
+    revealPaper();
+    window.addEventListener("hashchange", revealPaper);
+    document.querySelector(".updates").addEventListener("click", (event) => {
+      const link = event.target.closest('a[href^="#"]');
+      if (link && link.hash === window.location.hash) revealPaper();
+    });
 
     window.addEventListener("load", renderMath);
   } catch (err) {
