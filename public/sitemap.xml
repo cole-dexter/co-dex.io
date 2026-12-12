@@ -7,6 +7,26 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://co-dex.io/papers/mixed-subdivision-conjecture.pdf</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://co-dex.io/papers/regularity-gap-and-higher-products.pdf</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://co-dex.io/papers/coherent-tropical-optimization.pdf</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://co-dex.io/papers/mixed-cell-obstructions.pdf</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://co-dex.io/papers/planar-triangulation-inequality.pdf</loc>
     <lastmod>2026-12-11</lastmod>
     <priority>0.8</priority>

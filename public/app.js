@@ -36,6 +36,7 @@ function buildSearchText(p, catLabels) {
   return normalizeSearch([
     p.title,
     p.shortTitle || "",
+    p.seriesPart || "",
     (p.authors || []).join(" "),
     (p.subjects || []).join(" "),
     (p.subjectNames || []).join(" "),
@@ -96,10 +97,10 @@ function renderItem(p) {
 
   return `
     <li class="work" id="${esc(p.slug)}">
-      <span class="work-date">${ym}</span>
+      <span class="work-date">${ym}${p.seriesPart ? `<br>${esc(p.seriesPart)}` : ""}</span>
       <div class="work-body">
         <div class="work-head-mobile">
-          <span>${ym}</span>
+          <span>${ym}${p.seriesPart ? ` · ${esc(p.seriesPart)}` : ""}</span>
           <span>${subjects}</span>
         </div>
         <a class="work-title" href="${esc(p.links.pdf)}" target="_blank" rel="noopener noreferrer"${description}>${titleContent}</a>
