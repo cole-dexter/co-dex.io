@@ -1,0 +1,61 @@
+"""Compare the portfolio with a local public research checkout. Standard library only."""
+import argparse
+import json
+from pathlib import Path
+from urllib.parse import urlsplit
+from xml.etree import ElementTree
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("research", type=Path, help="Path to cole-dexter/research")
+research = parser.parse_args().research
+public = Path(__file__).resolve().parents[1] / "public"
+data = json.loads((public / "data/papers.json").read_text())
+catalog = (research / "papers/README.md").read_text()
+categories = {c["id"] for c in data["categories"]}
+slugs = set()
+records = set()
+pdfs = set()
+sitemap = {
+    node.findtext("{*}loc"): node.findtext("{*}lastmod")
+    for node in ElementTree.parse(public / "sitemap.xml").getroot()
+}
+errors = []
+for paper in data["papers"]:
+    slug = paper["slug"]
+    if slug in slugs or paper["category"] not in categories:
+        errors.append(f"Duplicate slug or unknown category for {slug}")
+    slugs.add(slug)
+    links = paper["links"]
+    record = links["alphaxiv"]
+    if record:
+        if record in records or f"({record})" not in catalog:
+            errors.append(f"Duplicate or unlisted alphaXiv record for {slug}")
+        records.add(record)
+    url = data["meta"]["website"] + "/" + links["pdf"]
+    if sitemap.get(url) != paper.get("revisedAt", paper["date"]):
+        errors.append(f"Missing or stale sitemap date for {slug}")
+    for key in ("pdf", "arxivPdf", "publishedPdf"):
+        if key not in links:
+            continue
+        path = links[key]
+        pdfs.add(path)
+        if not (public/path).is_file() or not (research/path).is_file():
+            errors.append(f"Missing {path}")
+        elif (public/path).read_bytes() != (research/path).read_bytes():
+            errors.append(f"Outdated {path}")
+    for key in ("tex", "note", "lean", "leanAdditional", "arxivTex"):
+        value = links.get(key)
+        for address in value if isinstance(value, list) else [value]:
+            if not address:
+                continue
+            parts = urlsplit(address).path.split("/", 5)
+            if len(parts) == 6 and parts[1:3] == ["cole-dexter", "research"]:
+                if not (research/parts[-1]).exists():
+                    errors.append(f"Unresolved {key} for {slug}")
+for folder in (research, public):
+    for file in (folder / "papers").rglob("*.pdf"):
+        if str(file.relative_to(folder)) not in pdfs:
+            errors.append(f"Unlisted PDF {file}")
+if errors:
+    raise SystemExit("\n".join(errors))
+print(f"{len(slugs)} titles, {len(records)} preprint records, {len(pdfs)} matching PDFs")

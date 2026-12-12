@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
     <title>Cole Dexter — co-dex.io</title>
-    <meta name="description" content="Published research by Cole Dexter." />
+    <meta name="description" content="Research by Cole Dexter. Browse papers, preprints, Lean proofs and reproducible computations." />
     <link rel="canonical" href="https://co-dex.io/" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 
@@ -34,7 +34,7 @@
       crossorigin="anonymous"
       referrerpolicy="no-referrer"
     ></script>
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=20261211" />
 
     <script>
       (function () {
@@ -74,6 +74,25 @@
           <span class="section-count" id="projects-count"></span>
         </div>
         <ol class="project-list" id="project-list" aria-label="Projects"></ol>
+      </section>
+
+      <section class="updates" aria-labelledby="updates-heading">
+        <h2 class="section-label" id="updates-heading">recent research</h2>
+        <ul>
+          <li>
+            <time datetime="2026-12-11">dec 11</time>
+            <span>revised <a href="#planar-triangulation-inequality">planar Brunn–Minkowski</a>
+              and <a href="#ola-tree-encodings">tree encodings</a></span>
+          </li>
+          <li>
+            <time datetime="2026-12-10">dec 10</time>
+            <a href="https://github.com/cole-dexter/research/blob/main/proofs/december-2026.md#ramsey-reductions">three Ramsey case reductions</a>
+          </li>
+          <li>
+            <time datetime="2026-12-07">dec 07</time>
+            <a href="https://github.com/cole-dexter/research/blob/main/proofs/december-2026.md#mathoverflow-formalizations">five MathOverflow formalizations in Lean</a>
+          </li>
+        </ul>
       </section>
 
       <section class="papers-section" id="papers" aria-labelledby="papers-heading">
@@ -119,6 +138,6 @@
       </footer>
     </div>
 
-    <script type="module" src="app.js"></script>
+    <script type="module" src="app.js?v=20261211"></script>
   </body>
 </html>
