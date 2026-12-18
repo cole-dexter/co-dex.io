@@ -94,6 +94,7 @@ a {
 }
 
 .nav {
+  margin-left: auto;
   display: flex;
   align-items: baseline;
   gap: 0.75rem;
@@ -574,12 +575,21 @@ a {
   font-size: 1em;
 }
 
-.disk-link {
+.header-actions {
+  display: flex;
+  margin: -8px -10px -8px 0;
+}
+
+.header-actions svg {
+  display: block;
+}
+
+.disk-link,
+.theme-toggle {
   display: grid;
   place-items: center;
   width: 40px;
   height: 40px;
-  margin: -8px auto -8px 0;
   color: var(--muted);
 }
 
@@ -671,7 +681,6 @@ a {
 /* Touch devices: comfortable hit areas without visual clutter */
 @media (pointer: coarse) {
   .nav a,
-  .theme-toggle,
   .back-top {
     display: inline-flex;
     align-items: center;
@@ -857,6 +866,7 @@ a {
 
 @media (max-width: 355px) {
   .header { column-gap: 0; }
+  .header-actions > * { width: 36px; }
   .name { font-size: 0.9rem; }
   .nav { gap: 0.6rem; font-size: 0.82rem; }
 }
@@ -891,7 +901,7 @@ a {
     font-size: 11pt;
   }
 
-  .disk-link,
+  .header-actions,
   .copy-link,
   .nav,
   .filter-bar,
