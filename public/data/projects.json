@@ -1,6 +1,17 @@
 {
   "projects": [
     {
+      "slug": "voyager",
+      "name": "voyager",
+      "tagline": "Track Voyager 1 and zoom from Earth to the edge of the observable universe.",
+      "icon": "voyager",
+      "stack": "webgl",
+      "links": {
+        "live": "https://voyager.co-dex.io/",
+        "github": "https://github.com/cole-dexter/voyager"
+      }
+    },
+    {
       "slug": "novum-index",
       "name": "novum-index",
       "tagline": "AI scientific breakthrough tracker & rankings.",

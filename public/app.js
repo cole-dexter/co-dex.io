@@ -307,6 +307,11 @@ document.getElementById("theme-toggle").addEventListener("click", () => {
 });
 
 const PROJECT_ICONS = {
+  voyager: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M3 5a11.3 11.3 0 0 0 16 16L3 5ZM11 13l6-6M8 19l-2 3h10"/>
+    <circle cx="17" cy="7" r="1" fill="currentColor"/>
+    <path d="M13 2a9 9 0 0 1 9 9" opacity="0.55"/>
+  </svg>`,
   // Rising breakthrough index / constellation trajectory
   novum: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
     <path d="M3 20H21"/>

@@ -533,7 +533,20 @@ a {
   padding-top: 1rem;
   border-top: 1px solid var(--rule);
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.disk-link {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: var(--muted);
+}
+
+.disk-link:is(:hover, :focus-visible) {
+  color: var(--ink);
 }
 
 .back-top {
