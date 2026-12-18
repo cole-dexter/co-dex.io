@@ -627,9 +627,45 @@ a {
   .project:is(:hover, :focus-within) .contours {
     animation: drift 1.8s ease-in-out both;
   }
+  .research-link:is(:hover, :focus-visible) .turning-page {
+    transform-origin: center;
+    animation: turn-page 560ms ease-in-out;
+  }
+  .github-link:is(:hover, :focus-visible) svg {
+    animation: nod 480ms ease-in-out;
+  }
+  .x-link:is(:hover, :focus-visible) svg {
+    animation: pop 380ms ease-out;
+  }
+  .theme-toggle:is(:hover, :focus-visible) .label-dark svg {
+    animation: rock 550ms ease-in-out;
+  }
+  .theme-toggle:is(:hover, :focus-visible) .label-light svg {
+    animation: spin-rays 550ms ease-in-out;
+  }
   .disk-link:is(:hover, :focus-visible) .activity {
     animation: blink 320ms steps(1) 2;
   }
+}
+
+@keyframes turn-page {
+  50% { transform: translateY(-2px) scaleX(0); }
+  to { transform: scaleX(-1); }
+}
+@keyframes nod {
+  35% { transform: translateY(-2px) rotate(-10deg); }
+  70% { transform: rotate(5deg); }
+}
+@keyframes pop {
+  30% { transform: scale(0.88); }
+  65% { transform: scale(1.15); }
+}
+@keyframes rock {
+  35% { transform: rotate(-22deg); }
+  70% { transform: rotate(9deg); }
+}
+@keyframes spin-rays {
+  to { transform: rotate(90deg); }
 }
 
 @keyframes flyby {
@@ -677,7 +713,6 @@ a {
 
 /* Touch devices: comfortable hit areas without visual clutter */
 @media (pointer: coarse) {
-  .nav a:not(.nav-icon),
   .back-top {
     display: inline-flex;
     align-items: center;
