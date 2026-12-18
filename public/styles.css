@@ -1,6 +1,6 @@
 /* co-dex.io — minimal black/white portfolio
    Light: #fff / #000. Dark: true OLED #000 / #fff.
-   Fixed 15px text and a fixed 720px column on desktop, refined for mobile. */
+   Fixed 15px text and a column capped at 840px on desktop, refined for mobile. */
 
 :root {
   color-scheme: light;
@@ -70,7 +70,7 @@ a {
 }
 
 .page {
-  max-width: 720px;
+  max-width: 840px;
   margin: 0 auto;
   padding-top: 3rem;
   padding-bottom: 4rem;
