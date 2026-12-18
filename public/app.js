@@ -103,7 +103,14 @@ function renderItem(p) {
           <span>${ym}${p.seriesPart ? ` · ${esc(p.seriesPart)}` : ""}</span>
           <span>${subjects}</span>
         </div>
-        <a class="work-title" href="${esc(p.links.pdf)}" target="_blank" rel="noopener noreferrer"${description}>${titleContent}</a>
+        <div class="title-row">
+          <a class="work-title" href="${esc(p.links.pdf)}" target="_blank" rel="noopener noreferrer"${description}>${titleContent}</a>
+          <button class="copy-link" type="button" aria-label="Copy link to ${title}" title="Copy paper link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+              <path d="M10 14l4-4M8 11l-3 3a4 4 0 0 0 5.7 5.7l3-3M16 13l3-3a4 4 0 0 0-5.7-5.7l-3 3"/>
+            </svg>
+          </button>
+        </div>
         ${p.revisedAt ? `<p class="revision">revised <time datetime="${esc(p.revisedAt)}">${esc(p.revisedAt)}</time> · ${esc(p.revisionNote)}</p>` : ""}
         ${p.scope ? `<p class="revision">${esc(p.scope)}</p>` : ""}
         <div class="work-meta">
@@ -113,6 +120,39 @@ function renderItem(p) {
       </div>
     </li>`;
 }
+
+catalog.addEventListener("click", async (event) => {
+  const button = event.target.closest(".copy-link");
+  if (!button) return;
+  const url = new URL(location.pathname, location.origin);
+  url.hash = button.closest(".work").id;
+  try {
+    await navigator.clipboard.writeText(url.href);
+    const status = document.getElementById("copy-status");
+    status.textContent = "Paper link copied";
+    button.classList.add("copied");
+    setTimeout(() => {
+      button.classList.remove("copied");
+      status.textContent = "";
+    }, 1600);
+  } catch {
+    window.prompt("Copy paper link", url.href);
+  }
+});
+
+const filterBar = document.querySelector(".filter-bar");
+function updateFilterLayout() {
+  filterBar.closest(".papers-section").style.setProperty("--filter-height", filterBar.offsetHeight + "px");
+  updateFades();
+}
+
+function updateFades() {
+  catNav.classList.toggle("fade-left", catNav.scrollLeft > 1);
+  catNav.classList.toggle("fade-right", catNav.scrollLeft + catNav.clientWidth < catNav.scrollWidth - 1);
+}
+
+new ResizeObserver(updateFilterLayout).observe(filterBar);
+catNav.addEventListener("scroll", updateFades);
 
 function renderNav(queryMatches) {
   const totalCounts = new Map();
@@ -147,6 +187,7 @@ function renderNav(queryMatches) {
   ];
 
   catNav.innerHTML = buttons.join("");
+  updateFilterLayout();
 }
 
 function renderMath() {
@@ -225,7 +266,11 @@ function render(updateUrl = true) {
     renderMath();
   }
 
-  if (updateUrl) syncUrl();
+  if (updateUrl) {
+    syncUrl();
+    // A filter change from deep in the catalog should show the first match.
+    if (catalog.getBoundingClientRect().top < filterBar.offsetHeight) catalog.scrollIntoView();
+  }
 }
 
 searchInput.addEventListener("input", (e) => {
@@ -249,7 +294,8 @@ catNav.addEventListener("click", (e) => {
   render(true);
   const activeBtn = catNav.querySelector(`[data-cat="${state.activeCategory}"]`);
   if (activeBtn) {
-    activeBtn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    activeBtn.focus({ preventScroll: true });
+    catNav.scrollLeft = activeBtn.offsetLeft - (catNav.clientWidth - activeBtn.offsetWidth) / 2;
   }
 });
 
@@ -299,38 +345,41 @@ function syncThemeColor() {
 document.getElementById("theme-toggle").addEventListener("click", () => {
   const root = document.documentElement;
   const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  root.classList.add("switching-theme");
   root.setAttribute("data-theme", next);
+  setTimeout(() => root.classList.remove("switching-theme"), 180);
   syncThemeColor();
   try {
     localStorage.setItem("codex-theme", next);
   } catch {}
 });
 
-const PROJECT_ICONS = {
-  voyager: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M3 5a11.3 11.3 0 0 0 16 16L3 5ZM11 13l6-6M8 19l-2 3h10"/>
-    <circle cx="17" cy="7" r="1" fill="currentColor"/>
-    <path d="M13 2a9 9 0 0 1 9 9" opacity="0.55"/>
-  </svg>`,
-  // Rising breakthrough index / constellation trajectory
-  novum: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
-    <path d="M3 20H21"/>
-    <path d="M4 16L9 12L13 14L20 5"/>
-    <circle cx="9" cy="12" r="1.5" fill="currentColor" stroke="none"/>
-    <circle cx="13" cy="14" r="1.5" fill="currentColor" stroke="none"/>
-    <circle cx="20" cy="5" r="2" fill="currentColor" stroke="none"/>
-    <path d="M4 9H7M4 5H10" opacity="0.45"/>
-  </svg>`,
-  // Topographic climate contours & wildfire spread front
-  climate: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M12 3.5C14.8 7 17 9.6 17 13a5 5 0 0 1-10 0c0-2 1-3.9 2.3-5.6.3 1.5 1.1 2.2 2 2.4C10.9 7.6 11.4 5.5 12 3.5Z"/>
-    <path d="M12 18a2 2 0 0 0 2-2c0-1.1-.8-2-2-3.2-1.2 1.2-2 2.1-2 3.2a2 2 0 0 0 2 2Z" opacity="0.55"/>
-    <path d="M3.5 19.5c2.2-1 4.2-1 6.4 0s4.2 1 6.4 0 3.2-.8 4.2-.3" opacity="0.45"/>
-  </svg>`,
-  default: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true">
-    <rect x="4" y="4" width="16" height="16"/>
-    <path d="M8 9l3 3-3 3M13 15h3"/>
-  </svg>`,
+const PROJECT_ART = {
+  voyager: `
+    <g opacity=".35">
+      <ellipse cx="49" cy="23" rx="34" ry="10" transform="rotate(-14 49 23)"/>
+      <path d="M1 40Q52 19 191 6" stroke-dasharray="2 4"/>
+      <path d="M96 9h5m-2.5-2.5v5M162 33h5m-2.5-2.5v5M13 7h3m-1.5-1.5v3"/>
+    </g>
+    <circle cx="49" cy="23" r="13" fill="var(--bg)"/>
+    <path d="M41 13q16 7 8 23M15 31q4 12 57-6"/>
+    <g class="probe">
+      <g transform="translate(120 15) rotate(-9)">
+        <path d="M-8 0h23M-5-4v8M-2-7v14M-2-7Q12 0-2 7M3 0l7 6"/>
+        <path d="M-10-2h5v4h-5z" fill="currentColor"/>
+      </g>
+    </g>`,
+  novum: `
+    <path d="M0 8H192M0 22H192M0 36H192" stroke-dasharray="1 4" opacity=".35"/>
+    <path d="M0 32L24 23 39 26 68 13 85 22 111 17 130 23 158 10 192 15" opacity=".3"/>
+    <path class="trend" pathLength="100" d="M0 38L24 30 39 35 68 21 85 29 111 11 130 17 158 5 174 10 192 3"/>
+    <g fill="currentColor"><circle cx="68" cy="21" r="1.7"/><circle cx="111" cy="11" r="1.7"/><circle cx="158" cy="5" r="1.7"/></g>`,
+  climate: `
+    <g class="contours">
+      ${Array.from({ length: 12 }, (_, i) => `
+        <path transform="translate(0 ${i * 5 - 28})" opacity="${i % 4 ? .4 : 1}"
+          d="M-30 10C12 53 40 -15 68 12S112 50 136 16S185 9 225 24"/>`).join("")}
+    </g>`,
 };
 
 function renderProjects(projects) {
@@ -339,7 +388,7 @@ function renderProjects(projects) {
   projectList.innerHTML = projects
     .map((proj) => {
       const primaryUrl = proj.links?.live || proj.links?.github || "#";
-      const iconSvg = PROJECT_ICONS[proj.icon] || PROJECT_ICONS.default;
+      const art = PROJECT_ART[proj.icon];
       const blurb = proj.tagline || proj.description || "";
       const links = [
         proj.links?.live && link(proj.links.live, "live"),
@@ -348,14 +397,8 @@ function renderProjects(projects) {
 
       return `
         <li class="project" id="${esc(proj.slug)}">
-          <div class="project-top">
-            <span class="project-icon">${iconSvg}</span>
-            <div class="project-heading">
-              <a class="project-name" href="${esc(primaryUrl)}" target="_blank" rel="noopener noreferrer">${esc(
-        proj.name
-      )}</a>
-            </div>
-          </div>
+          ${art ? `<svg class="project-art" viewBox="0 0 192 44" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">${art}</svg>` : ""}
+          <a class="project-name" href="${esc(primaryUrl)}" target="_blank" rel="noopener noreferrer">${esc(proj.name)}</a>
           ${blurb ? `<p class="project-desc">${esc(blurb)}</p>` : ""}
           <div class="project-foot">
             <span class="project-links">${links.join("")}</span>

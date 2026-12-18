@@ -1,12 +1,12 @@
 /* co-dex.io — minimal black/white portfolio
    Light: #fff / #000. Dark: true OLED #000 / #fff.
-   Fixed 14px text and a fixed 720px column on desktop, refined for mobile. */
+   Fixed 15px text and a fixed 720px column on desktop, refined for mobile. */
 
 :root {
   color-scheme: light;
   --bg: #ffffff;
   --ink: #000000;
-  --muted: #6b6b6b;
+  --muted: #595959;
   --rule: #e2e2e2;
   --rule-strong: #000000;
   --highlight: #e6e6e6;
@@ -16,8 +16,8 @@
   color-scheme: dark;
   --bg: #000000;
   --ink: #ffffff;
-  --muted: #8f8f8f;
-  --rule: #1f1f1f;
+  --muted: #ababab;
+  --rule: #303030;
   --rule-strong: #ffffff;
   --highlight: #262626;
 }
@@ -27,7 +27,7 @@
 }
 
 html {
-  font-size: 14px;
+  font-size: 15px;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   background: var(--bg);
@@ -138,6 +138,7 @@ a {
 }
 
 .project {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 0.7rem;
@@ -147,32 +148,25 @@ a {
   transition: border-color 120ms ease;
 }
 
-.project-top {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  min-width: 0;
+.project-art {
+  width: 100%;
+  height: 3rem;
+  overflow: hidden;
 }
 
-.project-icon {
-  flex: 0 0 auto;
-  width: 2.35rem;
-  height: 2.35rem;
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--rule);
-  color: var(--ink);
+.project-name::after {
+  content: "";
+  position: absolute;
+  inset: 0;
 }
 
-.project-icon svg {
-  width: 1.35rem;
-  height: 1.35rem;
-  display: block;
+.project-links a {
+  position: relative;
+  z-index: 1;
 }
 
-.project-heading {
-  min-width: 0;
-  flex: 1 1 auto;
+.project:focus-within {
+  border-color: var(--ink);
 }
 
 .project-name {
@@ -280,7 +274,19 @@ a {
 }
 
 /* Unified Search + Category Filter Bar */
+#projects, #papers {
+  scroll-margin-top: 1rem;
+}
+
+#catalog, .work, .category-section, .work :focus {
+  scroll-margin-top: calc(var(--filter-height, 8rem) + 1rem);
+}
+
 .filter-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--bg);
   border: 1px solid var(--rule);
   margin-bottom: 2.25rem;
   transition: border-color 120ms ease;
@@ -371,6 +377,7 @@ a {
 
 /* Integrated category row */
 .cat-nav {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   gap: 0.15rem 1rem;
@@ -480,7 +487,48 @@ a {
   display: none;
 }
 
+.title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.copy-link {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+  margin-block: -0.25rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.copy-link:is(:hover, :focus-visible, .copied) {
+  color: var(--ink);
+}
+
+.copy-link.copied svg {
+  display: none;
+}
+
+.copy-link.copied::after {
+  content: "✓";
+  font-size: 1rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .title-row:not(:hover, :focus-within) .copy-link:not(.copied) {
+    opacity: 0;
+  }
+}
+
 .work-title {
+  min-width: 0;
   display: inline-block;
   font-weight: 600;
   line-height: 1.5;
@@ -554,6 +602,46 @@ a {
   font-size: 0.9rem;
 }
 
+.activity {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .switching-theme, .switching-theme * {
+    transition: background-color 150ms, color 150ms, border-color 150ms;
+  }
+
+  .project:is(:hover, :focus-within) .probe {
+    animation: flyby 1.8s ease-in-out both;
+  }
+  .project:is(:hover, :focus-within) .trend {
+    stroke-dasharray: 100;
+    animation: trace 1.2s ease-out;
+  }
+  .project:is(:hover, :focus-within) .contours {
+    animation: drift 1.8s ease-in-out both;
+  }
+  .disk-link:is(:hover, :focus-visible) .activity {
+    animation: blink 320ms steps(1) 2;
+  }
+}
+
+@keyframes flyby {
+  from { transform: translate(-36px, 5px); }
+  to { transform: translate(54px, -7px); }
+}
+@keyframes trace {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes drift {
+  to { transform: translate(14px, -4px); }
+}
+@keyframes blink {
+  0% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
 /* Hover styles only on pointer devices with hover */
 @media (hover: hover) {
   a:hover {
@@ -618,6 +706,16 @@ a {
   }
 }
 
+@media (min-width: 561px) and (max-width: 693px) {
+  .project-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .project-foot {
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+}
+
 /* Mobile UI refinement (<= 560px) */
 @media (max-width: 560px) {
   .page {
@@ -632,7 +730,14 @@ a {
   }
 
   .nav {
-    gap: 0.55rem;
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.25rem;
+    font-size: 0.9rem;
+  }
+
+  .nav-sep {
+    display: none;
   }
 
   .filter-bar {
@@ -656,7 +761,13 @@ a {
     scrollbar-width: none;
     gap: 1.05rem;
     padding: 0 0.75rem;
+    --left: black;
+    --right: black;
+    mask-image: linear-gradient(to right, var(--left), black 1.5rem, black calc(100% - 1.5rem), var(--right));
   }
+
+  .cat-nav.fade-left { --left: transparent; }
+  .cat-nav.fade-right { --right: transparent; }
 
   .cat-nav::-webkit-scrollbar {
     display: none;
@@ -727,6 +838,12 @@ a {
     gap: 0.7rem;
   }
 
+  .project-art {
+    height: 2.5rem;
+    width: auto;
+    align-self: flex-start;
+  }
+
   .project {
     padding: 0.85rem;
   }
@@ -771,6 +888,7 @@ a {
     font-size: 11pt;
   }
 
+  .copy-link,
   .nav,
   .filter-bar,
   .footer {
