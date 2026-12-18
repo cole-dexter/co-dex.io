@@ -580,7 +580,7 @@ a {
   display: block;
 }
 
-.disk-link,
+.nav-icon,
 .theme-toggle {
   display: grid;
   place-items: center;
@@ -677,7 +677,7 @@ a {
 
 /* Touch devices: comfortable hit areas without visual clutter */
 @media (pointer: coarse) {
-  .nav a:not(.disk-link),
+  .nav a:not(.nav-icon),
   .back-top {
     display: inline-flex;
     align-items: center;
@@ -735,7 +735,7 @@ a {
   }
 
   .nav {
-    --nav-gap: 0.5rem;
+    --nav-gap: clamp(0.35rem, 5vw - 12.5px, 0.5rem);
     font-size: 0.9rem;
   }
 
@@ -860,7 +860,7 @@ a {
 @media (max-width: 355px) {
   .header { column-gap: 0; }
   .name { font-size: 0.9rem; }
-  .nav { --nav-gap: 0.35rem; font-size: 0.82rem; }
+  .nav { --nav-gap: 0.25rem; font-size: 0.82rem; }
 }
 
 /* Short viewports (phones in landscape) */
