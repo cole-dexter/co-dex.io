@@ -357,6 +357,14 @@ document.getElementById("theme-toggle").addEventListener("click", () => {
 });
 
 const PROJECT_ART = {
+  audit: `
+    <g opacity=".35">
+      <path d="M0 31l18-10 12 4 11-2 16 8m86 0 17-10 9 2 10-7 13 5M0 37h192M27 41h33m17 0h40m22 0h25"/>
+      <circle cx="111" cy="13" r="9"/>
+      <path d="M42 31v-9m8 9V16m17 15V13m8 18V20m8 11v-7m8 7v-5m10 5v-5m8 5v-7m8 7V20m8 11V13m17 18V16m8 15v-9"/>
+    </g>
+    <path d="M0 31h192M56 36V2h5v34m70 0V2h5v34M54 36h9m66 0h9M56 10h5m-5 8h5m-5 8h5m70-16h5m-5 8h5m-5 8h5"/>
+    <path class="trend" pathLength="100" d="M0 30Q42 30 58.5 4Q96 49 133.5 4Q150 30 192 30"/>`,
   voyager: `
     <g opacity=".35">
       <ellipse cx="49" cy="23" rx="34" ry="10" transform="rotate(-14 49 23)"/>

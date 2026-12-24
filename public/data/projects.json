@@ -1,6 +1,17 @@
 {
   "projects": [
     {
+      "slug": "california-audit",
+      "name": "california-audit",
+      "tagline": "Explore 26 years of California public spending and trace 207 audit cases to their sources.",
+      "icon": "audit",
+      "stack": "python + js",
+      "links": {
+        "live": "https://california.co-dex.io/",
+        "github": "https://github.com/cole-dexter/california-audit"
+      }
+    },
+    {
       "slug": "voyager",
       "name": "voyager",
       "tagline": "Track Voyager 1 and zoom from Earth to the edge of the observable universe.",
