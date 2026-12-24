@@ -5,7 +5,6 @@
 
 const projectList = document.getElementById("project-list");
 const projectsCount = document.getElementById("projects-count");
-const papersCount = document.getElementById("papers-count");
 const searchRow = document.getElementById("search-row");
 const searchInput = document.getElementById("paper-search");
 const searchStatus = document.getElementById("search-status");
@@ -441,10 +440,6 @@ async function init() {
     }));
     state.papers.sort((a, b) => b.date.localeCompare(a.date));
 
-    if (papersCount) {
-      const posted = state.papers.filter((p) => p.links.alphaxiv).length;
-      papersCount.textContent = `${state.papers.length} manuscripts · ${posted} on alphaXiv`;
-    }
     searchInput.placeholder = `search ${state.papers.length} papers...`;
 
     const params = new URLSearchParams(window.location.search);
