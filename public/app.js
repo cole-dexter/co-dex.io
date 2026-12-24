@@ -431,9 +431,6 @@ async function init() {
       ...p,
       _search: buildSearchText(p, catLabels),
     }));
-    const archived = state.papers.filter((p) => p.links.doi).length;
-    const doiCount = document.getElementById("doi-count");
-    if (doiCount) doiCount.textContent = `${archived} with DOIs`;
     state.papers.sort((a, b) => b.date.localeCompare(a.date));
 
     searchInput.placeholder = `search ${state.papers.length} papers...`;
