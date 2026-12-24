@@ -1863,8 +1863,8 @@
     },
     {
       "slug": "meng-cube-free",
-      "title": "A counterexample to Meng's projective cube bound and a classification of the multiplier bound",
-      "shortTitle": "A counterexample to Meng's projective cube bound",
+      "title": "Extremal projective eight-cube-free sets modulo 72 and Meng's multiplier bound",
+      "shortTitle": "Extremal projective eight-cube-free sets modulo 72",
       "authors": [
         "Cole Dexter",
         "Gemini 4 Neon",
@@ -1893,10 +1893,10 @@
         "Meng's conjecture",
         "Lean 4"
       ],
-      "summary": "Disproves Meng’s projective cube bound in dimension eight and classifies the multiplier bound in every dimension.",
-      "abstract": "Meng conjectured that a subset of a cyclic group of order $N$ containing no projective $d$-cube has size at most $(d-1)N/d$ whenever $d$ divides $N$. We disprove this conjecture. In the cyclic group of order 72, deleting the eight residues $0,6,24,30,36,42,48,66$ leaves 64 elements and no projective eight-cube, exceeding the proposed bound of 63. We give a reproducible exhaustive proof and lift the example to every order $72q$. In dimension four we prove the sharp bound $3N/4$ when $4$ divides $N$, and the same inequality for all orders. For the related problem of avoiding the multiples $x,2x,\\ldots,(d-1)x$, we show that the proposed bound holds for all orders divisible by $d$ exactly when $2\\le d\\le4$. The multiplier classification and the dimension-four result have Lean proofs. The eight-cube counterexample uses a separate finite computation.",
-      "verification": "Section 6 exhausts all valid multisets at modulus 72. A separate bitset checker reproduces the counts. Lean checks the earlier multiplier and dimension-four results.",
-      "pdfSizeKb": 475,
+      "summary": "The largest projective eight-cube-free sets modulo 72 have 64 elements. Exactly three attain this maximum, forming two orbits under multiplication by units.",
+      "abstract": "The largest projective eight-cube-free subset of the cyclic group of order 72 has exactly 64 elements. There are exactly three such maximum sets, forming two orbits under multiplication by units. Starting from Ethan Wang's example, we prove the upper bound by a weighted count and classify the equality cases by finite enumeration. We also give a construction for the known failures of Meng's projective cube bound in dimension five and every dimension at least seven. In dimension six we prove the sharp bound $5N/6$ when $N$ is a multiple of six divisible by neither five nor eight. The unrestricted dimension-six case remains open here. For the separate problem of avoiding $x,2x,\\ldots,(d-1)x$, we prove that the proposed bound holds at all multiples of $d$ exactly for $2\\le d\\le4$.",
+      "verification": "A weighted count proves the upper bound. Python and C++ independently recover all three maximum sets. Lean covers the earlier dimension-four and multiplier results.",
+      "pdfSizeKb": 500,
       "links": {
         "pdf": "papers/meng-cube-free.pdf",
         "arxivPdf": "papers/arxiv/meng-cube-free.pdf",
@@ -1905,12 +1905,12 @@
         "lean": "https://github.com/cole-dexter/research/blob/main/proofs/MengCubeFree.lean",
         "note": "https://github.com/cole-dexter/research/blob/main/papers/meng-cube-free.md",
         "firstEdition": "papers/alphaxiv/v1/meng-cube-free.pdf",
-        "checker": "https://github.com/cole-dexter/research/blob/main/proofs/meng-cube-free/verify_72.py"
+        "checker": "https://github.com/cole-dexter/research/tree/main/proofs/meng-cube-free"
       },
-      "editionNote": "The December 24 revision adds the counterexample to Conjecture 4 in Section 6. The first edition remains available separately.",
+      "editionNote": "Version 3 credits Ethan Wang for the earlier 64-element example and corrects the attribution in version 2.",
       "category": "combinatorics",
       "revisedAt": "2026-12-24",
-      "revisionNote": "A 64-element subset of the cyclic group of order 72 disproves Conjecture 4. The proposed bound was 63."
+      "revisionNote": "Meng’s projective cube bound holds in dimensions 2–4 and fails in dimension 5 and every dimension at least 7. Dimension 6 remains open in general. We prove the sharp bound for multiples of 6 divisible by neither 5 nor 8 and verify all multiples of 6 through 120."
     }
   ],
   "categories": [
