@@ -69,7 +69,6 @@ function getQueryMatches() {
 }
 
 function renderItem(p) {
-  const coauthors = p.authors.filter((a) => a !== "Cole Dexter");
   const title = esc(p.title);
   const titleContent = p.featured ? `<mark>${title}</mark>` : title;
   const description = p.featured ? ' aria-describedby="featured-description"' : "";
@@ -89,14 +88,6 @@ function renderItem(p) {
   const [y, m] = p.date.split("-");
   const ym = `${y}-${m}`;
   const subjects = esc(p.subjects.join(" "));
-  const coauthorStr = coauthors.length ? `w/ ${esc(coauthors.join(", "))}` : "";
-
-  const desktopInfo = [
-    coauthorStr,
-    subjects ? `<span class="work-subj-desktop">${subjects}</span>` : "",
-  ]
-    .filter(Boolean)
-    .join(`<span class="work-subj-desktop"> · </span>`);
 
   return `
     <li class="work" id="${esc(p.slug)}">
@@ -117,7 +108,7 @@ function renderItem(p) {
         ${p.revisedAt ? `<p class="revision">revised <time datetime="${esc(p.revisedAt)}">${esc(p.revisedAt)}</time> · ${esc(p.revisionNote)}</p>` : ""}
         ${p.scope ? `<p class="revision">${esc(p.scope)}</p>` : ""}
         <div class="work-meta">
-          ${desktopInfo ? `<span class="work-info">${desktopInfo}</span>` : ""}
+          ${subjects ? `<span class="work-info work-subj-desktop">${subjects}</span>` : ""}
           <span class="work-links">${links.join("")}</span>
         </div>
       </div>
