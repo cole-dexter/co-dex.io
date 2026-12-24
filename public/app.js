@@ -34,6 +34,7 @@ function link(href, label) {
 function buildSearchText(p, catLabels) {
   return normalizeSearch([
     p.title,
+    p.links.doi || "",
     p.shortTitle || "",
     p.seriesPart || "",
     (p.authors || []).join(" "),
@@ -75,8 +76,9 @@ function renderItem(p) {
 
   const links = [
     link(p.links.pdf, "joint pdf"),
-    p.links.alphaxiv && link(p.links.publishedPdf || p.links.arxivPdf, "published pdf"),
+    p.links.alphaxiv && link(p.links.publishedPdf || p.links.arxivPdf, p.alphaxivVersion === 2 && p.links.publishedPdf ? "posted v1 pdf" : "published pdf"),
     p.links.alphaxiv && link(p.links.alphaxiv, "alphaxiv"),
+    p.links.doi && link(p.links.doi, `DOI (v${esc(p.alphaxivVersion)})<span class="sr-only"> for ${title}</span>`),
     p.links.firstEdition && link(p.links.firstEdition, "v1 pdf"),
     p.links.checker && link(p.links.checker, "checker"),
     p.links.note && link(p.links.note, "notes"),
@@ -438,6 +440,9 @@ async function init() {
       ...p,
       _search: buildSearchText(p, catLabels),
     }));
+    const archived = state.papers.filter((p) => p.links.doi).length;
+    const doiCount = document.getElementById("doi-count");
+    if (doiCount) doiCount.textContent = `${archived} with DOIs`;
     state.papers.sort((a, b) => b.date.localeCompare(a.date));
 
     searchInput.placeholder = `search ${state.papers.length} papers...`;

@@ -55,11 +55,13 @@
         "Cayley"
       ],
       "pdfSizeKb": 600,
+      "alphaxivVersion": 1,
       "links": {
         "pdf": "papers/mixed-subdivision-conjecture.pdf",
         "arxivPdf": "papers/arxiv/mixed-subdivision-conjecture.pdf",
         "tex": "https://github.com/cole-dexter/research/blob/main/papers/mixed-subdivision-conjecture.tex",
         "alphaxiv": "https://www.alphaxiv.org/abs/2612.regular-mixed-subdivisions-planar-discrete-brunn-minkowski",
+        "doi": "https://doi.org/10.5281/zenodo.25615520",
         "lean": "https://github.com/cole-dexter/research/tree/main/proofs/mixed-subdivisions",
         "note": "https://github.com/cole-dexter/research/blob/main/papers/mixed-subdivision-conjecture.md"
       }
@@ -105,11 +107,13 @@
         "monotone paths"
       ],
       "pdfSizeKb": 449,
+      "alphaxivVersion": 1,
       "links": {
         "pdf": "papers/regularity-gap-and-higher-products.pdf",
         "arxivPdf": "papers/arxiv/regularity-gap-and-higher-products.pdf",
         "tex": "https://github.com/cole-dexter/research/blob/main/papers/regularity-gap-and-higher-products.tex",
         "alphaxiv": "https://www.alphaxiv.org/abs/2612.planar-mixed-subdivisions-triangular-summand",
+        "doi": "https://doi.org/10.5281/zenodo.25615528",
         "lean": "https://github.com/cole-dexter/research/tree/main/proofs/mixed-subdivisions",
         "note": "https://github.com/cole-dexter/research/blob/main/papers/regularity-gap-and-higher-products.md"
       }
@@ -153,11 +157,13 @@
         "tropical intersections"
       ],
       "pdfSizeKb": 411,
+      "alphaxivVersion": 1,
       "links": {
         "pdf": "papers/coherent-tropical-optimization.pdf",
         "arxivPdf": "papers/arxiv/coherent-tropical-optimization.pdf",
         "tex": "https://github.com/cole-dexter/research/blob/main/papers/coherent-tropical-optimization.tex",
         "alphaxiv": "https://www.alphaxiv.org/abs/2612.simultaneous-lifting-planar-mixed-subdivisions",
+        "doi": "https://doi.org/10.5281/zenodo.25615532",
         "lean": "https://github.com/cole-dexter/research/tree/main/proofs/mixed-subdivisions",
         "note": "https://github.com/cole-dexter/research/blob/main/papers/coherent-tropical-optimization.md"
       }
@@ -204,11 +210,13 @@
         "incidence geometry"
       ],
       "pdfSizeKb": 363,
+      "alphaxivVersion": 1,
       "links": {
         "pdf": "papers/mixed-cell-obstructions.pdf",
         "arxivPdf": "papers/arxiv/mixed-cell-obstructions.pdf",
         "tex": "https://github.com/cole-dexter/research/blob/main/papers/mixed-cell-obstructions.tex",
         "alphaxiv": "https://www.alphaxiv.org/abs/2612.discrete-brunn-minkowski-mixed-subdivisions",
+        "doi": "https://doi.org/10.5281/zenodo.25615536",
         "lean": "https://github.com/cole-dexter/research/tree/main/proofs/mixed-subdivisions",
         "note": "https://github.com/cole-dexter/research/blob/main/papers/mixed-cell-obstructions.md"
       }
@@ -236,11 +244,13 @@
         "alphaXiv"
       ],
       "pdfSizeKb": 347,
+      "alphaxivVersion": 1,
       "links": {
         "pdf": "papers/planar-triangulation-inequality.pdf",
         "arxivPdf": "papers/arxiv/planar-triangulation-inequality.pdf",
         "tex": "https://github.com/cole-dexter/research/blob/main/papers/planar-triangulation-inequality.tex",
         "alphaxiv": "https://www.alphaxiv.org/abs/2612.planar-brunn-minkowski-triangulation-counts",
+        "doi": "https://doi.org/10.5281/zenodo.25615516",
         "lean": "https://github.com/cole-dexter/research/tree/main/proofs/planar-triangulation-inequality",
         "note": "https://github.com/cole-dexter/research/blob/main/papers/planar-triangulation-inequality.md"
       },
@@ -315,11 +325,13 @@
         "alphaXiv"
       ],
       "pdfSizeKb": 439,
+      "alphaxivVersion": 1,
       "links": {
         "pdf": "papers/ola-tree-encodings.pdf",
         "arxivPdf": "papers/arxiv/ola-tree-encodings.pdf",
         "tex": "https://github.com/cole-dexter/research/blob/main/papers/ola-tree-encodings.tex",
         "alphaxiv": "https://www.alphaxiv.org/abs/2612.ordered-leaf-attachment-phylogenetic-trees",
+        "doi": "https://doi.org/10.5281/zenodo.25615439",
         "lean": "https://github.com/cole-dexter/research/tree/main/proofs/ola-tree-encodings",
         "note": "https://github.com/cole-dexter/research/blob/main/papers/ola-tree-encodings.md"
       },
@@ -364,11 +376,13 @@
         "alphaXiv"
       ],
       "pdfSizeKb": 353,
+      "alphaxivVersion": 1,
       "links": {
         "pdf": "papers/qutrit-bell-schmidt-number.pdf",
         "arxivPdf": "papers/arxiv/qutrit-bell-schmidt-number.pdf",
         "tex": "https://github.com/cole-dexter/research/blob/main/papers/qutrit-bell-schmidt-number.tex",
         "alphaxiv": "https://www.alphaxiv.org/abs/2612.bell-diagonal-qutrit-schmidt-number",
+        "doi": "https://doi.org/10.5281/zenodo.25615383",
         "lean": "https://github.com/cole-dexter/research/tree/main/proofs/qutrit-bell-schmidt-number",
         "note": "https://github.com/cole-dexter/research/blob/main/papers/qutrit-bell-schmidt-number.md"
       }
@@ -396,11 +410,13 @@
         "alphaXiv"
       ],
       "pdfSizeKb": 309,
+      "alphaxivVersion": 1,
       "links": {
         "pdf": "papers/renyi-subadditivity-rank-thresholds.pdf",
         "arxivPdf": "papers/arxiv/renyi-subadditivity-rank-thresholds.pdf",
         "tex": "https://github.com/cole-dexter/research/blob/main/papers/renyi-subadditivity-rank-thresholds.tex",
         "alphaxiv": "https://www.alphaxiv.org/abs/2612.renyi-subadditivity-entanglement-distribution",
+        "doi": "https://doi.org/10.5281/zenodo.25615426",
         "lean": "https://github.com/cole-dexter/research/tree/main/proofs/renyi-subadditivity-rank-thresholds",
         "note": "https://github.com/cole-dexter/research/blob/main/papers/renyi-subadditivity-rank-thresholds.md"
       },
@@ -429,11 +445,13 @@
         "alphaXiv"
       ],
       "pdfSizeKb": 266,
+      "alphaxivVersion": 1,
       "links": {
         "pdf": "papers/minmax-scenario-completion.pdf",
         "arxivPdf": "papers/arxiv/minmax-scenario-completion.pdf",
         "tex": "https://github.com/cole-dexter/research/blob/main/papers/minmax-scenario-completion.tex",
         "alphaxiv": "https://www.alphaxiv.org/abs/2612.worst-case-completion-time-scenarios",
+        "doi": "https://doi.org/10.5281/zenodo.25615453",
         "lean": "https://github.com/cole-dexter/research/blob/main/proofs/minmax-scenario-completion/Gap.lean",
         "note": "https://github.com/cole-dexter/research/blob/main/papers/minmax-scenario-completion.md"
       },
@@ -462,11 +480,13 @@
         "alphaXiv"
       ],
       "pdfSizeKb": 316,
+      "alphaxivVersion": 1,
       "links": {
         "pdf": "papers/seeded-subtraction-periods.pdf",
         "arxivPdf": "papers/arxiv/seeded-subtraction-periods.pdf",
         "tex": "https://github.com/cole-dexter/research/blob/main/papers/seeded-subtraction-periods.tex",
         "alphaxiv": "https://www.alphaxiv.org/abs/2612.miklos-post-subtraction-game-period",
+        "doi": "https://doi.org/10.5281/zenodo.25615541",
         "lean": "https://github.com/cole-dexter/research/blob/main/proofs/seeded-subtraction-periods/Interlacing.lean",
         "note": "https://github.com/cole-dexter/research/blob/main/papers/seeded-subtraction-periods.md"
       }
@@ -494,11 +514,13 @@
         "alphaXiv"
       ],
       "pdfSizeKb": 322,
+      "alphaxivVersion": 1,
       "links": {
         "pdf": "papers/fixed-hamming-levenshtein-levels.pdf",
         "arxivPdf": "papers/arxiv/fixed-hamming-levenshtein-levels.pdf",
         "tex": "https://github.com/cole-dexter/research/blob/main/papers/fixed-hamming-levenshtein-levels.tex",
         "alphaxiv": "https://www.alphaxiv.org/abs/2612.counting-words-hamming-levenshtein-gap",
+        "doi": "https://doi.org/10.5281/zenodo.25615473",
         "lean": null,
         "note": "https://github.com/cole-dexter/research/blob/main/papers/fixed-hamming-levenshtein-levels.md"
       }
@@ -524,11 +546,13 @@
         "alphaXiv"
       ],
       "pdfSizeKb": 310,
+      "alphaxivVersion": 1,
       "links": {
         "pdf": "papers/extremal-graph-localization.pdf",
         "arxivPdf": "papers/arxiv/extremal-graph-localization.pdf",
         "tex": "https://github.com/cole-dexter/research/blob/main/papers/extremal-graph-localization.tex",
         "alphaxiv": "https://www.alphaxiv.org/abs/2612.vertex-edge-metric-dimensions-leafless-graphs",
+        "doi": "https://doi.org/10.5281/zenodo.25615487",
         "lean": "https://github.com/cole-dexter/research/blob/main/proofs/extremal-graph-localization/Midpoint.lean",
         "note": "https://github.com/cole-dexter/research/blob/main/papers/extremal-graph-localization.md"
       }
@@ -554,11 +578,13 @@
         "alphaXiv"
       ],
       "pdfSizeKb": 285,
+      "alphaxivVersion": 1,
       "links": {
         "pdf": "papers/almost-uniform-social-golfer.pdf",
         "arxivPdf": "papers/arxiv/almost-uniform-social-golfer.pdf",
         "tex": "https://github.com/cole-dexter/research/blob/main/papers/almost-uniform-social-golfer.tex",
         "alphaxiv": "https://www.alphaxiv.org/abs/2612.social-golfer-adjacent-group-sizes",
+        "doi": "https://doi.org/10.5281/zenodo.25615469",
         "lean": "https://github.com/cole-dexter/research/blob/main/proofs/almost-uniform-social-golfer/ScheduleMoments.lean",
         "note": "https://github.com/cole-dexter/research/blob/main/papers/almost-uniform-social-golfer.md"
       }
@@ -586,11 +612,13 @@
         "alphaXiv"
       ],
       "pdfSizeKb": 374,
+      "alphaxivVersion": 1,
       "links": {
         "pdf": "papers/three-run-hamming-levenshtein.pdf",
         "arxivPdf": "papers/arxiv/three-run-hamming-levenshtein.pdf",
         "tex": "https://github.com/cole-dexter/research/blob/main/papers/three-run-hamming-levenshtein.tex",
         "alphaxiv": "https://www.alphaxiv.org/abs/2612.three-run-words-hamming-levenshtein-gap",
+        "doi": "https://doi.org/10.5281/zenodo.25615477",
         "lean": "https://github.com/cole-dexter/research/tree/main/proofs/three-run-edit-gap",
         "note": "https://github.com/cole-dexter/research/blob/main/papers/three-run-hamming-levenshtein.md"
       }
@@ -1547,11 +1575,13 @@
       "abstract": "There are exactly $764{,}135{,}616$ palindromic words of length $23$ in $S_4$ whose successive partial products, including the identity, exhaust the group. They form $31{,}838{,}984$ orbits under group automorphisms. These counts answer two questions of Peter Kagey. We derive a subset recurrence over any finite group, evaluate it for $S_4$, and reproduce the result by an independent search that grows the walk from its middle edge. A Lean certificate evaluates the recurrence and proves both cardinalities. Two independent C++ enumerations agree on the count for each terminal cycle type.",
       "verification": "The revised manuscript includes a Lean 4.33.1 certificate for both exact cardinalities. Its 295,796 states and 1,367,248 edges reproduce the counts from two independent C++ enumerations. The certificate replay uses only the three standard axioms.",
       "pdfSizeKb": 301,
+      "alphaxivVersion": 2,
       "links": {
         "pdf": "papers/palindromic-hamiltonian-s4.pdf",
         "arxivPdf": "papers/arxiv/palindromic-hamiltonian-s4.pdf",
         "tex": "https://github.com/cole-dexter/research/blob/main/papers/palindromic-hamiltonian-s4.tex",
         "alphaxiv": "https://www.alphaxiv.org/abs/2611.palindromic-hamiltonian-words-symmetric-group",
+        "doi": "https://doi.org/10.5281/zenodo.25615543",
         "lean": "https://github.com/cole-dexter/research/tree/main/proofs/palindromic-hamiltonian",
         "note": "https://github.com/cole-dexter/research/blob/main/notes/palindromic-hamiltonian-s4.md",
         "publishedPdf": "papers/alphaxiv/v1/palindromic-hamiltonian-s4.pdf"
@@ -1593,11 +1623,13 @@
       "abstract": "Let $\\operatorname{spec}(r)$ consist of the integers $c$ for which some finite nonempty $r$-regular graph has exactly $c$ triangles at every vertex. For all sufficiently large $r$, the smallest $c\\in\\{0,\\ldots,\\binom{r}{2}\\}$ outside $\\operatorname{spec}(r)$ has deficit $\\binom{r}{2}-c$ of order $r^{3/2}$, answering a question of Sheffield and Xi for unrestricted graphs. For $r>0$, if $\\delta=\\binom{r}{2}-c$ is realized, then $2\\delta$ lies at most $128(1+\\lfloor\\delta/r\\rfloor)^2$ below some multiple of $r$. When this upper bound is smaller than $r$, the sharp bound is $0\\le rx-2\\delta\\le x(x-1)$ with $x=\\lceil 2\\delta/r\\rceil$. Closed neighborhoods with large overlap form equivalence classes. Counting missing edges in a class shows why the integer multiple arises. Explicit forbidden values interlace with Cartesian-product examples. At the centers of the narrow bands, every connected realization is a balanced complete multipartite graph. For each sufficiently narrow band of index $k\\ge 2$, we exclude positive offsets below $k$ and characterize when offset $k$ occurs. For one family in the fifth band we give separate congruence criteria for unrestricted graphs and abelian Cayley graphs. For infinitely many degrees the parameters force every realization to lack vertex transitivity.",
       "verification": "59 Lean 4.33.1 modules compiled and 17 final declarations audited (standard axioms only); vertex-transitivity obstruction follows from published cubic-graph classifications.",
       "pdfSizeKb": 375,
+      "alphaxivVersion": 1,
       "links": {
         "pdf": "papers/triangle-regular-spectrum.pdf",
         "arxivPdf": "papers/arxiv/triangle-regular-spectrum.pdf",
         "tex": "https://github.com/cole-dexter/research/blob/main/papers/triangle-regular-spectrum.tex",
         "alphaxiv": "https://www.alphaxiv.org/abs/2611.forbidden-triangle-degrees-deficits",
+        "doi": "https://doi.org/10.5281/zenodo.25615507",
         "lean": "https://github.com/cole-dexter/research/blob/main/proofs/triangle-regular-spectrum/TriangleSpectrum.lean",
         "note": "https://github.com/cole-dexter/research/blob/main/notes/triangle-regular-spectrum.md"
       },
@@ -1680,11 +1712,13 @@
       "abstract": "Let $L_{n,k}$ count tilings of the equilateral triangle of side $n$ by $k$ lozenges and $n^2-2k$ unit triangles. We show that, for $n\\ge\\lceil k/2\\rceil$, this count is a polynomial in $n$ of degree $2k$ with leading coefficient $(3/2)^k/k!$. The threshold is sharp for every $k\\ge 2$ when the empty board is included. An expansion of matching-polynomial deletion ratios in rooted ordered trees shows that the quadratic formula for the $j$th power sum first holds permanently at $n=\\lceil j/2\\rceil$ for $j\\ge 2$. An earlier independent Lean proof by NOELOO6 establishes eventual polynomiality with this degree and leading coefficient, and Mathar's five- and six-lozenge formulas. A separate Lean proof establishes both formulas for the matching counts on every side $n\\ge 3$ by reducing local vertex-deletion calculations to $64$ boundary configurations.",
       "verification": "23 Lean 4.33.1 modules verify Mathar's 5- and 6-lozenge formulas for all n >= 3, finite even discrepancies, and large-index sharpness; general tree-counting sharpness is a written proof.",
       "pdfSizeKb": 340,
+      "alphaxivVersion": 1,
       "links": {
         "pdf": "papers/fixed-lozenge-polynomials.pdf",
         "arxivPdf": "papers/arxiv/fixed-lozenge-polynomials.pdf",
         "tex": "https://github.com/cole-dexter/research/blob/main/papers/fixed-lozenge-polynomials.tex",
         "alphaxiv": "https://www.alphaxiv.org/abs/2611.triangular-honeycomb-matchings",
+        "doi": "https://doi.org/10.5281/zenodo.25615547",
         "lean": "https://github.com/cole-dexter/research/blob/main/proofs/fixed-lozenges/LozengeMain.lean",
         "note": "https://github.com/cole-dexter/research/blob/main/notes/fixed-lozenge-polynomials.md"
       },
@@ -1723,11 +1757,13 @@
       "abstract": "In a two-colour flip graph each vertex has blue degree $b$ and red degree $r>b$, yet every induced closed neighbourhood contains more blue edges than red edges. Caro, Lauri, Mifsud, Yuster and Zarb characterized the realizable degree pairs. We determine the order of magnitude of their minimum realization order $h(b,r)$ throughout this range. With $s=b+1$ and $\\delta=\\binom{s}{2}-1-r$, we prove that $h(b,r)$ lies between $rs^2/(s+2\\delta)$ and $48$ times this expression. Along any sequence with $b\\to\\infty$, we have $h(b,r)=\\Theta(b+r)$ if and only if $\\delta=\\Omega(b^2)$. At the maximum red degree ($\\delta=0$) we determine the exact minimum $s(r+1)$ and classify the minimizing graphs. For the smallest admissible pair we prove that $h(3,4)=14$, improving the previously published example of order $16$. The proofs use a triangle-count defect, a second-moment bound on overlapping blue stars and a two-sided multipartite construction.",
       "verification": "20 Lean 4.33.1 modules and 9 audited declarations verify the uniform bounds, linear-growth criterion, endpoint classification, and exact value h(3,4) = 14.",
       "pdfSizeKb": 308,
+      "alphaxivVersion": 1,
       "links": {
         "pdf": "papers/two-colour-flip-graph-order.pdf",
         "arxivPdf": "papers/arxiv/two-colour-flip-graph-order.pdf",
         "tex": "https://github.com/cole-dexter/research/blob/main/papers/two-colour-flip-graph-order.tex",
         "alphaxiv": "https://www.alphaxiv.org/abs/2611.two-colour-flip-graphs-minimum-order",
+        "doi": "https://doi.org/10.5281/zenodo.25615499",
         "lean": "https://github.com/cole-dexter/research/blob/main/proofs/FlipGraphOrder.lean",
         "note": "https://github.com/cole-dexter/research/blob/main/notes/FlipGraphOrder.md"
       },
@@ -1766,11 +1802,13 @@
       "abstract": "In 2015 V. Kotesovec predicted a recurrence of order $1780$ for the number of derangements in which each displacement is at most seven in absolute value. We prove that $1780$ is the least possible order over the rationals, even when a recurrence may start after an arbitrary finite prefix. A paired transfer gives a monic recurrence from index zero. A nonsingular Hankel window modulo $65521$ and an invertible second transfer exclude every smaller order. Lean verifies both bounds, including the identification of the finite certificate with the permutation counts. Supplementary computations at widths eight and nine use external certificate programs and the same mathematical argument.",
       "verification": "21 Lean 4.33.1 modules verify both upper and lower order bounds at width 7; independent C++ transfer programs confirm 65,821 residues across widths 7–9.",
       "pdfSizeKb": 275,
+      "alphaxivVersion": 1,
       "links": {
         "pdf": "papers/bounded-displacement-recurrence-orders.pdf",
         "arxivPdf": "papers/arxiv/bounded-displacement-recurrence-orders.pdf",
         "tex": "https://github.com/cole-dexter/research/blob/main/papers/bounded-displacement-recurrence-orders.tex",
         "alphaxiv": "https://www.alphaxiv.org/abs/2611.width-seven-derangements-recurrence",
+        "doi": "https://doi.org/10.5281/zenodo.25615492",
         "lean": "https://github.com/cole-dexter/research/blob/main/proofs/BoundedDisplacementMinimalSeven.lean",
         "note": "https://github.com/cole-dexter/research/blob/main/notes/bounded-displacement-recurrence-orders.md"
       },
@@ -1808,11 +1846,13 @@
       "abstract": "On turn $t$ of PackIt!, a player places a rectangle of area $t$ or $t+1$ on a rectangular grid. We prove that every rectangular board of area $2s(s+1)$, with $s$ a positive integer, has a perfect packing in $2s$ turns. These are exactly the areas for which a perfect packing requires half the turns to use the larger area. We realize this by expanding the odd turns. The construction partitions two copies of the integers $1,\\ldots,s$ into equal-sum rows and then doubles one dimension of the tiling. It answers a question of Garrison, Heule and Subercaseaux and has been verified in Lean.",
       "verification": "Constructive Lean 4.33.1 proof verifies move legality and exact disjoint board coverage (zero sorry, standard axioms), cross-checked across 530 unordered boards for 1 <= s <= 50.",
       "pdfSizeKb": 273,
+      "alphaxivVersion": 1,
       "links": {
         "pdf": "papers/packit-half-gap.pdf",
         "arxivPdf": "papers/arxiv/packit-half-gap.pdf",
         "tex": "https://github.com/cole-dexter/research/blob/main/papers/packit-half-gap.tex",
         "alphaxiv": "https://www.alphaxiv.org/abs/2611.packit-perfect-rectangular-packings",
+        "doi": "https://doi.org/10.5281/zenodo.25615504",
         "lean": "https://github.com/cole-dexter/research/blob/main/proofs/packit-half-gap.lean",
         "note": "https://github.com/cole-dexter/research/blob/main/notes/packit-half-gap.md"
       },

@@ -601,7 +601,9 @@ a {
   padding-top: 1rem;
   border-top: 1px solid var(--rule);
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
 }
 
 .back-top {
