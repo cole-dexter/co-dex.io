@@ -1863,8 +1863,8 @@
     },
     {
       "slug": "meng-cube-free",
-      "title": "A dimension classification for Meng's multiplier bound and the four-dimensional cube-free bound",
-      "shortTitle": "Meng's multiplier bound by dimension and the four-dimensional cube-free bound",
+      "title": "A counterexample to Meng's projective cube bound and a classification of the multiplier bound",
+      "shortTitle": "A counterexample to Meng's projective cube bound",
       "authors": [
         "Cole Dexter",
         "Gemini 4 Neon",
@@ -1893,21 +1893,24 @@
         "Meng's conjecture",
         "Lean 4"
       ],
-      "summary": "Classifies Meng's multiplier bound across all dimensions—proving it holds if and only if $2\\le d\\le 4$—and establishes the sharp $3N/4$ bound for every projective $4$-cube-free subset of $\\mathbb{Z}_N$.",
-      "abstract": "Yuchen Meng asked whether a subset of $\\mathbb{Z}_N$ omitting at least one of $x,2x,\\ldots,(d-1)x$ for every nonzero $x$ has size at most $(d-1)N/d$ whenever $d\\mid N$. We prove that the bound holds for precisely the dimensions $2\\le d\\le 4$. For $d=4$, a $3$-adic weight gives $4|A|\\le 3N$ for every modulus when the multiplier condition includes zero. Rounding gives the nonzero-generator bound when $4\\mid N$. Meng's reduction gives $4|A|\\le 3N$ for every projective $4$-cube-free set at every modulus. For every $d\\ge 5$, finite cyclic versions of Chapman's integer valuation construction give counterexamples on infinitely many moduli. In July 2026, hypnopump had already refuted the multiplier conjecture at $(5,40)$, lifted that example to every $(5,40q)$, and exhibited examples for $d=7,8$. We give the dimension classification, formal proofs in Lean, and a separate finite computation for the smallest counterexample modulus and the extremal problems at $(5,40)$.",
-      "verification": "Lean 4.33.1 formal proofs (primary proof + supplement, zero sorry, standard axioms) plus reproducible exhaustive finite verifier covering all 111 eligible pairs below 40.",
-      "pdfSizeKb": 469,
+      "summary": "Disproves Meng’s projective cube bound in dimension eight and classifies the multiplier bound in every dimension.",
+      "abstract": "Meng conjectured that a subset of a cyclic group of order $N$ containing no projective $d$-cube has size at most $(d-1)N/d$ whenever $d$ divides $N$. We disprove this conjecture. In the cyclic group of order 72, deleting the eight residues $0,6,24,30,36,42,48,66$ leaves 64 elements and no projective eight-cube, exceeding the proposed bound of 63. We give a reproducible exhaustive proof and lift the example to every order $72q$. In dimension four we prove the sharp bound $3N/4$ when $4$ divides $N$, and the same inequality for all orders. For the related problem of avoiding the multiples $x,2x,\\ldots,(d-1)x$, we show that the proposed bound holds for all orders divisible by $d$ exactly when $2\\le d\\le4$. The multiplier classification and the dimension-four result have Lean proofs. The eight-cube counterexample uses a separate finite computation.",
+      "verification": "Section 6 exhausts all valid multisets at modulus 72. A separate bitset checker reproduces the counts. Lean checks the earlier multiplier and dimension-four results.",
+      "pdfSizeKb": 475,
       "links": {
         "pdf": "papers/meng-cube-free.pdf",
         "arxivPdf": "papers/arxiv/meng-cube-free.pdf",
         "tex": "https://github.com/cole-dexter/research/blob/main/papers/meng-cube-free.tex",
         "alphaxiv": "https://www.alphaxiv.org/abs/2612.meng-multiplier-bound-cube-free",
         "lean": "https://github.com/cole-dexter/research/blob/main/proofs/MengCubeFree.lean",
-        "note": "https://github.com/cole-dexter/research/blob/main/notes/meng-cube-free.md"
+        "note": "https://github.com/cole-dexter/research/blob/main/papers/meng-cube-free.md",
+        "firstEdition": "papers/alphaxiv/v1/meng-cube-free.pdf",
+        "checker": "https://github.com/cole-dexter/research/blob/main/proofs/meng-cube-free/verify_72.py"
       },
-      "editionNote": "Repository manuscript. The universal multiplier conjecture already had a counterexample. The paper classifies the dimensions and proves the four-dimensional cube-free bound. The general projective-cube conjecture remains open.",
+      "editionNote": "The December 24 revision adds the counterexample to Conjecture 4 in Section 6. The first edition remains available separately.",
       "category": "combinatorics",
-      "scope": "partial result · the general cube-free question remains open"
+      "revisedAt": "2026-12-24",
+      "revisionNote": "A 64-element subset of the cyclic group of order 72 disproves Conjecture 4. The proposed bound was 63."
     }
   ],
   "categories": [

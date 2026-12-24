@@ -78,6 +78,8 @@ function renderItem(p) {
     link(p.links.pdf, "joint pdf"),
     p.links.alphaxiv && link(p.links.publishedPdf || p.links.arxivPdf, "published pdf"),
     p.links.alphaxiv && link(p.links.alphaxiv, "alphaxiv"),
+    p.links.firstEdition && link(p.links.firstEdition, "v1 pdf"),
+    p.links.checker && link(p.links.checker, "checker"),
     p.links.note && link(p.links.note, "notes"),
     p.links.lean && link(p.links.lean, "lean"),
     ...(p.links.leanAdditional || []).map((url, index) => link(url, `lean ${index + 2}`)),

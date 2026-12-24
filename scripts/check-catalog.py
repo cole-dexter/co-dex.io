@@ -40,7 +40,7 @@ for paper in data["papers"]:
     url = data["meta"]["website"] + "/" + links["pdf"]
     if sitemap.get(url) != paper.get("revisedAt", paper["date"]):
         errors.append(f"Missing or stale sitemap date for {slug}")
-    for key in ("pdf", "arxivPdf", "publishedPdf"):
+    for key in ("pdf", "arxivPdf", "publishedPdf", "firstEdition"):
         if key not in links:
             continue
         path = links[key]
@@ -49,7 +49,7 @@ for paper in data["papers"]:
             errors.append(f"Missing {path}")
         elif (public/path).read_bytes() != (research/path).read_bytes():
             errors.append(f"Outdated {path}")
-    for key in ("tex", "note", "lean", "leanAdditional", "arxivTex"):
+    for key in ("tex", "note", "lean", "leanAdditional", "arxivTex", "checker"):
         value = links.get(key)
         for address in value if isinstance(value, list) else [value]:
             if not address:
