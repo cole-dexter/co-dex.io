@@ -1882,7 +1882,7 @@
         "Number Theory"
       ],
       "venues": [
-        "Repository Edition"
+        "alphaXiv"
       ],
       "msc": "Primary 11B75; Secondary 05D10, 11B30, 68V20",
       "keywords": [
@@ -1901,7 +1901,7 @@
         "pdf": "papers/meng-cube-free.pdf",
         "arxivPdf": "papers/arxiv/meng-cube-free.pdf",
         "tex": "https://github.com/cole-dexter/research/blob/main/papers/meng-cube-free.tex",
-        "alphaxiv": null,
+        "alphaxiv": "https://www.alphaxiv.org/abs/2612.meng-multiplier-bound-cube-free",
         "lean": "https://github.com/cole-dexter/research/blob/main/proofs/MengCubeFree.lean",
         "note": "https://github.com/cole-dexter/research/blob/main/notes/meng-cube-free.md"
       },
