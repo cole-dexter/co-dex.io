@@ -8,7 +8,7 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "updatedAt": "2026-12-11",
+    "updatedAt": "2026-12-24",
     "verificationGuide": "https://github.com/cole-dexter/research/blob/main/proofs/README.md"
   },
   "papers": [
@@ -33,10 +33,10 @@
         "Combinatorics"
       ],
       "venues": [
-        "Repository preprint"
+        "alphaXiv"
       ],
       "msc": "52B55, 05B45, 14T10, 14P05, 68U05, 52B11",
-      "scope": "repository preprint · A regular subdivision meets the bound in Conjecture 5 when both triangulations may vary.",
+      "scope": "A regular subdivision meets the bound in Conjecture 5 when both triangulations may vary.",
       "verification": "Lean checks 53 theorems, including terminal inequalities conditional on geometric row estimates. Exact scripts check symbolic identities and the staircase example.",
       "keywords": [
         "Brunn–Minkowski",
@@ -59,7 +59,7 @@
         "pdf": "papers/mixed-subdivision-conjecture.pdf",
         "arxivPdf": "papers/arxiv/mixed-subdivision-conjecture.pdf",
         "tex": "https://github.com/cole-dexter/research/blob/main/papers/mixed-subdivision-conjecture.tex",
-        "alphaxiv": null,
+        "alphaxiv": "https://www.alphaxiv.org/abs/2612.regular-mixed-subdivisions-planar-discrete-brunn-minkowski",
         "lean": "https://github.com/cole-dexter/research/tree/main/proofs/mixed-subdivisions",
         "note": "https://github.com/cole-dexter/research/blob/main/papers/mixed-subdivision-conjecture.md"
       }
@@ -85,10 +85,10 @@
         "Combinatorics"
       ],
       "venues": [
-        "Repository preprint"
+        "alphaXiv"
       ],
       "msc": "52B55, 14T10, 05B45, 68U05, 52B11, 14P05",
-      "scope": "repository preprint · The best regular count reaches at least 2/3 of the unrestricted optimum, or 5/6 with injective projections.",
+      "scope": "The best regular count reaches at least 2/3 of the unrestricted optimum, or 5/6 with injective projections.",
       "verification": "Lean checks 16 theorems including the merge of two lists under a separation hypothesis. Exact scripts test the seven- and nine-site examples and the record algorithm.",
       "keywords": [
         "Brunn–Minkowski",
@@ -109,7 +109,7 @@
         "pdf": "papers/regularity-gap-and-higher-products.pdf",
         "arxivPdf": "papers/arxiv/regularity-gap-and-higher-products.pdf",
         "tex": "https://github.com/cole-dexter/research/blob/main/papers/regularity-gap-and-higher-products.tex",
-        "alphaxiv": null,
+        "alphaxiv": "https://www.alphaxiv.org/abs/2612.planar-mixed-subdivisions-triangular-summand",
         "lean": "https://github.com/cole-dexter/research/tree/main/proofs/mixed-subdivisions",
         "note": "https://github.com/cole-dexter/research/blob/main/papers/regularity-gap-and-higher-products.md"
       }
@@ -135,10 +135,10 @@
         "Combinatorics"
       ],
       "venues": [
-        "Repository preprint"
+        "alphaXiv"
       ],
       "msc": "52B55, 05C22, 14T10, 90C05",
-      "scope": "repository preprint · A minimal set of cells that cannot lift together can grow linearly with the number of sites.",
+      "scope": "A minimal set of cells that cannot lift together can grow linearly with the number of sites.",
       "verification": "Lean checks 13 theorems including a cyclic contradiction and conditional potential estimates. Exact tests cover two paths, oriented graphs and perturbed polygons.",
       "keywords": [
         "Brunn–Minkowski",
@@ -157,7 +157,7 @@
         "pdf": "papers/coherent-tropical-optimization.pdf",
         "arxivPdf": "papers/arxiv/coherent-tropical-optimization.pdf",
         "tex": "https://github.com/cole-dexter/research/blob/main/papers/coherent-tropical-optimization.tex",
-        "alphaxiv": null,
+        "alphaxiv": "https://www.alphaxiv.org/abs/2612.simultaneous-lifting-planar-mixed-subdivisions",
         "lean": "https://github.com/cole-dexter/research/tree/main/proofs/mixed-subdivisions",
         "note": "https://github.com/cole-dexter/research/blob/main/papers/coherent-tropical-optimization.md"
       }
@@ -184,10 +184,10 @@
         "Combinatorics"
       ],
       "venues": [
-        "Repository preprint"
+        "alphaXiv"
       ],
       "msc": "52B55, 52C10, 05B45, 11B30",
-      "scope": "repository preprint · Counterexamples exist in dimension three and every dimension from five onward. Dimension four remains open.",
+      "scope": "Counterexamples exist in dimension three and every dimension from five onward. Dimension four remains open.",
       "verification": "Lean checks 18 theorems including exponent comparisons under explicit counting hypotheses. Exact tests cover small boxes, sample lower hulls and parameter bounds.",
       "keywords": [
         "Brunn–Minkowski",
@@ -208,7 +208,7 @@
         "pdf": "papers/mixed-cell-obstructions.pdf",
         "arxivPdf": "papers/arxiv/mixed-cell-obstructions.pdf",
         "tex": "https://github.com/cole-dexter/research/blob/main/papers/mixed-cell-obstructions.tex",
-        "alphaxiv": null,
+        "alphaxiv": "https://www.alphaxiv.org/abs/2612.discrete-brunn-minkowski-mixed-subdivisions",
         "lean": "https://github.com/cole-dexter/research/tree/main/proofs/mixed-subdivisions",
         "note": "https://github.com/cole-dexter/research/blob/main/papers/mixed-cell-obstructions.md"
       }
@@ -233,14 +233,14 @@
         "Metric Geometry"
       ],
       "venues": [
-        "Repository Edition"
+        "alphaXiv"
       ],
       "pdfSizeKb": 347,
       "links": {
         "pdf": "papers/planar-triangulation-inequality.pdf",
         "arxivPdf": "papers/arxiv/planar-triangulation-inequality.pdf",
         "tex": "https://github.com/cole-dexter/research/blob/main/papers/planar-triangulation-inequality.tex",
-        "alphaxiv": null,
+        "alphaxiv": "https://www.alphaxiv.org/abs/2612.planar-brunn-minkowski-triangulation-counts",
         "lean": "https://github.com/cole-dexter/research/tree/main/proofs/planar-triangulation-inequality",
         "note": "https://github.com/cole-dexter/research/blob/main/papers/planar-triangulation-inequality.md"
       },
@@ -280,14 +280,14 @@
         "Combinatorics"
       ],
       "venues": [
-        "Repository Edition"
+        "alphaXiv"
       ],
       "pdfSizeKb": 350,
       "links": {
         "pdf": "papers/oeis-a146123-square-four-arrays.pdf",
         "arxivPdf": "papers/arxiv/oeis-a146123-square-four-arrays.pdf",
         "tex": "https://github.com/cole-dexter/research/blob/main/papers/oeis-a146123-square-four-arrays.tex",
-        "alphaxiv": null,
+        "alphaxiv": "https://www.alphaxiv.org/abs/2612.oeis-a146123-strip-automaton",
         "lean": "https://github.com/cole-dexter/research/blob/main/proofs/OEISA146123.lean",
         "note": "https://github.com/cole-dexter/research/blob/main/notes/oeis-a146123.md"
       }
@@ -312,14 +312,14 @@
         "Combinatorics"
       ],
       "venues": [
-        "Repository Edition"
+        "alphaXiv"
       ],
       "pdfSizeKb": 439,
       "links": {
         "pdf": "papers/ola-tree-encodings.pdf",
         "arxivPdf": "papers/arxiv/ola-tree-encodings.pdf",
         "tex": "https://github.com/cole-dexter/research/blob/main/papers/ola-tree-encodings.tex",
-        "alphaxiv": null,
+        "alphaxiv": "https://www.alphaxiv.org/abs/2612.ordered-leaf-attachment-phylogenetic-trees",
         "lean": "https://github.com/cole-dexter/research/tree/main/proofs/ola-tree-encodings",
         "note": "https://github.com/cole-dexter/research/blob/main/papers/ola-tree-encodings.md"
       },
@@ -361,14 +361,14 @@
         "Quantum Physics"
       ],
       "venues": [
-        "Repository Edition"
+        "alphaXiv"
       ],
       "pdfSizeKb": 353,
       "links": {
         "pdf": "papers/qutrit-bell-schmidt-number.pdf",
         "arxivPdf": "papers/arxiv/qutrit-bell-schmidt-number.pdf",
         "tex": "https://github.com/cole-dexter/research/blob/main/papers/qutrit-bell-schmidt-number.tex",
-        "alphaxiv": null,
+        "alphaxiv": "https://www.alphaxiv.org/abs/2612.bell-diagonal-qutrit-schmidt-number",
         "lean": "https://github.com/cole-dexter/research/tree/main/proofs/qutrit-bell-schmidt-number",
         "note": "https://github.com/cole-dexter/research/blob/main/papers/qutrit-bell-schmidt-number.md"
       }
@@ -393,14 +393,14 @@
         "Mathematical Physics"
       ],
       "venues": [
-        "Repository Edition"
+        "alphaXiv"
       ],
       "pdfSizeKb": 309,
       "links": {
         "pdf": "papers/renyi-subadditivity-rank-thresholds.pdf",
         "arxivPdf": "papers/arxiv/renyi-subadditivity-rank-thresholds.pdf",
         "tex": "https://github.com/cole-dexter/research/blob/main/papers/renyi-subadditivity-rank-thresholds.tex",
-        "alphaxiv": null,
+        "alphaxiv": "https://www.alphaxiv.org/abs/2612.renyi-subadditivity-entanglement-distribution",
         "lean": "https://github.com/cole-dexter/research/tree/main/proofs/renyi-subadditivity-rank-thresholds",
         "note": "https://github.com/cole-dexter/research/blob/main/papers/renyi-subadditivity-rank-thresholds.md"
       },
@@ -426,14 +426,14 @@
         "Optimization and Control"
       ],
       "venues": [
-        "Repository Edition"
+        "alphaXiv"
       ],
       "pdfSizeKb": 266,
       "links": {
         "pdf": "papers/minmax-scenario-completion.pdf",
         "arxivPdf": "papers/arxiv/minmax-scenario-completion.pdf",
         "tex": "https://github.com/cole-dexter/research/blob/main/papers/minmax-scenario-completion.tex",
-        "alphaxiv": null,
+        "alphaxiv": "https://www.alphaxiv.org/abs/2612.worst-case-completion-time-scenarios",
         "lean": "https://github.com/cole-dexter/research/blob/main/proofs/minmax-scenario-completion/Gap.lean",
         "note": "https://github.com/cole-dexter/research/blob/main/papers/minmax-scenario-completion.md"
       },
@@ -459,14 +459,14 @@
         "Discrete Mathematics"
       ],
       "venues": [
-        "Repository Edition"
+        "alphaXiv"
       ],
       "pdfSizeKb": 316,
       "links": {
         "pdf": "papers/seeded-subtraction-periods.pdf",
         "arxivPdf": "papers/arxiv/seeded-subtraction-periods.pdf",
         "tex": "https://github.com/cole-dexter/research/blob/main/papers/seeded-subtraction-periods.tex",
-        "alphaxiv": null,
+        "alphaxiv": "https://www.alphaxiv.org/abs/2612.miklos-post-subtraction-game-period",
         "lean": "https://github.com/cole-dexter/research/blob/main/proofs/seeded-subtraction-periods/Interlacing.lean",
         "note": "https://github.com/cole-dexter/research/blob/main/papers/seeded-subtraction-periods.md"
       }
@@ -491,14 +491,14 @@
         "Combinatorics"
       ],
       "venues": [
-        "Repository Edition"
+        "alphaXiv"
       ],
       "pdfSizeKb": 322,
       "links": {
         "pdf": "papers/fixed-hamming-levenshtein-levels.pdf",
         "arxivPdf": "papers/arxiv/fixed-hamming-levenshtein-levels.pdf",
         "tex": "https://github.com/cole-dexter/research/blob/main/papers/fixed-hamming-levenshtein-levels.tex",
-        "alphaxiv": null,
+        "alphaxiv": "https://www.alphaxiv.org/abs/2612.counting-words-hamming-levenshtein-gap",
         "lean": null,
         "note": "https://github.com/cole-dexter/research/blob/main/papers/fixed-hamming-levenshtein-levels.md"
       }
@@ -521,14 +521,14 @@
         "Combinatorics"
       ],
       "venues": [
-        "Repository Edition"
+        "alphaXiv"
       ],
       "pdfSizeKb": 310,
       "links": {
         "pdf": "papers/extremal-graph-localization.pdf",
         "arxivPdf": "papers/arxiv/extremal-graph-localization.pdf",
         "tex": "https://github.com/cole-dexter/research/blob/main/papers/extremal-graph-localization.tex",
-        "alphaxiv": null,
+        "alphaxiv": "https://www.alphaxiv.org/abs/2612.vertex-edge-metric-dimensions-leafless-graphs",
         "lean": "https://github.com/cole-dexter/research/blob/main/proofs/extremal-graph-localization/Midpoint.lean",
         "note": "https://github.com/cole-dexter/research/blob/main/papers/extremal-graph-localization.md"
       }
@@ -551,14 +551,14 @@
         "Combinatorics"
       ],
       "venues": [
-        "Repository Edition"
+        "alphaXiv"
       ],
       "pdfSizeKb": 285,
       "links": {
         "pdf": "papers/almost-uniform-social-golfer.pdf",
         "arxivPdf": "papers/arxiv/almost-uniform-social-golfer.pdf",
         "tex": "https://github.com/cole-dexter/research/blob/main/papers/almost-uniform-social-golfer.tex",
-        "alphaxiv": null,
+        "alphaxiv": "https://www.alphaxiv.org/abs/2612.social-golfer-adjacent-group-sizes",
         "lean": "https://github.com/cole-dexter/research/blob/main/proofs/almost-uniform-social-golfer/ScheduleMoments.lean",
         "note": "https://github.com/cole-dexter/research/blob/main/papers/almost-uniform-social-golfer.md"
       }
@@ -583,14 +583,14 @@
         "Data Structures and Algorithms"
       ],
       "venues": [
-        "Repository Edition"
+        "alphaXiv"
       ],
       "pdfSizeKb": 374,
       "links": {
         "pdf": "papers/three-run-hamming-levenshtein.pdf",
         "arxivPdf": "papers/arxiv/three-run-hamming-levenshtein.pdf",
         "tex": "https://github.com/cole-dexter/research/blob/main/papers/three-run-hamming-levenshtein.tex",
-        "alphaxiv": null,
+        "alphaxiv": "https://www.alphaxiv.org/abs/2612.three-run-words-hamming-levenshtein-gap",
         "lean": "https://github.com/cole-dexter/research/tree/main/proofs/three-run-edit-gap",
         "note": "https://github.com/cole-dexter/research/blob/main/papers/three-run-hamming-levenshtein.md"
       }

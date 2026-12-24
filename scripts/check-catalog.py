@@ -1,6 +1,7 @@
 """Compare the portfolio with a local public research checkout. Standard library only."""
 import argparse
 import json
+import re
 from pathlib import Path
 from urllib.parse import urlsplit
 from xml.etree import ElementTree
@@ -11,6 +12,9 @@ research = parser.parse_args().research
 public = Path(__file__).resolve().parents[1] / "public"
 data = json.loads((public / "data/papers.json").read_text())
 catalog = (research / "papers/README.md").read_text()
+catalog_records = dict(re.findall(
+    r"^\| \*\*\[.*?\]\(([\w-]+)\.pdf\)\*\*.*?\[alphaXiv\]\(([^)]+)\)",
+    catalog, re.M))
 categories = {c["id"] for c in data["categories"]}
 slugs = set()
 records = set()
@@ -27,9 +31,11 @@ for paper in data["papers"]:
     slugs.add(slug)
     links = paper["links"]
     record = links["alphaxiv"]
+    if record != catalog_records.pop(slug, None):
+        errors.append(f"alphaXiv link differs from the research catalog for {slug}")
     if record:
-        if record in records or f"({record})" not in catalog:
-            errors.append(f"Duplicate or unlisted alphaXiv record for {slug}")
+        if record in records:
+            errors.append(f"Duplicate alphaXiv record for {slug}")
         records.add(record)
     url = data["meta"]["website"] + "/" + links["pdf"]
     if sitemap.get(url) != paper.get("revisedAt", paper["date"]):
@@ -56,6 +62,8 @@ for folder in (research, public):
     for file in (folder / "papers").rglob("*.pdf"):
         if str(file.relative_to(folder)) not in pdfs:
             errors.append(f"Unlisted PDF {file}")
+if catalog_records:
+    errors.append(f"Missing portfolio papers: {sorted(catalog_records)}")
 if errors:
     raise SystemExit("\n".join(errors))
 print(f"{len(slugs)} titles, {len(records)} preprint records, {len(pdfs)} matching PDFs")

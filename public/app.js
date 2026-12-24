@@ -431,7 +431,10 @@ async function init() {
     }));
     state.papers.sort((a, b) => b.date.localeCompare(a.date));
 
-    if (papersCount) papersCount.textContent = String(state.papers.length);
+    if (papersCount) {
+      const posted = state.papers.filter((p) => p.links.alphaxiv).length;
+      papersCount.textContent = `${state.papers.length} manuscripts · ${posted} on alphaXiv`;
+    }
     searchInput.placeholder = `search ${state.papers.length} papers...`;
 
     const params = new URLSearchParams(window.location.search);
