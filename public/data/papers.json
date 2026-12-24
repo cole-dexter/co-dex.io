@@ -335,7 +335,6 @@
         "lean": "https://github.com/cole-dexter/research/tree/main/proofs/ola-tree-encodings",
         "note": "https://github.com/cole-dexter/research/blob/main/papers/ola-tree-encodings.md"
       },
-      "featured": true,
       "revisedAt": "2026-12-11",
       "revisionNote": "Clarified the distance-one case in Theorem 4.",
       "verification": "Lean 4.36.0 verifies parts of the argument alongside written proofs and C++ and Python checks.",
@@ -357,6 +356,7 @@
     },
     {
       "slug": "qutrit-bell-schmidt-number",
+      "featured": true,
       "title": "Two-block positivity and Schmidt number for Bell-diagonal qutrit pairs",
       "authors": [
         "Cole Dexter",
