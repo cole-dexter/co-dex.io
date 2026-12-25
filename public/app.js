@@ -74,8 +74,8 @@ function renderItem(p) {
   const description = p.featured ? ' aria-describedby="featured-description"' : "";
 
   const links = [
-    link(p.links.pdf, "joint pdf"),
-    p.links.alphaxiv && link(p.links.publishedPdf || p.links.arxivPdf, p.alphaxivVersion === 2 && p.links.publishedPdf ? "posted v1 pdf" : "published pdf"),
+    link(p.links.pdf, p.edition === "sole-author" ? "published pdf" : "joint pdf"),
+    p.links.alphaxiv && (p.links.publishedPdf || p.links.arxivPdf) && link(p.links.publishedPdf || p.links.arxivPdf, p.alphaxivVersion === 2 && p.links.publishedPdf ? "posted v1 pdf" : "published pdf"),
     p.links.alphaxiv && link(p.links.alphaxiv, "alphaxiv"),
     p.links.doi && link(p.links.doi, `DOI (v${esc(p.alphaxivVersion)})<span class="sr-only"> for ${title}</span>`),
     p.links.firstEdition && link(p.links.firstEdition, "v1 pdf"),

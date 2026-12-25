@@ -59,6 +59,11 @@ def sync_from_dir(research_dir: Path) -> None:
         slug = paper["slug"]
         cataloged_slugs.add(slug)
         local_pdf = PUBLIC_PAPERS / f"{slug}.pdf"
+        if "sourcePdf" in paper:
+            source = research_dir / paper["sourcePdf"]
+            if not source.is_file():
+                raise SystemExit(f"Could not find {source}")
+            shutil.copy2(source, local_pdf)
         if local_pdf.exists():
             paper["pdfSizeKb"] = round(local_pdf.stat().st_size / 1024)
 
