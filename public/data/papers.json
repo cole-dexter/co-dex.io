@@ -13,6 +13,216 @@
   },
   "papers": [
     {
+      "slug": "noaa-monthly-temperature-break",
+      "title": "A break in January 2014 in NOAA's GHCN_CAMS monthly land temperature analysis",
+      "authors": [
+        "Cole Dexter"
+      ],
+      "date": "2026-12-25",
+      "displayDate": "Dec 25, 2026",
+      "year": 2026,
+      "category": "climate-science",
+      "subjects": [
+        "physics.ao-ph",
+        "stat.AP"
+      ],
+      "subjectNames": [
+        "Atmospheric and Oceanic Physics",
+        "Applied Statistics"
+      ],
+      "venues": [
+        "alphaXiv"
+      ],
+      "scope": "The change in mean differences against two reference products reaches at least 0.5 °C over about a quarter of land between 60° S and 60° N, around January 2014. The cause and which side of the break is wrong are not established.",
+      "verification": "Reference-product, archived-file and station comparisons; selected primary-source and retained-output checks. Some reused raw inputs are unavailable for independent full replay. Anthropic Claude AI tools performed original analysis and drafting; OpenAI Codex/ChatGPT AI tools assisted independent review, selected checks and editorial corrections. No human expert review.",
+      "keywords": [
+        "NOAA",
+        "GHCN_CAMS",
+        "temperature",
+        "climate data",
+        "discontinuity",
+        "ERA5",
+        "CRU TS"
+      ],
+      "edition": "sole-author",
+      "sourcePdf": "preprints/noaa-monthly-temperature-break/ghcn_cams_break.pdf",
+      "pdfSizeKb": 1452,
+      "alphaxivVersion": 1,
+      "links": {
+        "pdf": "papers/noaa-monthly-temperature-break.pdf",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2612.noaa-ghcn-cams-2014-temperature-breakv1",
+        "note": "https://github.com/cole-dexter/research/tree/main/preprints/noaa-monthly-temperature-break"
+      }
+    },
+    {
+      "slug": "noaa-daily-temperature-errors",
+      "title": "Long regional errors in the history of the CPC Global Unified Temperature record, ending abruptly in August 2015 and August 2020",
+      "authors": [
+        "Cole Dexter"
+      ],
+      "date": "2026-12-25",
+      "displayDate": "Dec 25, 2026",
+      "year": 2026,
+      "category": "climate-science",
+      "subjects": [
+        "physics.ao-ph",
+        "stat.AP"
+      ],
+      "subjectNames": [
+        "Atmospheric and Oceanic Physics",
+        "Applied Statistics"
+      ],
+      "venues": [
+        "alphaXiv"
+      ],
+      "scope": "In Australia, the CPC record shows nights cooling by 0.54 °C per decade over 2000–2025, versus warming by 0.29 °C in the national series. Regional breaks require independent validation; the extent and magnitude of suspected central African errors are less certain.",
+      "verification": "Station and national-series comparisons, and selected source and table checks; date alignment and sparse station coverage limit regional inference. Anthropic Claude AI tools performed original analysis and drafting; OpenAI Codex/ChatGPT AI tools assisted independent review, selected checks and editorial corrections. No human expert review.",
+      "keywords": [
+        "NOAA",
+        "CPC",
+        "temperature extremes",
+        "Australia",
+        "central Africa",
+        "climate data"
+      ],
+      "edition": "sole-author",
+      "sourcePdf": "preprints/noaa-daily-temperature-errors/cpc_temperature_errors.pdf",
+      "pdfSizeKb": 420,
+      "alphaxivVersion": 1,
+      "links": {
+        "pdf": "papers/noaa-daily-temperature-errors.pdf",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2612.noaa-cpc-daily-temperature-errorsv1",
+        "note": "https://github.com/cole-dexter/research/tree/main/preprints/noaa-daily-temperature-errors"
+      }
+    },
+    {
+      "slug": "noaa-daily-rain-errors",
+      "title": "Rain that did not fall: NOAA's global daily gauge analysis since June 2025",
+      "authors": [
+        "Cole Dexter"
+      ],
+      "date": "2026-12-25",
+      "displayDate": "Dec 25, 2026",
+      "year": 2026,
+      "category": "climate-science",
+      "subjects": [
+        "physics.ao-ph",
+        "stat.AP"
+      ],
+      "subjectNames": [
+        "Atmospheric and Oceanic Physics",
+        "Applied Statistics"
+      ],
+      "venues": [
+        "alphaXiv",
+        "Zenodo"
+      ],
+      "scope": "Documents clusters of anomalous extreme daily rainfall values in NOAA’s gauge analysis since June 12, 2025 and traces them into downstream products. The estimated excess in flagged cells is not an established global net rainfall bias.",
+      "verification": "Independent station and gridded-reference comparisons, selected primary-source and table checks; replication code, flagged cell-days and limitations accompany the paper. Anthropic Claude AI tools performed original analysis and drafting; OpenAI Codex/ChatGPT AI tools assisted independent review, selected checks and editorial corrections. No human expert review.",
+      "keywords": [
+        "NOAA",
+        "CPC",
+        "rainfall",
+        "precipitation",
+        "gauge analysis",
+        "climate data",
+        "quality control"
+      ],
+      "edition": "sole-author",
+      "sourcePdf": "preprints/noaa-daily-rain-errors/cpc_unified_rain.pdf",
+      "pdfSizeKb": 718,
+      "alphaxivVersion": 1,
+      "links": {
+        "pdf": "papers/noaa-daily-rain-errors.pdf",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2612.noaa-cpc-unified-rain-errorsv1",
+        "doi": "https://doi.org/10.5281/zenodo.25617786",
+        "note": "https://github.com/cole-dexter/research/tree/main/preprints/noaa-daily-rain-errors"
+      }
+    },
+    {
+      "slug": "gbif-taxonomy-change",
+      "title": "What GBIF's 2026 change of taxonomy did to species names, country counts and ranges: a measurement on fixed records, with advice on who should re-run",
+      "authors": [
+        "Cole Dexter"
+      ],
+      "date": "2026-12-25",
+      "displayDate": "Dec 25, 2026",
+      "year": 2026,
+      "category": "quantitative-biology",
+      "subjects": [
+        "q-bio.PE",
+        "stat.AP"
+      ],
+      "subjectNames": [
+        "Populations and Evolution",
+        "Applied Statistics"
+      ],
+      "venues": [
+        "alphaXiv"
+      ],
+      "scope": "In a matched all-taxa sample, 2.81% of July species-named records received different names and 0.35% lost them after the taxonomy switch. Country counts and range analyses cover fixed cohorts in 13 selected groups; the study measures change, not correctness.",
+      "verification": "Fixed-record comparisons and control-month checks; selected source and table checks. Large raw snapshot scans were not independently rerun. Anthropic Claude AI tools performed original analysis and drafting; OpenAI Codex/ChatGPT AI tools assisted independent review, selected checks and editorial corrections. No human expert review.",
+      "keywords": [
+        "GBIF",
+        "biodiversity",
+        "taxonomy",
+        "Catalogue of Life",
+        "species occurrence",
+        "range analysis"
+      ],
+      "edition": "sole-author",
+      "sourcePdf": "preprints/gbif-taxonomy-change/gbif_taxonomy_switch.pdf",
+      "pdfSizeKb": 411,
+      "alphaxivVersion": 1,
+      "links": {
+        "pdf": "papers/gbif-taxonomy-change.pdf",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2612.gbif-taxonomy-2026-changev1",
+        "note": "https://github.com/cole-dexter/research/tree/main/preprints/gbif-taxonomy-change"
+      }
+    },
+    {
+      "slug": "fao-dr-congo-crops",
+      "title": "DR Congo's cassava output probably did not double in 2010: two sets of figures joined in FAO statistics, and the effect on world totals",
+      "authors": [
+        "Cole Dexter"
+      ],
+      "date": "2026-12-25",
+      "displayDate": "Dec 25, 2026",
+      "year": 2026,
+      "category": "agriculture-statistics",
+      "subjects": [
+        "stat.AP"
+      ],
+      "subjectNames": [
+        "Applied Statistics"
+      ],
+      "venues": [
+        "alphaXiv",
+        "Zenodo"
+      ],
+      "scope": "Evidence points to a join between two statistical levels in FAOSTAT’s DR Congo series around 2010. Four of five bridging scenarios reduce published world cassava growth; the study cannot establish which historical level is closer to the truth.",
+      "verification": "Archived and current FAOSTAT data independently replayed for selected comparisons, with corroborating sources and published replication files; bridging scenarios are sensitivity tests, not corrected official estimates. Anthropic Claude AI tools performed original analysis and drafting; OpenAI Codex/ChatGPT AI tools assisted independent review, selected checks and editorial corrections. No human expert review.",
+      "keywords": [
+        "FAOSTAT",
+        "cassava",
+        "Democratic Republic of the Congo",
+        "agriculture",
+        "crop production",
+        "land use",
+        "data quality"
+      ],
+      "edition": "sole-author",
+      "sourcePdf": "preprints/fao-dr-congo-crops/dr_congo_crops.pdf",
+      "pdfSizeKb": 276,
+      "alphaxivVersion": 1,
+      "links": {
+        "pdf": "papers/fao-dr-congo-crops.pdf",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2612.fao-dr-congo-cassava-statisticsv1",
+        "doi": "https://doi.org/10.5281/zenodo.25617799",
+        "note": "https://github.com/cole-dexter/research/tree/main/preprints/fao-dr-congo-crops"
+      }
+    },
+    {
       "slug": "multiplane-lens-images",
       "title": "Eighteen images from three point masses at three distances, and other exact counts and bounds for multiplane lenses",
       "authors": [
@@ -2034,6 +2244,14 @@
     {
       "id": "astrophysics",
       "label": "astrophysics"
+    },
+    {
+      "id": "climate-science",
+      "label": "climate science"
+    },
+    {
+      "id": "agriculture-statistics",
+      "label": "agricultural statistics"
     }
   ]
 }
