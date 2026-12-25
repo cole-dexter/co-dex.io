@@ -13,6 +13,168 @@
   },
   "papers": [
     {
+      "slug": "usgs-aftershock-forecasts",
+      "title": "Recovering withdrawn USGS aftershock forecasts for retrospective evaluation",
+      "authors": [
+        "Cole Dexter"
+      ],
+      "date": "2026-12-25",
+      "displayDate": "Dec 25, 2026",
+      "year": 2026,
+      "category": "geophysics",
+      "subjects": [
+        "physics.geo-ph",
+        "stat.AP"
+      ],
+      "subjectNames": [
+        "Geophysics",
+        "Applied Statistics"
+      ],
+      "venues": [
+        "alphaXiv"
+      ],
+      "scope": "In a subset of 285 issued initial generic-model forecasts, restoring withdrawn records changes the retrospective binary observed-to-expected ratio from 0.33 to 0.64. This is descriptive archive-selection sensitivity, not prospective forecast calibration or operational advice.",
+      "verification": "Documented catalogue queries and independent selected numerical and primary-source checks; dependence, selection and catalogue revisions limit interpretation. Anthropic Claude AI tools performed original analysis and drafting; OpenAI Codex/ChatGPT AI tools assisted independent review, selected checks and editorial corrections. No human expert review.",
+      "keywords": [
+        "USGS",
+        "ComCat",
+        "earthquakes",
+        "aftershock forecasts",
+        "archive selection",
+        "retrospective evaluation"
+      ],
+      "edition": "sole-author",
+      "sourcePdf": "preprints/usgs-aftershock-forecasts/aftershock_forecast_archive.pdf",
+      "pdfSizeKb": 293,
+      "alphaxivVersion": 1,
+      "links": {
+        "pdf": "papers/usgs-aftershock-forecasts.pdf",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2612.usgs-aftershock-forecast-archivev1",
+        "note": "https://github.com/cole-dexter/research/tree/main/preprints/usgs-aftershock-forecasts"
+      }
+    },
+    {
+      "slug": "pulsar-glitch-sizes",
+      "title": "A catalogue discrepancy in two glitches of PSR J1341-6220 and its implications for glitch statistics",
+      "authors": [
+        "Cole Dexter"
+      ],
+      "date": "2026-12-25",
+      "displayDate": "Dec 25, 2026",
+      "year": 2026,
+      "category": "astrophysics",
+      "subjects": [
+        "astro-ph.HE",
+        "stat.AP"
+      ],
+      "subjectNames": [
+        "High Energy Astrophysical Phenomena",
+        "Applied Statistics"
+      ],
+      "venues": [
+        "alphaXiv"
+      ],
+      "scope": "Documents conflicting glitch sizes for two events of PSR J1341-6220 and quantifies the effect of substituting later published values on selected statistics. No new arrival-time fit or proof of catalogue error is claimed.",
+      "verification": "Primary catalogue and published timing comparisons with independently replayed selected conditional sensitivity calculations. The discordant measurements require a new timing fit to adjudicate. Anthropic Claude AI tools performed original analysis and drafting; OpenAI Codex/ChatGPT AI tools assisted independent review, selected checks and editorial corrections. No human expert review.",
+      "keywords": [
+        "pulsars",
+        "glitches",
+        "neutron stars",
+        "catalogue discrepancy",
+        "timing statistics"
+      ],
+      "edition": "sole-author",
+      "sourcePdf": "preprints/pulsar-glitch-sizes/pulsar_glitch_sizes.pdf",
+      "pdfSizeKb": 274,
+      "alphaxivVersion": 1,
+      "links": {
+        "pdf": "papers/pulsar-glitch-sizes.pdf",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2612.pulsar-glitch-catalogue-discrepancyv1",
+        "note": "https://github.com/cole-dexter/research/tree/main/preprints/pulsar-glitch-sizes"
+      }
+    },
+    {
+      "slug": "relativistic-three-body-orbits",
+      "title": "Post-Newtonian linear stability of the figure-eight and four other zero-angular-momentum three-body orbits",
+      "authors": [
+        "Cole Dexter"
+      ],
+      "date": "2026-12-25",
+      "displayDate": "Dec 25, 2026",
+      "year": 2026,
+      "category": "astrophysics",
+      "subjects": [
+        "gr-qc",
+        "astro-ph.GA"
+      ],
+      "subjectNames": [
+        "General Relativity and Quantum Cosmology",
+        "Astrophysics"
+      ],
+      "venues": [
+        "alphaXiv"
+      ],
+      "scope": "Numerical post-Newtonian calculations identify sampled spectral-instability boundaries for four of five selected equal-mass, zero-angular-momentum periodic orbits. The model-dependent small-separation threshold of the figure-eight is not a physical prediction.",
+      "verification": "Selected independent first post-Newtonian numerical replay. Boundaries are sampled rather than certified; second-order estimates are local for three longer orbits, with a full scan for Moth I only. Anthropic Claude AI tools performed original analysis and drafting; OpenAI Codex/ChatGPT AI tools assisted independent review, selected checks and editorial corrections. No human expert review.",
+      "keywords": [
+        "three-body problem",
+        "figure-eight orbit",
+        "Floquet multipliers",
+        "post-Newtonian gravity",
+        "linear stability"
+      ],
+      "edition": "sole-author",
+      "sourcePdf": "preprints/relativistic-three-body-orbits/relativistic_orbits.pdf",
+      "pdfSizeKb": 473,
+      "alphaxivVersion": 1,
+      "links": {
+        "pdf": "papers/relativistic-three-body-orbits.pdf",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2612.relativistic-three-body-orbitsv1",
+        "note": "https://github.com/cole-dexter/research/tree/main/preprints/relativistic-three-body-orbits"
+      }
+    },
+    {
+      "slug": "noaa-tidal-flood-baseline",
+      "title": "Recomputing NOAA's minor high-tide flood thresholds on the 2002–2020 tidal baseline could halve counted flood days",
+      "authors": [
+        "Cole Dexter"
+      ],
+      "date": "2026-12-25",
+      "displayDate": "Dec 25, 2026",
+      "year": 2026,
+      "category": "climate-science",
+      "subjects": [
+        "physics.ao-ph",
+        "stat.AP"
+      ],
+      "subjectNames": [
+        "Atmospheric and Oceanic Physics",
+        "Applied Statistics"
+      ],
+      "venues": [
+        "alphaXiv"
+      ],
+      "scope": "A counterfactual threshold recomputation gives a median 52% reduction in annualized 2016–2025 flood-day rates at 117 qualifying gauges, with unchanged observed water levels. This is a calculation, not a forecast of NOAA policy.",
+      "verification": "Independent replay of selected threshold and flood-count calculations; resampling uncertainty and policy limitations stated in the paper. Anthropic Claude AI tools performed original analysis and drafting; OpenAI Codex/ChatGPT AI tools assisted independent review, selected checks and editorial corrections. No human expert review.",
+      "keywords": [
+        "NOAA",
+        "tidal datum",
+        "flood days",
+        "sea level",
+        "counterfactual baseline",
+        "climate data"
+      ],
+      "edition": "sole-author",
+      "sourcePdf": "preprints/noaa-tidal-flood-baseline/tidal_baseline_flood_days.pdf",
+      "pdfSizeKb": 220,
+      "alphaxivVersion": 1,
+      "links": {
+        "pdf": "papers/noaa-tidal-flood-baseline.pdf",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2612.noaa-tidal-flood-baselinev1",
+        "note": "https://github.com/cole-dexter/research/tree/main/preprints/noaa-tidal-flood-baseline"
+      }
+    },
+    {
       "slug": "noaa-monthly-temperature-break",
       "title": "A break in January 2014 in NOAA's GHCN_CAMS monthly land temperature analysis",
       "authors": [
@@ -2252,6 +2414,10 @@
     {
       "id": "agriculture-statistics",
       "label": "agricultural statistics"
+    },
+    {
+      "id": "geophysics",
+      "label": "geophysics"
     }
   ]
 }

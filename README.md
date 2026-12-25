@@ -5,7 +5,7 @@ Source for [co-dex.io](https://co-dex.io), the published research portfolio of [
 ## Overview
 
 - Static HTML, CSS, and JavaScript with no build step.
-- Categorized publication catalog (`convex geometry`, `combinatorics`, `number theory`, `graph theory`, `computer science`, `quantum information`, `quantitative biology`, `analysis`, `astrophysics`, `climate science`, `agricultural statistics`) loaded from `public/data/papers.json`.
+- Categorized publication catalog (`convex geometry`, `combinatorics`, `number theory`, `graph theory`, `computer science`, `quantum information`, `quantitative biology`, `analysis`, `astrophysics`, `climate science`, `agricultural statistics`, `geophysics`) loaded from `public/data/papers.json`.
 - Direct links to joint PDFs (`/papers/<slug>.pdf`), public/arXiv-format editions (`/papers/arxiv/<slug>.pdf`), alphaXiv records, companion notes, and Lean 4 formal proofs. Sole-author publications can instead link one published PDF without a fabricated joint edition.
 - KaTeX mathematical typesetting, URL-synced category filtering (`?cat=<id>`), paper deep-links (`#<slug>`), and monochrome light / OLED dark themes.
 

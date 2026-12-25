@@ -7,6 +7,26 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://co-dex.io/papers/usgs-aftershock-forecasts.pdf</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://co-dex.io/papers/pulsar-glitch-sizes.pdf</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://co-dex.io/papers/relativistic-three-body-orbits.pdf</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://co-dex.io/papers/noaa-tidal-flood-baseline.pdf</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://co-dex.io/papers/noaa-monthly-temperature-break.pdf</loc>
     <lastmod>2026-12-25</lastmod>
     <priority>0.8</priority>
