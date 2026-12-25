@@ -8,10 +8,55 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "updatedAt": "2026-12-24",
+    "updatedAt": "2026-12-25",
     "verificationGuide": "https://github.com/cole-dexter/research/blob/main/proofs/README.md"
   },
   "papers": [
+    {
+      "slug": "multiplane-lens-images",
+      "title": "Eighteen images from three point masses at three distances, and other exact counts and bounds for multiplane lenses",
+      "authors": [
+        "Cole Dexter"
+      ],
+      "date": "2026-12-25",
+      "displayDate": "Dec 25, 2026",
+      "year": 2026,
+      "category": "astrophysics",
+      "subjects": [
+        "astro-ph.GA",
+        "math-ph"
+      ],
+      "subjectNames": [
+        "Astrophysics",
+        "Mathematical Physics"
+      ],
+      "venues": [
+        "alphaXiv",
+        "Zenodo"
+      ],
+      "scope": "Exact maxima of 14 images for one and two point masses in distinct planes and 18 for three masses in three planes; at least 10g − 6 for one and g masses. Other maxima remain open.",
+      "verification": "Written proofs plus exact and interval arithmetic checks for the listed lenses; no formal verification of the general lower bound. AI tools (Anthropic Claude, Claude Opus 5.6 via Claude Code) produced the analysis, programs, proofs and text; no human expert review.",
+      "keywords": [
+        "gravitational lensing",
+        "multiplane lenses",
+        "point masses",
+        "astrophysics",
+        "mathematics",
+        "image counts",
+        "Claude Opus 5.6",
+        "Claude Code"
+      ],
+      "edition": "sole-author",
+      "sourcePdf": "physics/multiplane-lens-images/paper/lens_images.pdf",
+      "pdfSizeKb": 1041,
+      "alphaxivVersion": 1,
+      "links": {
+        "pdf": "papers/multiplane-lens-images.pdf",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2612.multiplane-point-mass-lens-image-countsv1",
+        "doi": "https://doi.org/10.5281/zenodo.25617348",
+        "note": "https://github.com/cole-dexter/research/tree/main/physics/multiplane-lens-images"
+      }
+    },
     {
       "slug": "mixed-subdivision-conjecture",
       "title": "Regular mixed subdivisions and the planar discrete Brunn–Minkowski inequality",
@@ -1985,6 +2030,10 @@
     {
       "id": "analysis",
       "label": "analysis"
+    },
+    {
+      "id": "astrophysics",
+      "label": "astrophysics"
     }
   ]
 }

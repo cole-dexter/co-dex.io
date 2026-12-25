@@ -12,9 +12,12 @@ research = parser.parse_args().research
 public = Path(__file__).resolve().parents[1] / "public"
 data = json.loads((public / "data/papers.json").read_text())
 catalog = (research / "papers/README.md").read_text()
-catalog_records = dict(re.findall(
-    r"^\| \*\*\[.*?\]\(([\w-]+)\.pdf\)\*\*.*?\[alphaXiv\]\(([^)]+)\)",
-    catalog, re.M))
+catalog_records = {
+    str(Path(path.removeprefix("../") if path.startswith("../") else "papers/" + path)): record
+    for path, record in re.findall(
+        r"^\| \*\*\[.*?\]\(([^)]+\.pdf)\)\*\*.*?\[alphaXiv\]\(([^)]+)\)",
+        catalog, re.M)
+}
 categories = {c["id"] for c in data["categories"]}
 slugs = set()
 records = set()
@@ -31,7 +34,7 @@ for paper in data["papers"]:
     slugs.add(slug)
     links = paper["links"]
     record = links["alphaxiv"]
-    if record != catalog_records.pop(slug, None):
+    if record != catalog_records.pop(paper.get("sourcePdf", links["pdf"]), None):
         errors.append(f"alphaXiv link differs from the research catalog for {slug}")
     if record:
         if record in records:
@@ -45,9 +48,10 @@ for paper in data["papers"]:
             continue
         path = links[key]
         pdfs.add(path)
-        if not (public/path).is_file() or not (research/path).is_file():
-            errors.append(f"Missing {path}")
-        elif (public/path).read_bytes() != (research/path).read_bytes():
+        source = paper.get("sourcePdf", path) if key == "pdf" else path
+        if not (public/path).is_file() or not (research/source).is_file():
+            errors.append(f"Missing {path} or source {source}")
+        elif (public/path).read_bytes() != (research/source).read_bytes():
             errors.append(f"Outdated {path}")
     for key in ("tex", "note", "lean", "leanAdditional", "arxivTex", "checker"):
         value = links.get(key)

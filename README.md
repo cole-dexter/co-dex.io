@@ -5,8 +5,8 @@ Source for [co-dex.io](https://co-dex.io), the published research portfolio of [
 ## Overview
 
 - Static HTML, CSS, and JavaScript with no build step.
-- Categorized publication catalog (`convex geometry`, `combinatorics`, `number theory`, `graph theory`, `computer science`, `quantum information`, `quantitative biology`, `analysis`) loaded from `public/data/papers.json`.
-- Direct links to joint PDFs (`/papers/<slug>.pdf`), public/arXiv-format editions (`/papers/arxiv/<slug>.pdf`), alphaXiv records, companion notes, and Lean 4 formal proofs.
+- Categorized publication catalog (`convex geometry`, `combinatorics`, `number theory`, `graph theory`, `computer science`, `quantum information`, `quantitative biology`, `analysis`, `astrophysics`) loaded from `public/data/papers.json`.
+- Direct links to joint PDFs (`/papers/<slug>.pdf`), public/arXiv-format editions (`/papers/arxiv/<slug>.pdf`), alphaXiv records, companion notes, and Lean 4 formal proofs. Sole-author publications can instead link one published PDF without a fabricated joint edition.
 - KaTeX mathematical typesetting, URL-synced category filtering (`?cat=<id>`), paper deep-links (`#<slug>`), and monochrome light / OLED dark themes.
 
 ## Structure
@@ -31,7 +31,7 @@ python3 -m http.server 8080 --directory public
 
 ## Publication updates
 
-Use the public research checkout for manuscript files. Add each title once to `public/data/papers.json`. Keep the original date and use `revisedAt` and `revisionNote` for a new edition. Update the corresponding last-modified dates in `public/sitemap.xml`. The dated links in `public/index.html` distinguish revised papers from formal proof contributions.
+Use the public research checkout for manuscript files. Add each title once to `public/data/papers.json`. A sole-author paper outside the research repository’s `papers/` folder can set `edition: "sole-author"` and `sourcePdf` to its actual repository-relative PDF path; the sync and checker then use that source without requiring a separate joint PDF. Keep the original date and use `revisedAt` and `revisionNote` for a new edition. Update the corresponding last-modified dates in `public/sitemap.xml`. The dated links in `public/index.html` distinguish revised papers from formal proof contributions.
 
 ~~~sh
 python3 scripts/sync-from-research.py ../research
