@@ -18,7 +18,7 @@ const state = {
   categories: [],
   papers: [],
   activeCategory: "all",
-  openCategories: new Set(),
+  savedCategories: null,
   query: "",
 };
 
@@ -297,17 +297,17 @@ function syncUrl() {
   window.history.replaceState(null, "", next);
 }
 
-// Searching or filtering opens matches temporarily. Keep the visitor's choices
-// for when they return to the full catalog.
-catalog.addEventListener("toggle", ({ target }) => {
-  if (!target.matches(".category-section") || state.query.trim() || state.activeCategory !== "all") return;
-  if (target.open) state.openCategories.add(target.id);
-  else state.openCategories.delete(target.id);
-}, true);
-
 function render(updateUrl = true) {
   const queryMatches = getQueryMatches();
   const hasQuery = state.query.trim().length > 0;
+  const filtered = hasQuery || state.activeCategory !== "all";
+
+  // Read the open headings before replacing them, even if a toggle event is
+  // still pending. Keep that selection until the visitor clears all filters.
+  const openCategories = state.savedCategories ?? new Set(
+    Array.from(catalog.querySelectorAll(".category-section[open]"), (section) => section.id)
+  );
+  state.savedCategories = filtered ? openCategories : null;
 
   searchRow.classList.toggle("has-query", hasQuery);
   searchClear.hidden = !hasQuery;
@@ -333,7 +333,7 @@ function render(updateUrl = true) {
       const items = queryMatches.filter((p) => p.category === cat.id);
       if (items.length === 0) return "";
       const id = `cat-${cat.id}`;
-      const open = hasQuery || state.activeCategory !== "all" || state.openCategories.has(id);
+      const open = filtered || openCategories.has(id);
       return `
         <details class="category-section" id="${esc(id)}"${open ? " open" : ""}>
           <summary>
