@@ -573,7 +573,9 @@ a {
 }
 
 .category-section + .category-section {
-  margin-top: 2.5rem;
+  margin-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  padding-top: 1.25rem;
 }
 
 .category-section summary {
@@ -612,10 +614,29 @@ a {
 }
 
 .section-count {
+  position: relative;
+  flex: none;
+  padding-right: 1.75rem;
   font-size: 0.86rem;
   font-weight: 400;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
+}
+
+/* The native summary already announces the expanded state. */
+.section-count::before,
+.section-count::after {
+  content: "";
+  position: absolute;
+  right: 0.1rem;
+  top: 50%;
+  width: 0.75rem;
+  border-top: 1px solid currentColor;
+  transform: translateY(-50%);
+}
+
+.category-section:not([open]) .section-count::after {
+  transform: translateY(-50%) rotate(90deg);
 }
 
 /* Paper list */
@@ -771,6 +792,10 @@ a {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .section-count::after {
+    transition: transform 150ms ease;
+  }
+
   .research-lists:not(.dragging) {
     scroll-behavior: smooth;
   }
@@ -979,7 +1004,8 @@ a {
   }
 
   .category-section + .category-section {
-    margin-top: 2rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
   }
 
   .work {
@@ -1103,6 +1129,8 @@ a {
   }
 
   .copy-link,
+  .section-count::before,
+  .section-count::after,
   .contact a,
   .nav,
   .project-filter,
@@ -1114,6 +1142,10 @@ a {
 
   .category-section::details-content {
     content-visibility: visible;
+  }
+
+  .section-count {
+    padding-right: 0;
   }
 
   .category-section summary {
