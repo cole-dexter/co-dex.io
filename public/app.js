@@ -444,38 +444,74 @@ function renderProjects(projects) {
     .join("");
 }
 
-const FEATURED_LIMIT = 3;
-
 function initProjects(projects) {
-  if (!projects.length) {
-    document.getElementById("projects").hidden = true;
-    return;
-  }
-
-  const views = document.querySelector(".project-views");
-  const [featured, all] = views.querySelectorAll("button");
-  const filter = document.querySelector(".project-filter");
+  if (!projects.length) return;
+  const section = document.getElementById("projects");
   const input = document.getElementById("project-search");
+  const clear = document.getElementById("project-clear");
   const status = document.getElementById("project-status");
+  const empty = document.getElementById("project-empty");
+  const prev = document.getElementById("project-prev");
+  const next = document.getElementById("project-next");
   const searchText = projects.map((p) =>
     normalizeSearch([p.name, p.slug, p.tagline || p.description, p.stack].join(" "))
   );
+  const cards = projectList.children;
+  let first = 0;
+  let visible = 1;
+  let target = null;
+
+  // Match the CSS snap points, including fractional gaps, after swipes and resizes.
+  function syncPosition() {
+    const step = cards.length > 1
+      ? cards[1].getBoundingClientRect().left - cards[0].getBoundingClientRect().left
+      : projectList.clientWidth;
+    if (!step) return;
+    const capacity = Math.round(projectList.clientWidth / step);
+    // Keep a focused or directly linked second card in view on narrower screens.
+    const second = cards[first + 1];
+    if (capacity < visible && second && (second.matches(":focus-within") || second.id === location.hash.slice(1))) {
+      projectList.scrollTo({ left: second.offsetLeft, behavior: "instant" });
+    }
+    visible = Math.min(cards.length, capacity);
+    first = Math.max(0, Math.min(cards.length - visible, Math.round(projectList.scrollLeft / step)));
+    if (target === first) target = null;
+
+    const end = first + visible;
+    const range = visible > 1 ? `${first + 1}–${end}` : end;
+    const label = cards.length ? `${range} of ${cards.length}` : "0 matches";
+    if (status.textContent === label) return;
+    status.textContent = label;
+    prev.setAttribute("aria-disabled", String(first === 0));
+    next.setAttribute("aria-disabled", String(end === cards.length));
+    for (let i = 0; i < cards.length; i++) {
+      cards[i].inert = i < first || i >= end;
+    }
+  }
+
+  function show(index, instant = false) {
+    if (!cards.length) return;
+    target = Math.max(0, Math.min(index, cards.length - visible));
+    projectList.scrollTo({ left: cards[target].offsetLeft, behavior: instant ? "instant" : "auto" });
+    if (instant) syncPosition();
+  }
 
   function filterProjects() {
     const terms = normalizeSearch(input.value).split(/\s+/).filter(Boolean);
     const matches = projects.filter((_, i) => terms.every((term) => searchText[i].includes(term)));
     renderProjects(matches);
-    const count = matches.length ? `${matches.length} of ${projects.length}` : "no matches";
-    status.textContent = terms.length ? count : "";
+    clear.hidden = !input.value;
+    empty.hidden = matches.length > 0;
+    status.textContent = "";
+    target = null;
+    projectList.scrollTo({ left: 0, behavior: "instant" });
+    syncPosition();
   }
 
-  function setView(showAll) {
-    featured.setAttribute("aria-pressed", String(!showAll));
-    all.setAttribute("aria-pressed", String(showAll));
-    projectList.classList.toggle("is-index", showAll);
-    filter.hidden = !showAll;
-    if (showAll) filterProjects();
-    else renderProjects(projects.slice(0, FEATURED_LIMIT));
+  function resetSearch() {
+    input.value = "";
+    filterProjects();
+    input.focus();
   }
 
   function revealProject() {
@@ -483,17 +519,35 @@ function initProjects(projects) {
     if (!slug || !projects.some((p) => p.slug === slug)) return;
     if (!document.getElementById(slug)) {
       input.value = "";
-      setView(true);
+      filterProjects();
     }
-    document.getElementById(slug).scrollIntoView();
+    show(Array.from(cards).findIndex((card) => card.id === slug), true);
+    section.scrollIntoView({ block: "nearest" });
   }
 
-  document.getElementById("projects-count").textContent = projects.length;
-  views.hidden = projects.length <= FEATURED_LIMIT;
-  featured.addEventListener("click", () => setView(false));
-  all.addEventListener("click", () => setView(true));
+  section.hidden = false;
   input.addEventListener("input", filterProjects);
-  setView(false);
+  clear.addEventListener("click", resetSearch);
+  empty.querySelector("button").addEventListener("click", resetSearch);
+  prev.addEventListener("click", () => show((target ?? first) - 1));
+  next.addEventListener("click", () => show((target ?? first) + 1));
+  section.addEventListener("keydown", (event) => {
+    if (event.target === input || event.altKey || event.ctrlKey || event.metaKey) return;
+    const card = event.target.closest(".project");
+    const current = card ? Array.from(cards).indexOf(card) : target ?? first;
+    const indices = { ArrowLeft: current - 1, ArrowRight: current + 1, Home: 0, End: cards.length - 1 };
+    if (!Object.hasOwn(indices, event.key)) return;
+    event.preventDefault();
+    const index = indices[event.key];
+    if (!card) return show(index);
+    if (index < first) show(index, true);
+    if (index >= first + visible) show(index - visible + 1, true);
+    cards[index]?.querySelector("a")?.focus({ preventScroll: true });
+  });
+  projectList.addEventListener("scroll", syncPosition);
+  projectList.addEventListener("scrollend", () => { target = null; });
+  new ResizeObserver(syncPosition).observe(projectList);
+  filterProjects();
   revealProject();
   window.addEventListener("hashchange", revealProject);
 }

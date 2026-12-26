@@ -32,9 +32,9 @@ python3 -m http.server 8080 --directory public
 
 ## Adding projects
 
-Add a record to `public/data/projects.json` with a unique `slug`, a `name`, a short `tagline` and at least one link under `links` (`live`, `github` or `downloads`). The first three entries appear as featured cards. Put new projects first to feature them or append them to keep the current selection.
+Add a record to `public/data/projects.json` with a unique `slug`, a `name`, a short `tagline` and at least one link under `links` (`live`, `github` or `downloads`). The carousel follows the file order and shows two cards on wide screens or one on phones. Put the project you want visitors to see first at the top.
 
-The **all** view appears automatically when there are more than three entries. It searches names, slugs, descriptions and the optional `stack` field. Link directly to any project with `/#<slug>`. Artwork is optional. To add an illustration, set `icon` to a key in `PROJECT_ART` in `public/app.js`.
+Visitors can swipe, use the arrow buttons or navigate with the arrow keys, Home and End. Search matches words across the name, slug, tagline and optional `stack` field. Link directly to any project with `/#<slug>`. Artwork is optional. To add an illustration, set `icon` to a key in `PROJECT_ART` in `public/app.js`.
 
 ## Publication updates
 
