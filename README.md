@@ -17,6 +17,7 @@ public/
   styles.css            # Monochrome light / OLED dark stylesheet
   app.js                # Category filtering, KaTeX rendering, theme toggle
   data/papers.json      # Publication metadata
+  data/projects.json    # Projects in display order
   papers/               # Joint, arXiv-format, and archived PDFs
   favicon.svg
   robots.txt
@@ -28,6 +29,12 @@ public/
 ```bash
 python3 -m http.server 8080 --directory public
 ```
+
+## Adding projects
+
+Add a record to `public/data/projects.json` with a unique `slug`, a `name`, a short `tagline` and at least one link under `links` (`live`, `github` or `downloads`). The first three entries appear as featured cards. Put new projects first to feature them or append them to keep the current selection.
+
+The **all** view appears automatically when there are more than three entries. It searches names, slugs, descriptions and the optional `stack` field. Link directly to any project with `/#<slug>`. Artwork is optional. To add an illustration, set `icon` to a key in `PROJECT_ART` in `public/app.js`.
 
 ## Publication updates
 

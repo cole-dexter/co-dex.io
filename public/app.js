@@ -4,7 +4,6 @@
  */
 
 const projectList = document.getElementById("project-list");
-const projectsCount = document.getElementById("projects-count");
 const searchRow = document.getElementById("search-row");
 const searchInput = document.getElementById("paper-search");
 const searchStatus = document.getElementById("search-status");
@@ -401,11 +400,10 @@ const PROJECT_ART = {
 };
 
 function renderProjects(projects) {
-  if (!projectList) return;
-  if (projectsCount) projectsCount.textContent = String(projects.length);
   projectList.innerHTML = projects
     .map((proj) => {
-      const primaryUrl = proj.links?.live || proj.links?.github || "#";
+      const primaryUrl = proj.links?.live || proj.links?.github || proj.links?.downloads;
+      const name = esc(proj.name);
       const art = PROJECT_ART[proj.icon];
       const blurb = proj.tagline || proj.description || "";
       const links = [
@@ -417,7 +415,9 @@ function renderProjects(projects) {
       return `
         <li class="project" id="${esc(proj.slug)}">
           ${art ? `<svg class="project-art" viewBox="0 0 192 44" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">${art}</svg>` : ""}
-          <a class="project-name" href="${esc(primaryUrl)}" target="_blank" rel="noopener noreferrer">${esc(proj.name)}</a>
+          ${primaryUrl
+            ? `<a class="project-name" href="${esc(primaryUrl)}" target="_blank" rel="noopener noreferrer">${name}</a>`
+            : `<span class="project-name">${name}</span>`}
           ${blurb ? `<p class="project-desc">${esc(blurb)}</p>` : ""}
           <div class="project-foot">
             <span class="project-links">${links.join("")}</span>
@@ -428,6 +428,60 @@ function renderProjects(projects) {
     .join("");
 }
 
+const FEATURED_LIMIT = 3;
+
+function initProjects(projects) {
+  if (!projects.length) {
+    document.getElementById("projects").hidden = true;
+    return;
+  }
+
+  const views = document.querySelector(".project-views");
+  const [featured, all] = views.querySelectorAll("button");
+  const filter = document.querySelector(".project-filter");
+  const input = document.getElementById("project-search");
+  const status = document.getElementById("project-status");
+  const searchText = projects.map((p) =>
+    normalizeSearch([p.name, p.slug, p.tagline || p.description, p.stack].join(" "))
+  );
+
+  function filterProjects() {
+    const terms = normalizeSearch(input.value).split(/\s+/).filter(Boolean);
+    const matches = projects.filter((_, i) => terms.every((term) => searchText[i].includes(term)));
+    renderProjects(matches);
+    const count = matches.length ? `${matches.length} of ${projects.length}` : "no matches";
+    status.textContent = terms.length ? count : "";
+  }
+
+  function setView(showAll) {
+    featured.setAttribute("aria-pressed", String(!showAll));
+    all.setAttribute("aria-pressed", String(showAll));
+    projectList.classList.toggle("is-index", showAll);
+    filter.hidden = !showAll;
+    if (showAll) filterProjects();
+    else renderProjects(projects.slice(0, FEATURED_LIMIT));
+  }
+
+  function revealProject() {
+    const slug = location.hash.slice(1);
+    if (!slug || !projects.some((p) => p.slug === slug)) return;
+    if (!document.getElementById(slug)) {
+      input.value = "";
+      setView(true);
+    }
+    document.getElementById(slug).scrollIntoView();
+  }
+
+  document.getElementById("projects-count").textContent = projects.length;
+  views.hidden = projects.length <= FEATURED_LIMIT;
+  featured.addEventListener("click", () => setView(false));
+  all.addEventListener("click", () => setView(true));
+  input.addEventListener("input", filterProjects);
+  setView(false);
+  revealProject();
+  window.addEventListener("hashchange", revealProject);
+}
+
 async function init() {
   syncThemeColor();
   try {
@@ -436,10 +490,8 @@ async function init() {
       fetch("data/projects.json", { cache: "no-cache" }).catch(() => null),
     ]);
 
-    if (projectsRes && projectsRes.ok) {
-      const projData = await projectsRes.json();
-      renderProjects(Array.isArray(projData.projects) ? projData.projects : []);
-    }
+    const projData = projectsRes?.ok ? await projectsRes.json().catch(() => null) : null;
+    initProjects(Array.isArray(projData?.projects) ? projData.projects : []);
 
     const data = await papersRes.json();
     state.categories = Array.isArray(data.categories) ? data.categories : [];

@@ -129,6 +129,21 @@ a {
   margin-bottom: 2.5rem;
 }
 
+.project-views:not([hidden]) {
+  display: flex;
+  gap: 1rem;
+}
+
+.project-views .cat-btn {
+  padding: 0.5rem 0 0.25rem;
+  margin: -0.5rem 0 -0.25rem;
+}
+
+.project-filter {
+  border: 1px solid var(--rule);
+  margin-bottom: 0.5rem;
+}
+
 .project-list {
   list-style: none;
   margin: 0;
@@ -144,6 +159,7 @@ a {
   flex-direction: column;
   gap: 0.7rem;
   padding: 0.9rem;
+  overflow-wrap: anywhere;
   border: 1px solid var(--rule);
   background: var(--bg);
   transition: border-color 120ms ease;
@@ -155,15 +171,18 @@ a {
   overflow: hidden;
 }
 
-/* With an odd project count, let the newest card fill the first row. */
+/* Give the lead card its own row when the others pair up. */
 @media (min-width: 561px) {
-  .project:first-child:nth-last-child(odd) {
+  .project-list:not(.is-index) .project:first-child:nth-last-child(odd) {
     grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: 3fr 2fr;
   }
 
-  .project:first-child:nth-last-child(odd) .project-art {
+  .project-list:not(.is-index) .project:first-child:nth-last-child(odd):has(.project-art) {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) 2fr;
+  }
+
+  .project-list:not(.is-index) .project:first-child:nth-last-child(odd) .project-art {
     grid-area: 1 / 2 / 4 / 3;
     align-self: center;
     height: auto;
@@ -189,7 +208,6 @@ a {
   display: block;
   font-weight: 600;
   line-height: 1.35;
-  overflow-wrap: break-word;
 }
 
 .project-desc {
@@ -214,7 +232,7 @@ a {
 
 .project-stack {
   color: var(--muted);
-  white-space: nowrap;
+  text-wrap: pretty;
 }
 
 .project-links {
@@ -228,6 +246,62 @@ a {
   text-decoration: underline;
   text-decoration-color: var(--rule);
   text-underline-offset: 3px;
+}
+
+.project-list.is-index {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+
+.is-index .project {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.25rem 1rem;
+  padding: 0.85rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.is-index .project-art {
+  grid-area: 1 / 2;
+  width: 6rem;
+  height: auto;
+}
+
+.is-index .project-desc,
+.is-index .project-foot {
+  grid-column: 1 / -1;
+}
+
+.is-index .project-foot {
+  border: 0;
+  padding-top: 0.25rem;
+}
+
+@media (min-width: 561px) {
+  .is-index .project-art {
+    grid-area: 1 / 1 / 3 / 2;
+    width: 8rem;
+    align-self: center;
+  }
+
+  .is-index .project:has(.project-art) {
+    grid-template-columns: 8rem minmax(0, 1fr) auto;
+  }
+
+  .is-index .project-desc {
+    grid-column: -3 / -2;
+  }
+
+  .is-index .project-foot {
+    grid-area: 1 / -2 / 3 / -1;
+    max-width: 10rem;
+    flex-direction: column-reverse;
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding: 0;
+    margin: 0;
+  }
 }
 
 .updates {
@@ -309,10 +383,12 @@ a {
   transition: border-color 120ms ease;
 }
 
-.filter-bar:focus-within {
+.filter-bar:focus-within,
+.project-filter:focus-within {
   border-color: var(--rule-strong);
 }
 
+.project-filter:not([hidden]),
 .search-row {
   display: flex;
   align-items: center;
@@ -349,7 +425,7 @@ a {
   outline: none;
 }
 
-.search-input::-webkit-search-cancel-button {
+#paper-search::-webkit-search-cancel-button {
   -webkit-appearance: none;
   appearance: none;
 }
@@ -650,7 +726,14 @@ a {
     animation: fast-forward 1.6s ease-in-out;
   }
   .alphaxiv-link:is(:hover, :focus-visible) svg {
-    animation: alpha-lift 520ms ease-in-out;
+    animation: alpha-swell 880ms ease-in-out;
+  }
+  .alphaxiv-link:is(:hover, :focus-visible) mask path {
+    stroke-dasharray: 100;
+    animation: alpha-trace 680ms ease-in-out;
+  }
+  .alphaxiv-link:is(:hover, :focus-visible) #alpha-loop path {
+    animation-delay: 200ms;
   }
   .github-link:is(:hover, :focus-visible) svg {
     animation: nod 480ms ease-in-out;
@@ -672,9 +755,12 @@ a {
 @keyframes fast-forward {
   to { transform: rotate(720deg); }
 }
-@keyframes alpha-lift {
-  25% { transform: translate(-1px, 1px); }
-  60% { transform: translate(2px, -2px) scale(1.12); }
+@keyframes alpha-swell {
+  45%, 65% { transform: scale(1.2); }
+}
+@keyframes alpha-trace {
+  0%, 100% { stroke-dashoffset: 0; }
+  36% { stroke-dashoffset: 100; }
 }
 @keyframes nod {
   35% { transform: translateY(-2px) rotate(-10deg); }
@@ -889,7 +975,7 @@ a {
   }
 
   .project-list {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.7rem;
   }
 
