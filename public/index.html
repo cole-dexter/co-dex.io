@@ -34,7 +34,7 @@
       crossorigin="anonymous"
       referrerpolicy="no-referrer"
     ></script>
-    <link rel="stylesheet" href="styles.css?v=20261226-15" />
+    <link rel="stylesheet" href="styles.css?v=20261226-16" />
 
     <script>
       (function () {
@@ -128,17 +128,32 @@
         </nav>
       </header>
 
+      <div class="filter-bar" role="search" aria-label="Projects and papers">
+        <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <circle cx="8" cy="8" r="5.75"/>
+          <path d="m12.25 12.25 5.5 5.5"/>
+        </svg>
+        <label class="sr-only" for="site-search">Search projects and papers</label>
+        <input
+          type="search"
+          id="site-search"
+          class="search-input"
+          aria-controls="project-list catalog"
+          placeholder="search projects &amp; papers"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <span class="search-status" id="search-status" role="status" aria-atomic="true"></span>
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+        <button type="button" class="search-clear" id="search-clear" aria-label="Clear search" hidden>&times;</button>
+      </div>
+      <div class="empty-state" id="search-empty" hidden>
+        no matching projects or papers — <button type="button" class="empty-action">clear search</button>
+      </div>
+
       <section class="projects-section" id="projects" aria-labelledby="projects-heading" aria-roledescription="carousel" hidden>
         <div class="project-tools">
           <h2 class="section-label" id="projects-heading">projects</h2>
-          <div class="project-filter">
-            <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-              <circle cx="8" cy="8" r="5.75"/>
-              <path d="m12.25 12.25 5.5 5.5"/>
-            </svg>
-            <input type="search" class="search-input" id="project-search" aria-label="Search projects" aria-controls="project-list" placeholder="search projects..." />
-            <button type="button" class="search-clear" id="project-clear" aria-label="Clear project search" hidden>&times;</button>
-          </div>
           <div class="project-controls">
             <span class="search-status" id="project-status" role="status" aria-atomic="true"></span>
             <button type="button" id="project-prev" aria-controls="project-list" aria-label="Previous project">
@@ -154,9 +169,6 @@
           </div>
         </div>
         <ol class="project-list" id="project-list" aria-label="Projects"></ol>
-        <div class="empty-state" id="project-empty" hidden>
-          no matching projects — <button class="empty-action" type="button">clear search</button>
-        </div>
       </section>
 
       <section class="updates" id="research" aria-labelledby="updates-heading" hidden>
@@ -174,35 +186,11 @@
       <section class="papers-section" id="papers" aria-labelledby="papers-heading">
         <div class="section-header papers-top-header">
           <h2 class="section-label" id="papers-heading">papers</h2>
-        </div>
-
-        <div class="filter-bar" role="search" aria-label="Search papers">
-          <label class="sr-only" for="paper-search">Search papers</label>
-          <span class="search-prompt" aria-hidden="true">&gt;</span>
-          <input
-            type="search"
-            id="paper-search"
-            aria-controls="catalog"
-            class="search-input"
-            placeholder="search papers..."
-            autocomplete="off"
-            spellcheck="false"
-          />
-          <span class="search-status" id="search-status" aria-live="polite"></span>
-          <kbd class="search-kbd" aria-hidden="true">/</kbd>
-          <button
-            type="button"
-            class="search-clear"
-            id="search-clear"
-            aria-label="Clear paper search"
-            hidden
-          >
-            &times;
-          </button>
+          <span class="search-status" id="paper-count"></span>
         </div>
 
         <span class="sr-only" id="copy-status" role="status"></span>
-        <main id="catalog" aria-live="polite"></main>
+        <main id="catalog"></main>
       </section>
 
       <footer class="footer">
@@ -211,6 +199,6 @@
       </footer>
     </div>
 
-    <script type="module" src="app.js?v=20261226-15"></script>
+    <script type="module" src="app.js?v=20261226-16"></script>
   </body>
 </html>

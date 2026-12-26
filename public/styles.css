@@ -154,30 +154,10 @@ a {
 }
 
 .project-tools {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 0.5rem 1.25rem;
-  margin-bottom: 0.75rem;
-}
-
-.project-filter {
   display: flex;
+  justify-content: space-between;
   align-items: center;
-  justify-self: end;
-  gap: 0.5rem;
-  width: min(100%, 17rem);
-  padding: 0 0.65rem;
-  color: var(--muted);
-  border: 1px solid var(--rule);
-}
-
-.project-filter svg {
-  flex-shrink: 0;
-}
-
-.project-filter .search-input {
-  padding: 0.35rem 0;
+  margin-bottom: 0.75rem;
 }
 
 .project-controls {
@@ -223,10 +203,6 @@ a {
   touch-action: pan-y pinch-zoom;
   user-select: none;
   -webkit-user-select: none;
-}
-
-.project-list[hidden] {
-  display: none;
 }
 
 /* The first step turns a card away. More distant cards stack behind it. */
@@ -444,16 +420,13 @@ a {
   margin: 0.28rem 0 0;
 }
 
-.papers-top-header {
-  margin-bottom: 0.75rem;
+.section-header.papers-top-header {
+  margin-bottom: 1.5rem;
 }
 
-/* Paper search */
-#projects, #research, #papers {
-  scroll-margin-top: 1rem;
-}
-
-#catalog, .work, .category-section, .category-section summary, .work :focus {
+/* Shared project and paper search */
+#projects, #research, #papers, #search-empty, .project, .page :focus,
+.work, .category-section, .category-section summary {
   scroll-margin-top: calc(var(--filter-height, 3rem) + 1rem);
 }
 
@@ -468,19 +441,16 @@ a {
   z-index: 2;
   background: var(--bg);
   border: 1px solid var(--rule);
-  margin-bottom: 2.25rem;
+  margin-bottom: 1.15rem;
   transition: border-color 120ms ease;
 }
 
-.filter-bar:focus-within,
-.project-filter:focus-within {
+.filter-bar:focus-within {
   border-color: var(--rule-strong);
 }
 
-.search-prompt {
+.filter-bar svg {
   color: var(--muted);
-  font-weight: 600;
-  user-select: none;
   flex: 0 0 auto;
 }
 
@@ -791,6 +761,32 @@ a {
   opacity: 0;
 }
 
+/* Let the browser handle disclosure state and animate the actual list height. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports selector(details::details-content) and (transition-behavior: allow-discrete) {
+    .category-section::details-content {
+      display: grid;
+      grid-template-rows: minmax(0, 0fr);
+      overflow: visible clip;
+      transition: grid-template-rows 260ms ease, content-visibility 260ms allow-discrete;
+    }
+
+    .category-section[open]::details-content {
+      grid-template-rows: minmax(0, 1fr);
+      /* Expose links immediately to keyboard users on the way in. */
+      transition-property: grid-template-rows;
+    }
+
+    .category-section:not([open]) .work-list {
+      interactivity: inert;
+    }
+
+    .category-section.jump::details-content {
+      transition: none;
+    }
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .section-count::after {
     transition: transform 150ms ease;
@@ -977,7 +973,7 @@ a {
   }
 
   .header {
-    margin-bottom: 1.15rem;
+    margin-bottom: 1.85rem;
   }
 
   .contact a {
@@ -988,10 +984,6 @@ a {
   .nav {
     --nav-gap: clamp(0.35rem, 5vw - 12.5px, 0.5rem);
     font-size: 0.9rem;
-  }
-
-  .filter-bar {
-    margin-bottom: 1.65rem;
   }
 
   /* 16px on mobile prevents iOS Safari auto-zoom on input focus */
@@ -1057,20 +1049,6 @@ a {
     margin-bottom: 2rem;
   }
 
-  .project-tools {
-    grid-template-columns: 1fr auto;
-    row-gap: 0.35rem;
-  }
-
-  .project-controls {
-    grid-area: 1 / 2;
-  }
-
-  .project-filter {
-    grid-column: 1 / -1;
-    width: 100%;
-  }
-
   .project-frame {
     width: min(19rem, 100cqi - 5.8rem);
     --near: min(58%, 39cqi);
@@ -1104,12 +1082,8 @@ a {
     padding-top: 1.25rem;
   }
 
-  .header {
-    margin-bottom: 1rem;
-  }
-
   .filter-bar {
-    margin-bottom: 1.25rem;
+    margin-bottom: 0.75rem;
   }
 }
 
@@ -1133,7 +1107,6 @@ a {
   .section-count::after,
   .contact a,
   .nav,
-  .project-filter,
   .project-controls,
   .filter-bar,
   .footer {
