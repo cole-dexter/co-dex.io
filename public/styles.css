@@ -263,8 +263,15 @@ a {
 
 .project-art {
   width: 100%;
-  height: 3rem;
+  height: 3.8rem;
   overflow: hidden;
+}
+
+.project-art .typeset path { transform-origin: 78px 19px; }
+.project-art .bars path { transform-origin: 0 31px; }
+.project-art :is(.stars path, .atom) {
+  transform-box: fill-box;
+  transform-origin: center;
 }
 
 .project-name::after {
@@ -730,20 +737,6 @@ a {
     transition: transform 420ms cubic-bezier(.2,.7,.2,1), opacity 300ms, z-index 360ms;
   }
 
-  .project:is(:hover, :focus-within) .probe {
-    animation: flyby 1.8s ease-in-out both;
-  }
-  .project:is(:hover, :focus-within) .trend {
-    stroke-dasharray: 100;
-    animation: trace 1.2s ease-out;
-  }
-  .project:is(:hover, :focus-within) :is(.contours, .pixels) {
-    animation: drift 1.8s ease-in-out both;
-  }
-  .project:is(:hover, :focus-within) .clock-hands {
-    transform-origin: 57px 17px;
-    animation: fast-forward 1.6s ease-in-out;
-  }
   .alphaxiv-link:is(:hover, :focus-visible) svg {
     animation: alpha-swell 880ms ease-in-out;
   }
@@ -788,9 +781,6 @@ a {
   }
 }
 
-@keyframes fast-forward {
-  to { transform: rotate(720deg); }
-}
 @keyframes alpha-swell {
   45%, 65% { transform: scale(1.2); }
 }
@@ -835,17 +825,6 @@ a {
   to { transform: rotate(90deg); }
 }
 
-@keyframes flyby {
-  from { transform: translate(-36px, 5px); }
-  to { transform: translate(54px, -7px); }
-}
-@keyframes trace {
-  from { stroke-dashoffset: 100; }
-  to { stroke-dashoffset: 0; }
-}
-@keyframes drift {
-  to { transform: translate(14px, -4px); }
-}
 @keyframes blink {
   0% { opacity: 1; }
   50% { opacity: 0; }
