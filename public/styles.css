@@ -586,6 +586,7 @@ a {
 .category-section .section-label {
   position: relative;
   padding-left: 1.75rem;
+  overflow-wrap: anywhere;
 }
 
 .section-count {
