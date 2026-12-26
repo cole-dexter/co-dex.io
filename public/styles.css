@@ -725,13 +725,13 @@ a {
 
 /* Footer */
 .footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
   margin-top: 2.5rem;
   padding-top: 1rem;
   border-top: 1px solid var(--rule);
-  text-align: right;
-}
-
-.back-top {
   color: var(--muted);
   font-size: 0.9rem;
 }
