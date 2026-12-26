@@ -1,6 +1,28 @@
 {
   "projects": [
     {
+      "slug": "lost-information",
+      "name": "The Museum of Lost Information",
+      "tagline": "See what image compression keeps, loses or invents in a butterfly’s wings.",
+      "icon": "morpho",
+      "stack": "ts + three.js",
+      "links": {
+        "live": "https://compression.co-dex.io/",
+        "github": "https://github.com/cole-dexter/lost-information"
+      }
+    },
+    {
+      "slug": "docx-companion",
+      "name": "docx-companion",
+      "tagline": "Add styled paragraphs, tables and review comments to Word documents in batches.",
+      "icon": "document",
+      "stack": "python-docx",
+      "links": {
+        "pypi": "https://pypi.org/project/docx-companion/",
+        "github": "https://github.com/cole-dexter/docx-companion"
+      }
+    },
+    {
       "slug": "world-after-us",
       "name": "The World After Us",
       "tagline": "Walk the empty streets of Bellwater and watch nature reclaim the harbor over 500 years.",
