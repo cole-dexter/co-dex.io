@@ -195,7 +195,7 @@ function initResearchLists() {
 
   // Both lists use the full date-sorted catalog, independent of search and filters.
   const featured = state.papers.filter((p) => p.featured);
-  [state.papers, featured].forEach((papers, i) => {
+  [featured, state.papers].forEach((papers, i) => {
     panels[i].querySelector("ul").innerHTML = papers.slice(0, 5).map((p) => `
       <li>
         <time datetime="${esc(p.date)}">${dateLabel.format(new Date(p.date)).toLowerCase()}</time>
@@ -204,10 +204,6 @@ function initResearchLists() {
   });
   updates.hidden = false;
   renderMath(updates);
-  if (!featured.length) {
-    tabs[1].hidden = panels[1].hidden = true;
-    return;
-  }
 
   // Keep only the selected panel in the tab order and accessibility tree.
   let active = 0;
@@ -219,6 +215,12 @@ function initResearchLists() {
       tab.tabIndex = i === active ? 0 : -1;
       panels[i].inert = i !== active;
     });
+  }
+
+  if (!featured.length) {
+    tabs[0].hidden = panels[0].hidden = true;
+    select(1);
+    return;
   }
 
   function goTo(index) {
