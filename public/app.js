@@ -364,6 +364,23 @@ document.getElementById("theme-toggle").addEventListener("click", () => {
 });
 
 const PROJECT_ART = {
+  morpho: `
+    <path opacity=".4" stroke-dasharray="2 3" d="M0 30Q15 12 30 24C46 36 23 44 24 31S45 17 57 22"/>
+    <path d="M86 23C81 12 51-6 58 10Q60 22 70 24C56 32 70 50 81 35L86 25M70 24l17-1M59 7l25 15M69 38l15-14"/>
+    <path d="M88 23Q99 6 114 4v7h-5v6h-6v6H89l13 4v6h5v6q-9 4-18-14M90 22l18-12M88 18q-1-7-6-10m6 10q1-7 6-10"/>
+    <ellipse cx="87.5" cy="25" rx="1.5" ry="8" fill="currentColor"/>
+    <g class="pixels">
+      <path d="M116 13h5v5h-5zM108 21h5v5h-5zM116 30h4v4h-4zM131 23h4v4h-4zM145 9h3v3h-3z"/>
+      <path fill="currentColor" stroke="none" d="M122 3h4v4h-4zM125 20h3v3h-3zM132 10h3v3h-3zM127 35h3v3h-3zM143 29h3v3h-3zM151 17h2v2h-2zM160 34h2v2h-2zM171 11h2v2h-2z"/>
+    </g>`,
+  document: `
+    <g opacity=".4">
+      <path d="M8 11h28M0 16h36M13 21h17M5 26h31M19 31h17M42 21h20m-5-5 5 5-5 5M140 21h17m-5-5 5 5-5 5"/>
+      <path d="M72 7h-4v35h29v-4M164 9h26v19h-13l-6 6v-6h-7zM169 15h16m-16 6h11"/>
+    </g>
+    <path d="M73 2h21l8 8v27H73zM94 2v8h8M78 9h11m-11 5h19M78 19h19v13H78zM78 25h19M85 19v13"/>
+    <path d="M108 13h27v17h-16l-6 6v-6h-5z"/>
+    <path class="trend" pathLength="100" stroke-width="1.7" d="M116 21l4 4 7-8"/>`,
   bellwater: `
     <g opacity=".35">
       <circle cx="136" cy="16" r="11"/>
@@ -416,12 +433,13 @@ const PROJECT_ART = {
 };
 
 function projectCard(proj) {
-  const primaryUrl = proj.links?.live || proj.links?.github || proj.links?.downloads;
+  const primaryUrl = proj.links?.live || proj.links?.pypi || proj.links?.github || proj.links?.downloads;
   const name = esc(proj.name);
   const art = PROJECT_ART[proj.icon];
   const blurb = proj.tagline || proj.description || "";
   const links = [
     proj.links?.live && link(proj.links.live, "live"),
+    proj.links?.pypi && link(proj.links.pypi, "pypi"),
     proj.links?.downloads && link(proj.links.downloads, "downloads"),
     proj.links?.github && link(proj.links.github, "github"),
   ].filter(Boolean);

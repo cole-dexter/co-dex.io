@@ -32,7 +32,7 @@ python3 -m http.server 8080 --directory public
 
 ## Adding projects
 
-Add a record to `public/data/projects.json` with a unique `slug`, a `name`, a short `tagline` and at least one link under `links` (`live`, `github` or `downloads`). The carousel starts with the first project in the file and loops in both directions. The centered card opens the project and includes its individual links.
+Add a record to `public/data/projects.json` with a unique `slug`, a `name`, a short `tagline` and at least one link under `links` (`live`, `pypi`, `github` or `downloads`). The carousel starts with the first project in the file and loops in both directions. The centered card opens the project and includes its individual links.
 
 Visitors can select a side card, swipe, drag, use the arrow buttons or navigate with the arrow keys, Home and End. Search matches words across the name, slug, tagline and optional `stack` field. Link directly to any project with `/#<slug>`. Artwork is optional. To add an illustration, set `icon` to a key in `PROJECT_ART` in `public/app.js`.
 

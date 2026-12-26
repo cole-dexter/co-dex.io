@@ -737,7 +737,7 @@ a {
     stroke-dasharray: 100;
     animation: trace 1.2s ease-out;
   }
-  .project:is(:hover, :focus-within) .contours {
+  .project:is(:hover, :focus-within) :is(.contours, .pixels) {
     animation: drift 1.8s ease-in-out both;
   }
   .project:is(:hover, :focus-within) .clock-hands {
