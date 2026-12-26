@@ -5,13 +5,19 @@
 
 import { PROJECT_ART, projectMotion } from "./project-art.js?v=20261226-8";
 
+const projectSection = document.getElementById("projects");
 const projectList = document.getElementById("project-list");
 const filterBar = document.querySelector(".filter-bar");
-const searchInput = document.getElementById("paper-search");
+const searchInput = document.getElementById("site-search");
 const searchStatus = document.getElementById("search-status");
 const searchClear = document.getElementById("search-clear");
+const emptySearch = document.getElementById("search-empty");
+const paperSection = document.getElementById("papers");
+const paperCount = document.getElementById("paper-count");
 const catalog = document.getElementById("catalog");
 const updates = document.querySelector(".updates");
+
+let carousel;
 
 const state = {
   categories: [],
@@ -61,14 +67,6 @@ function buildSearchText(p, catLabels) {
 
 function normalizeSearch(text) {
   return text.normalize("NFKD").replace(/\p{M}/gu, "").replace(/[‐‑–—-]/g, " ").toLowerCase();
-}
-
-function getQueryMatches() {
-  const terms = normalizeSearch(state.query).trim()
-    .split(/\s+/)
-    .filter(Boolean);
-  if (terms.length === 0) return state.papers;
-  return state.papers.filter((p) => terms.every((t) => p._search.includes(t)));
 }
 
 function renderItem(p) {
@@ -135,7 +133,7 @@ catalog.addEventListener("click", async (event) => {
 });
 
 new ResizeObserver(() => {
-  filterBar.closest(".papers-section").style.setProperty("--filter-height", filterBar.offsetHeight + "px");
+  filterBar.closest(".page").style.setProperty("--filter-height", filterBar.offsetHeight + "px");
 }).observe(filterBar);
 
 function initResearchLists() {
@@ -246,13 +244,19 @@ function syncUrl() {
   else params.set("cat", state.activeCategory);
 
   const qs = params.toString();
-  const next = `${window.location.pathname}${qs ? `?${qs}` : ""}${window.location.hash}`;
+  // A stale paper or project fragment would override a shared search on reload.
+  const hash = q ? "" : window.location.hash;
+  const next = `${window.location.pathname}${qs ? `?${qs}` : ""}${hash}`;
   window.history.replaceState(null, "", next);
 }
 
 function render(updateUrl = true) {
-  const queryMatches = getQueryMatches();
-  const filtered = state.query.trim().length > 0 || state.activeCategory !== "all";
+  const terms = normalizeSearch(state.query).split(/\s+/).filter(Boolean);
+  const matches = (text) => terms.every((term) => text.includes(term));
+  const searching = state.query.trim().length > 0;
+  const filtered = searching || state.activeCategory !== "all";
+  const projectCount = carousel?.filter(matches, searching) ?? 0;
+  const queryMatches = state.papers.filter((p) => matches(p._search));
 
   // Read the open headings before replacing them, even if a toggle event is
   // still pending. Keep that selection until the visitor clears all filters.
@@ -262,7 +266,6 @@ function render(updateUrl = true) {
   state.savedCategories = filtered ? openCategories : null;
 
   filterBar.classList.toggle("has-query", filtered);
-  searchInput.placeholder = filtered ? "search papers..." : `search ${state.papers.length} papers...`;
   searchClear.hidden = !filtered;
 
   const visibleItems =
@@ -270,9 +273,12 @@ function render(updateUrl = true) {
       ? queryMatches
       : queryMatches.filter((p) => p.category === state.activeCategory);
 
-  searchStatus.textContent = filtered
-    ? `${visibleItems.length}/${state.papers.length}`
-    : "";
+  const total = projectCount + visibleItems.length;
+  searchStatus.textContent = searching ? `${total} result${total === 1 ? "" : "s"}` : "";
+  paperCount.textContent = state.papers.length ? visibleItems.length : "";
+  updates.hidden = searching || !state.papers.length;
+  paperSection.hidden = state.papers.length > 0 && !queryMatches.length;
+  emptySearch.hidden = !paperSection.hidden || projectCount > 0;
 
   const sections = state.categories
     .map((cat) => {
@@ -293,14 +299,11 @@ function render(updateUrl = true) {
     })
     .filter(Boolean);
 
-  if (sections.length === 0) {
-    const activeCatObj = state.categories.find((c) => c.id === state.activeCategory);
-    const otherMatches = state.activeCategory !== "all" ? queryMatches.length : 0;
-    const msg =
-      otherMatches > 0
-        ? `no matches in ${esc(activeCatObj ? activeCatObj.label : state.activeCategory)} — <button type="button" class="empty-action" data-action="show-all-cat">search all (${otherMatches})</button>`
-        : `no matching papers — <button type="button" class="empty-action" data-action="clear-all">clear</button>`;
-    catalog.innerHTML = `<div class="empty-state">${msg}</div>`;
+  if (!state.papers.length) {
+    showPaperFallback();
+  } else if (queryMatches.length && !visibleItems.length) {
+    const category = state.categories.find((c) => c.id === state.activeCategory);
+    catalog.innerHTML = `<div class="empty-state">no matches in ${esc(category.label)} — <button type="button" class="empty-action" data-action="show-all-cat">search all (${queryMatches.length})</button></div>`;
   } else {
     catalog.innerHTML = sections.join("");
     renderMath();
@@ -308,8 +311,9 @@ function render(updateUrl = true) {
 
   if (updateUrl) {
     syncUrl();
-    // A filter change from deep in the catalog should show the first match.
-    if (catalog.getBoundingClientRect().top < filterBar.offsetHeight) catalog.scrollIntoView();
+    // The sticky field can be used from anywhere in the catalog.
+    const first = [emptySearch, projectSection, updates, paperSection].find((el) => !el.hidden);
+    if (first.getBoundingClientRect().top < filterBar.offsetHeight) first.scrollIntoView();
   }
 }
 
@@ -318,25 +322,25 @@ searchInput.addEventListener("input", (e) => {
   render(true);
 });
 
-function clearSearch() {
+function resetSearch() {
   state.query = "";
   state.activeCategory = "all";
   searchInput.value = "";
-  searchInput.focus();
   render(true);
 }
 
+function clearSearch() {
+  resetSearch();
+  searchInput.focus({ preventScroll: true });
+}
+
 searchClear.addEventListener("click", clearSearch);
+emptySearch.querySelector("button").addEventListener("click", clearSearch);
 
 catalog.addEventListener("click", (e) => {
-  const actionBtn = e.target.closest("[data-action]");
-  if (!actionBtn) return;
-  if (actionBtn.dataset.action === "show-all-cat") {
-    state.activeCategory = "all";
-    render(true);
-  } else if (actionBtn.dataset.action === "clear-all") {
-    clearSearch();
-  }
+  if (!e.target.closest('[data-action="show-all-cat"]')) return;
+  state.activeCategory = "all";
+  render(true);
 });
 
 document.addEventListener("keydown", (e) => {
@@ -413,11 +417,7 @@ function projectCard(proj) {
 
 function initProjects(projects) {
   if (!projects.length) return;
-  const section = document.getElementById("projects");
-  const input = document.getElementById("project-search");
-  const clear = document.getElementById("project-clear");
   const status = document.getElementById("project-status");
-  const empty = document.getElementById("project-empty");
   const prev = document.getElementById("project-prev");
   const next = document.getElementById("project-next");
   const selectArt = projectMotion(projectList);
@@ -425,6 +425,7 @@ function initProjects(projects) {
   const searchText = projects.map((p) =>
     normalizeSearch([p.name, p.slug, p.tagline || p.description, p.stack].join(" "))
   );
+  let savedProject;
   let matches = [];
   let position = 0;
   const wrap = (i) => ((i % matches.length) + matches.length) % matches.length;
@@ -481,49 +482,42 @@ function initProjects(projects) {
     selectArt(frames.get(position));
   }
 
-  function filterProjects() {
-    const terms = normalizeSearch(input.value).split(/\s+/).filter(Boolean);
-    matches = projects.filter((_, i) => terms.every((term) => searchText[i].includes(term)));
-    clear.hidden = !input.value;
-    empty.hidden = matches.length > 0;
+  function filter(test, searching) {
+    const current = matches.length ? matches[wrap(position)] : null;
+    if (searching && !savedProject) savedProject = current || projects[0];
+    const target = searching ? current : savedProject || current;
+    if (!searching) savedProject = null;
+
+    const results = projects.filter((_, i) => test(searchText[i]));
+    // Avoid restarting the card animation while refining the same matches.
+    if (target === current && results.length === matches.length &&
+        results.every((p, i) => matches[i] === p)) return results.length;
+    matches = results;
+    projectSection.hidden = !matches.length;
     prev.disabled = next.disabled = matches.length <= 1;
-    projectList.hidden = !matches.length;
     frames.clear();
     projectList.replaceChildren();
-    position = 0;
-    if (matches.length) show(0);
+    if (matches.length) show(Math.max(0, matches.indexOf(target)));
     else {
       selectArt(null);
-      status.textContent = "0 matches";
+      status.textContent = "";
     }
-  }
-
-  function resetSearch() {
-    input.value = "";
-    filterProjects();
-    input.focus();
+    return matches.length;
   }
 
   function revealProject() {
     const slug = location.hash.slice(1);
     if (!slug || !projects.some((p) => p.slug === slug)) return;
-    if (!matches.some((p) => p.slug === slug)) {
-      input.value = "";
-      filterProjects();
-    }
+    if (!matches.some((p) => p.slug === slug)) resetSearch();
     show(matches.findIndex((p) => p.slug === slug));
-    section.scrollIntoView({ block: "nearest" });
+    projectSection.scrollIntoView({ block: "nearest" });
   }
 
-  section.hidden = false;
   narrow.addEventListener("change", () => show(position));
-  input.addEventListener("input", filterProjects);
-  clear.addEventListener("click", resetSearch);
-  empty.querySelector("button").addEventListener("click", resetSearch);
   prev.addEventListener("click", () => show(position - 1));
   next.addEventListener("click", () => show(position + 1));
-  section.addEventListener("keydown", (event) => {
-    if (matches.length < 2 || event.target === input || event.altKey || event.ctrlKey || event.metaKey) return;
+  projectSection.addEventListener("keydown", (event) => {
+    if (matches.length < 2 || event.altKey || event.ctrlKey || event.metaKey) return;
     const indices = { ArrowLeft: position - 1, ArrowRight: position + 1, Home: 0, End: matches.length - 1 };
     if (!Object.hasOwn(indices, event.key)) return;
     event.preventDefault();
@@ -593,27 +587,34 @@ function initProjects(projects) {
     selectArt(frames.get(position));
   });
 
-  filterProjects();
-  revealProject();
   window.addEventListener("hashchange", revealProject);
+  return { filter, revealProject };
+}
+
+function showPaperFallback() {
+  paperSection.hidden = false;
+  catalog.innerHTML = `<ol class="work-list"><li class="work"><span></span><div>${link(
+    "https://github.com/cole-dexter/research/tree/main/papers",
+    "view papers on github"
+  )}</div></li></ol>`;
 }
 
 async function init() {
   syncThemeColor();
   try {
     const [papersRes, projectsRes] = await Promise.all([
-      fetch("data/papers.json", { cache: "no-cache" }),
+      fetch("data/papers.json", { cache: "no-cache" }).catch(() => null),
       fetch("data/projects.json", { cache: "no-cache" }).catch(() => null),
     ]);
 
     const projData = projectsRes?.ok ? await projectsRes.json().catch(() => null) : null;
-    initProjects(Array.isArray(projData?.projects) ? projData.projects : []);
+    carousel = initProjects(Array.isArray(projData?.projects) ? projData.projects : []);
 
-    const data = await papersRes.json();
-    state.categories = Array.isArray(data.categories) ? data.categories : [];
+    const data = papersRes?.ok ? await papersRes.json().catch(() => null) : null;
+    state.categories = Array.isArray(data?.categories) ? data.categories : [];
     state.categories.sort((a, b) => a.label.localeCompare(b.label, "en"));
     const catLabels = new Map(state.categories.map((c) => [c.id, c.label]));
-    state.papers = (Array.isArray(data.papers) ? data.papers : []).map((p) => ({
+    state.papers = (Array.isArray(data?.papers) ? data.papers : []).map((p) => ({
       ...p,
       _search: buildSearchText(p, catLabels),
     }));
@@ -629,28 +630,32 @@ async function init() {
       urlCat === "all" || state.categories.some((c) => c.id === urlCat) ? urlCat : "all";
 
     render(false);
-    if (location.hash === "#research") updates.scrollIntoView();
-    if (location.hash === "#papers") document.getElementById("papers").scrollIntoView();
+    carousel?.revealProject();
 
-    function revealPaper() {
+    function revealTarget() {
       const id = window.location.hash.slice(1);
-      if (!id || !state.papers.some((p) => p.slug === id)) return;
-      if (!document.getElementById(id)) {
-        state.activeCategory = "all";
-        state.query = "";
-        searchInput.value = "";
-        render(true);
+      const section = [projectSection, updates, paperSection].find((el) => el.id === id);
+      if (section) {
+        if (section.hidden && state.query) resetSearch();
+        section.scrollIntoView();
+        return;
       }
+      if (!id || !state.papers.some((p) => p.slug === id)) return;
+      if (!document.getElementById(id)) resetSearch();
       const paper = document.getElementById(id);
-      paper.closest(".category-section").open = true;
+      const category = paper.closest(".category-section");
+      // A deep link needs the final layout before measuring its scroll position.
+      category.classList.add("jump");
+      category.open = true;
       paper.scrollIntoView();
+      category.classList.remove("jump");
     }
 
-    revealPaper();
-    window.addEventListener("hashchange", revealPaper);
+    revealTarget();
+    window.addEventListener("hashchange", revealTarget);
     updates.addEventListener("click", (event) => {
       const link = event.target.closest('a[href^="#"]');
-      if (link && link.hash === window.location.hash) revealPaper();
+      if (link && link.hash === window.location.hash) revealTarget();
     });
 
     window.addEventListener("load", () => {
@@ -659,10 +664,7 @@ async function init() {
     });
   } catch (err) {
     console.error(err);
-    catalog.innerHTML = `<ol class="work-list"><li class="work"><span></span><div>${link(
-      "https://github.com/cole-dexter/research/tree/main/papers",
-      "view papers on github"
-    )}</div></li></ol>`;
+    showPaperFallback();
   }
 }
 
