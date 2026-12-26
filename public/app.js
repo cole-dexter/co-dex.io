@@ -43,6 +43,7 @@ function buildSearchText(p, catLabels) {
     catLabels.get(p.category) || p.category || "",
     p.date || "",
     p.revisedAt || "",
+    p.revisionNote || "",
     p.revisedAt ? "revised" : "",
     p.scope || "",
     (p.venues || []).join(" "),
@@ -105,8 +106,7 @@ function renderItem(p) {
             </svg>
           </button>
         </div>
-        ${p.revisedAt ? `<p class="revision">revised <time datetime="${esc(p.revisedAt)}">${esc(p.revisedAt)}</time> · ${esc(p.revisionNote)}</p>` : ""}
-        ${p.scope ? `<p class="revision">${esc(p.scope)}</p>` : ""}
+        ${p.revisedAt ? `<p class="revision">revised <time datetime="${esc(p.revisedAt)}">${esc(p.revisedAt)}</time></p>` : ""}
         <div class="work-meta">
           ${subjects ? `<span class="work-info work-subj-desktop">${subjects}</span>` : ""}
           <span class="work-links">${links.join("")}</span>
