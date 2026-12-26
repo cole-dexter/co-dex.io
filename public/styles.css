@@ -448,16 +448,21 @@ a {
   margin-bottom: 0.75rem;
 }
 
-/* Unified Search + Category Filter Bar */
+/* Paper search */
 #projects, #research, #papers {
   scroll-margin-top: 1rem;
 }
 
 #catalog, .work, .category-section, .category-section summary, .work :focus {
-  scroll-margin-top: calc(var(--filter-height, 8rem) + 1rem);
+  scroll-margin-top: calc(var(--filter-height, 3rem) + 1rem);
 }
 
 .filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 0.75rem;
+  min-height: 2.6rem;
   position: sticky;
   top: 0;
   z-index: 2;
@@ -470,14 +475,6 @@ a {
 .filter-bar:focus-within,
 .project-filter:focus-within {
   border-color: var(--rule-strong);
-}
-
-.search-row {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0 0.75rem;
-  min-height: 2.6rem;
 }
 
 .search-prompt {
@@ -547,47 +544,8 @@ a {
   display: none;
 }
 
-.search-row.has-query .search-kbd {
+.filter-bar.has-query .search-kbd {
   display: none;
-}
-
-/* Integrated category row */
-.cat-nav {
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.15rem 1rem;
-  padding: 0.45rem 0.75rem 0.55rem;
-  border-top: 1px solid var(--rule);
-}
-
-.cat-btn {
-  padding: 0.2rem 0;
-  border: 0;
-  border-bottom: 1px solid transparent;
-  background: none;
-  font: inherit;
-  font-size: 0.88rem;
-  color: var(--muted);
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.cat-btn[aria-pressed="true"] {
-  color: var(--ink);
-  font-weight: 600;
-  border-bottom-color: var(--rule-strong);
-}
-
-.cat-btn.is-empty {
-  opacity: 0.38;
-}
-
-.cat-count {
-  color: var(--muted);
-  font-weight: 400;
-  margin-left: 0.25rem;
-  font-variant-numeric: tabular-nums;
 }
 
 /* Empty state */
@@ -929,7 +887,6 @@ a {
   .contact a:hover,
   .research-tabs button:hover,
   .theme-toggle:hover,
-  .cat-btn:hover,
   .category-section summary:hover .section-count,
   .search-clear:hover,
   .project-links a:hover,
@@ -967,11 +924,6 @@ a {
 
   .search-clear[hidden] {
     display: none;
-  }
-
-  .cat-btn {
-    min-height: 38px;
-    padding: 0.45rem 0.1rem;
   }
 
   .project-links a,
@@ -1024,33 +976,6 @@ a {
 
   .search-kbd {
     display: none;
-  }
-
-  /* Single-line horizontally scrollable category strip inside the filter bar */
-  .cat-nav {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    gap: 1.05rem;
-    padding: 0 0.75rem;
-    --left: black;
-    --right: black;
-    mask-image: linear-gradient(to right, var(--left), black 1.5rem, black calc(100% - 1.5rem), var(--right));
-  }
-
-  .cat-nav.fade-left { --left: transparent; }
-  .cat-nav.fade-right { --right: transparent; }
-
-  .cat-nav::-webkit-scrollbar {
-    display: none;
-  }
-
-  .cat-btn {
-    flex: 0 0 auto;
-    padding: 0.5rem 0 0.55rem;
-    margin-bottom: -1px;
-    font-size: 0.88rem;
   }
 
   .category-section + .category-section {
