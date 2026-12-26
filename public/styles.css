@@ -583,22 +583,25 @@ a {
   color: var(--ink);
 }
 
-.section-count {
+.category-section .section-label {
   position: relative;
+  padding-left: 1.75rem;
+}
+
+.section-count {
   flex: none;
-  padding-right: 1.75rem;
   font-size: 0.86rem;
   font-weight: 400;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
 
-/* The native summary already announces the expanded state. */
+/* Anchor the indicator to the heading, using the count's color and hover state. */
 .section-count::before,
 .section-count::after {
   content: "";
   position: absolute;
-  right: 0.1rem;
+  left: 0.1rem;
   top: 50%;
   width: 0.75rem;
   border-top: 1px solid currentColor;
@@ -1117,8 +1120,8 @@ a {
     content-visibility: visible;
   }
 
-  .section-count {
-    padding-right: 0;
+  .category-section .section-label {
+    padding-left: 0;
   }
 
   .category-section summary {
