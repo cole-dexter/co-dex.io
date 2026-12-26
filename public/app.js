@@ -415,85 +415,205 @@ const PROJECT_ART = {
     </g>`,
 };
 
-function renderProjects(projects) {
-  projectList.innerHTML = projects
-    .map((proj) => {
-      const primaryUrl = proj.links?.live || proj.links?.github || proj.links?.downloads;
-      const name = esc(proj.name);
-      const art = PROJECT_ART[proj.icon];
-      const blurb = proj.tagline || proj.description || "";
-      const links = [
-        proj.links?.live && link(proj.links.live, "live"),
-        proj.links?.downloads && link(proj.links.downloads, "downloads"),
-        proj.links?.github && link(proj.links.github, "github"),
-      ].filter(Boolean);
+function projectCard(proj) {
+  const primaryUrl = proj.links?.live || proj.links?.github || proj.links?.downloads;
+  const name = esc(proj.name);
+  const art = PROJECT_ART[proj.icon];
+  const blurb = proj.tagline || proj.description || "";
+  const links = [
+    proj.links?.live && link(proj.links.live, "live"),
+    proj.links?.downloads && link(proj.links.downloads, "downloads"),
+    proj.links?.github && link(proj.links.github, "github"),
+  ].filter(Boolean);
 
-      return `
-        <li class="project" id="${esc(proj.slug)}">
-          ${art ? `<svg class="project-art" viewBox="0 0 192 44" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">${art}</svg>` : ""}
-          ${primaryUrl
-            ? `<a class="project-name" href="${esc(primaryUrl)}" target="_blank" rel="noopener noreferrer">${name}</a>`
-            : `<span class="project-name">${name}</span>`}
-          ${blurb ? `<p class="project-desc">${esc(blurb)}</p>` : ""}
-          <div class="project-foot">
-            <span class="project-links">${links.join("")}</span>
-            ${proj.stack ? `<span class="project-stack">${esc(proj.stack)}</span>` : ""}
-          </div>
-        </li>`;
-    })
-    .join("");
+  return `
+    <div class="project">
+      ${art ? `<svg class="project-art" viewBox="0 0 192 44" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">${art}</svg>` : ""}
+      ${primaryUrl
+        ? `<a class="project-name" href="${esc(primaryUrl)}" target="_blank" rel="noopener noreferrer">${name}</a>`
+        : `<span class="project-name">${name}</span>`}
+      ${blurb ? `<p class="project-desc">${esc(blurb)}</p>` : ""}
+      <div class="project-foot">
+        <span class="project-links">${links.join("")}</span>
+        ${proj.stack ? `<span class="project-stack">${esc(proj.stack)}</span>` : ""}
+      </div>
+    </div>`;
 }
 
-const FEATURED_LIMIT = 3;
-
 function initProjects(projects) {
-  if (!projects.length) {
-    document.getElementById("projects").hidden = true;
-    return;
-  }
-
-  const views = document.querySelector(".project-views");
-  const [featured, all] = views.querySelectorAll("button");
-  const filter = document.querySelector(".project-filter");
+  if (!projects.length) return;
+  const section = document.getElementById("projects");
   const input = document.getElementById("project-search");
+  const clear = document.getElementById("project-clear");
   const status = document.getElementById("project-status");
+  const empty = document.getElementById("project-empty");
+  const prev = document.getElementById("project-prev");
+  const next = document.getElementById("project-next");
+  const narrow = window.matchMedia("(max-width: 560px)");
   const searchText = projects.map((p) =>
     normalizeSearch([p.name, p.slug, p.tagline || p.description, p.stack].join(" "))
   );
+  let matches = [];
+  let position = 0;
+  const wrap = (i) => ((i % matches.length) + matches.length) % matches.length;
+
+  // Keep adjacent cards moving in the same direction across the last/first seam.
+  // Only the data index wraps. One extra card on each side fades in during a drag.
+  const frames = new Map();
+  function placeCards(drag = 0) {
+    for (const [i, frame] of frames) {
+      const slot = i - position + drag;
+      frame.style.setProperty("--slot", slot);
+      frame.style.zIndex = Math.round(100 - Math.abs(slot) * 10);
+    }
+  }
+
+  function createFrame(i) {
+    const p = matches[wrap(i)];
+    const frame = document.createElement("li");
+    frame.className = "project-frame";
+    frame.innerHTML = `${projectCard(p)}
+      <button type="button" class="select-project" tabindex="-1"
+        title="Show ${esc(p.name)}" aria-label="Show ${esc(p.name)}"></button>`;
+    projectList.append(frame);
+    frames.set(i, frame);
+    return frame;
+  }
+
+  function show(index) {
+    if (!matches.length) return;
+    position = index;
+    const current = wrap(position);
+    status.innerHTML = `${current + 1} of ${matches.length}<span class="sr-only">, ${esc(matches[current].name)}</span>`;
+
+    const radius = matches.length >= 5 && !narrow.matches ? 2 : matches.length > 1 ? 1 : 0;
+    const buffer = radius ? radius + 1 : 0;
+    projectList.style.setProperty("--radius", radius);
+    for (const [i, frame] of frames) {
+      if (Math.abs(i - position) <= buffer) continue;
+      frame.remove();
+      frames.delete(i);
+    }
+    for (let i = position - buffer; i <= position + buffer; i++) {
+      const frame = frames.get(i) || createFrame(i);
+      const offset = i - position;
+      frame.inert = Math.abs(offset) > radius;
+      frame.dataset.offset = offset;
+      // Only the centered card owns the deep link and interactive project links.
+      const card = frame.firstElementChild;
+      card.inert = offset !== 0;
+      if (!offset) card.id = matches[current].slug;
+      else card.removeAttribute("id");
+    }
+    placeCards();
+  }
 
   function filterProjects() {
     const terms = normalizeSearch(input.value).split(/\s+/).filter(Boolean);
-    const matches = projects.filter((_, i) => terms.every((term) => searchText[i].includes(term)));
-    renderProjects(matches);
-    const count = matches.length ? `${matches.length} of ${projects.length}` : "no matches";
-    status.textContent = terms.length ? count : "";
+    matches = projects.filter((_, i) => terms.every((term) => searchText[i].includes(term)));
+    clear.hidden = !input.value;
+    empty.hidden = matches.length > 0;
+    prev.disabled = next.disabled = matches.length <= 1;
+    projectList.hidden = !matches.length;
+    frames.clear();
+    projectList.replaceChildren();
+    position = 0;
+    if (matches.length) show(0);
+    else status.textContent = "0 matches";
   }
 
-  function setView(showAll) {
-    featured.setAttribute("aria-pressed", String(!showAll));
-    all.setAttribute("aria-pressed", String(showAll));
-    projectList.classList.toggle("is-index", showAll);
-    filter.hidden = !showAll;
-    if (showAll) filterProjects();
-    else renderProjects(projects.slice(0, FEATURED_LIMIT));
+  function resetSearch() {
+    input.value = "";
+    filterProjects();
+    input.focus();
   }
 
   function revealProject() {
     const slug = location.hash.slice(1);
     if (!slug || !projects.some((p) => p.slug === slug)) return;
-    if (!document.getElementById(slug)) {
+    if (!matches.some((p) => p.slug === slug)) {
       input.value = "";
-      setView(true);
+      filterProjects();
     }
-    document.getElementById(slug).scrollIntoView();
+    show(matches.findIndex((p) => p.slug === slug));
+    section.scrollIntoView({ block: "nearest" });
   }
 
-  document.getElementById("projects-count").textContent = projects.length;
-  views.hidden = projects.length <= FEATURED_LIMIT;
-  featured.addEventListener("click", () => setView(false));
-  all.addEventListener("click", () => setView(true));
+  section.hidden = false;
+  narrow.addEventListener("change", () => show(position));
   input.addEventListener("input", filterProjects);
-  setView(false);
+  clear.addEventListener("click", resetSearch);
+  empty.querySelector("button").addEventListener("click", resetSearch);
+  prev.addEventListener("click", () => show(position - 1));
+  next.addEventListener("click", () => show(position + 1));
+  section.addEventListener("keydown", (event) => {
+    if (matches.length < 2 || event.target === input || event.altKey || event.ctrlKey || event.metaKey) return;
+    const indices = { ArrowLeft: position - 1, ArrowRight: position + 1, Home: 0, End: matches.length - 1 };
+    if (!Object.hasOwn(indices, event.key)) return;
+    event.preventDefault();
+    const focusCard = projectList.contains(event.target);
+    show(indices[event.key]);
+    if (focusCard) frames.get(position).querySelector("a")?.focus({ preventScroll: true });
+  });
+
+  // Capture only horizontal drags. Vertical gestures still scroll the page.
+  let start = null;
+  let drag = 0;
+  projectList.addEventListener("dragstart", (event) => event.preventDefault());
+  projectList.addEventListener("pointerdown", (event) => {
+    if (!event.isPrimary || event.button !== 0) return;
+    drag = 0;
+    if (matches.length > 1) {
+      start = event.clientX;
+      event.target.setPointerCapture(event.pointerId);
+    }
+  });
+  projectList.addEventListener("pointermove", (event) => {
+    if (start === null || !event.isPrimary || !frames.size) return;
+    const dx = event.clientX - start;
+    if (!projectList.classList.contains("dragging") && Math.abs(dx) < 6) return;
+    projectList.setPointerCapture(event.pointerId);
+    projectList.classList.add("dragging");
+    drag = Math.max(-1, Math.min(1, dx / (frames.get(position).offsetWidth * 0.8)));
+    placeCards(drag);
+  });
+  function finishDrag(event) {
+    if (start === null || !event.isPrimary) return;
+    start = null;
+    projectList.classList.remove("dragging");
+    if (event.type === "pointerup" && Math.abs(drag) > 0.2) show(position - Math.sign(drag));
+    else placeCards();
+  }
+  projectList.addEventListener("pointerup", finishDrag);
+  projectList.addEventListener("pointercancel", finishDrag);
+  projectList.addEventListener("click", (event) => {
+    if (drag && event.detail) {
+      event.preventDefault();
+      return;
+    }
+    const frame = event.target.closest(".project-frame");
+    if (frame && frame.dataset.offset !== "0") show(position + Number(frame.dataset.offset));
+  });
+
+  // Treat a trackpad swipe and its momentum as one step.
+  let wheel = 0;
+  let wheelEnd;
+  projectList.addEventListener("wheel", (event) => {
+    if (matches.length < 2 || event.ctrlKey || Math.abs(event.deltaY) >= Math.abs(event.deltaX)) return;
+    event.preventDefault();
+    clearTimeout(wheelEnd);
+    wheelEnd = setTimeout(() => { wheel = 0; }, 150);
+    if (Math.abs(wheel) >= 36) return;
+    wheel += event.deltaX;
+    if (Math.abs(wheel) >= 36) show(position + Math.sign(wheel));
+  }, { passive: false });
+
+  window.addEventListener("beforeprint", () => {
+    projectList.innerHTML = matches.map((p) => `<li>${projectCard(p)}</li>`).join("");
+  });
+  window.addEventListener("afterprint", () => projectList.replaceChildren(...frames.values()));
+
+  filterProjects();
   revealProject();
   window.addEventListener("hashchange", revealProject);
 }
@@ -511,6 +631,7 @@ async function init() {
 
     const data = await papersRes.json();
     state.categories = Array.isArray(data.categories) ? data.categories : [];
+    state.categories.sort((a, b) => a.label.localeCompare(b.label, "en"));
     const catLabels = new Map(state.categories.map((c) => [c.id, c.label]));
     state.papers = (Array.isArray(data.papers) ? data.papers : []).map((p) => ({
       ...p,

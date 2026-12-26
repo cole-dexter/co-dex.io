@@ -5,7 +5,7 @@ Source for [co-dex.io](https://co-dex.io), the published research portfolio of [
 ## Overview
 
 - Static HTML, CSS, and JavaScript with no build step.
-- Categorized publication catalog (`convex geometry`, `combinatorics`, `number theory`, `graph theory`, `computer science`, `quantum information`, `quantitative biology`, `analysis`, `astrophysics`, `climate science`, `agricultural statistics`, `geophysics`) loaded from `public/data/papers.json`.
+- Publication catalog loaded from `public/data/papers.json`. Filters and sections use alphabetical category order, with the newest papers first in each section.
 - Direct links to joint PDFs (`/papers/<slug>.pdf`), public/arXiv-format editions (`/papers/arxiv/<slug>.pdf`), alphaXiv records, companion notes, and Lean 4 formal proofs. Sole-author publications can instead link one published PDF without a fabricated joint edition.
 - KaTeX mathematical typesetting, URL-synced category filtering (`?cat=<id>`), paper deep-links (`#<slug>`), and monochrome light / OLED dark themes.
 
@@ -32,9 +32,9 @@ python3 -m http.server 8080 --directory public
 
 ## Adding projects
 
-Add a record to `public/data/projects.json` with a unique `slug`, a `name`, a short `tagline` and at least one link under `links` (`live`, `github` or `downloads`). The first three entries appear as featured cards. Put new projects first to feature them or append them to keep the current selection.
+Add a record to `public/data/projects.json` with a unique `slug`, a `name`, a short `tagline` and at least one link under `links` (`live`, `github` or `downloads`). The carousel starts with the first project in the file and loops in both directions. The centered card opens the project and includes its individual links.
 
-The **all** view appears automatically when there are more than three entries. It searches names, slugs, descriptions and the optional `stack` field. Link directly to any project with `/#<slug>`. Artwork is optional. To add an illustration, set `icon` to a key in `PROJECT_ART` in `public/app.js`.
+Visitors can select a side card, swipe, drag, use the arrow buttons or navigate with the arrow keys, Home and End. Search matches words across the name, slug, tagline and optional `stack` field. Link directly to any project with `/#<slug>`. Artwork is optional. To add an illustration, set `icon` to a key in `PROJECT_ART` in `public/app.js`.
 
 ## Publication updates
 
