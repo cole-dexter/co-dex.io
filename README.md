@@ -16,6 +16,7 @@ public/
   index.html            # Portfolio page
   styles.css            # Monochrome light / OLED dark stylesheet
   app.js                # Category filtering, KaTeX rendering, theme toggle
+  project-art.js        # Project illustrations and animations
   data/papers.json      # Publication metadata
   data/projects.json    # Projects in display order
   papers/               # Joint, arXiv-format, and archived PDFs
@@ -34,7 +35,7 @@ python3 -m http.server 8080 --directory public
 
 Add a record to `public/data/projects.json` with a unique `slug`, a `name`, a short `tagline` and at least one link under `links` (`live`, `pypi`, `github` or `downloads`). The carousel starts with the first project in the file and loops in both directions. The centered card opens the project and includes its individual links.
 
-Visitors can select a side card, swipe, drag, use the arrow buttons or navigate with the arrow keys, Home and End. Search matches words across the name, slug, tagline and optional `stack` field. Link directly to any project with `/#<slug>`. Artwork is optional. To add an illustration, set `icon` to a key in `PROJECT_ART` in `public/app.js`.
+Visitors can select a side card, swipe, drag, use the arrow buttons or navigate with the arrow keys, Home and End. Search matches words across the name, slug, tagline and optional `stack` field. Link directly to any project with `/#<slug>`. Artwork is optional. To add an illustration, set `icon` to a key in `PROJECT_ART` in `public/project-art.js`. An optional matching entry in `scenes` plays once when the card centers. Hovering or focusing the card replays the animation. Visitors who prefer reduced motion see the still illustration.
 
 ## Publication updates
 

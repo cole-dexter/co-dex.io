@@ -3,6 +3,8 @@
  * List same-day papers newest first in public/data/papers.json.
  */
 
+import { PROJECT_ART, projectMotion } from "./project-art.js?v=20261226-8";
+
 const projectList = document.getElementById("project-list");
 const searchRow = document.getElementById("search-row");
 const searchInput = document.getElementById("paper-search");
@@ -363,75 +365,6 @@ document.getElementById("theme-toggle").addEventListener("click", () => {
   } catch {}
 });
 
-const PROJECT_ART = {
-  morpho: `
-    <path opacity=".4" stroke-dasharray="2 3" d="M0 30Q15 12 30 24C46 36 23 44 24 31S45 17 57 22"/>
-    <path d="M86 23C81 12 51-6 58 10Q60 22 70 24C56 32 70 50 81 35L86 25M70 24l17-1M59 7l25 15M69 38l15-14"/>
-    <path d="M88 23Q99 6 114 4v7h-5v6h-6v6H89l13 4v6h5v6q-9 4-18-14M90 22l18-12M88 18q-1-7-6-10m6 10q1-7 6-10"/>
-    <ellipse cx="87.5" cy="25" rx="1.5" ry="8" fill="currentColor"/>
-    <g class="pixels">
-      <path d="M116 13h5v5h-5zM108 21h5v5h-5zM116 30h4v4h-4zM131 23h4v4h-4zM145 9h3v3h-3z"/>
-      <path fill="currentColor" stroke="none" d="M122 3h4v4h-4zM125 20h3v3h-3zM132 10h3v3h-3zM127 35h3v3h-3zM143 29h3v3h-3zM151 17h2v2h-2zM160 34h2v2h-2zM171 11h2v2h-2z"/>
-    </g>`,
-  document: `
-    <g opacity=".4">
-      <path d="M8 11h28M0 16h36M13 21h17M5 26h31M19 31h17M42 21h20m-5-5 5 5-5 5M140 21h17m-5-5 5 5-5 5"/>
-      <path d="M72 7h-4v35h29v-4M164 9h26v19h-13l-6 6v-6h-7zM169 15h16m-16 6h11"/>
-    </g>
-    <path d="M73 2h21l8 8v27H73zM94 2v8h8M78 9h11m-11 5h19M78 19h19v13H78zM78 25h19M85 19v13"/>
-    <path d="M108 13h27v17h-16l-6 6v-6h-5z"/>
-    <path class="trend" pathLength="100" stroke-width="1.7" d="M116 21l4 4 7-8"/>`,
-  bellwater: `
-    <g opacity=".35">
-      <circle cx="136" cy="16" r="11"/>
-      <path d="M0 29h192M0 33h25m93 0h38m8 0h28M130 37h16m8 0h26M15 10q3-2 6 1 2-4 6-3M109 9q3-2 5 1 2-3 5-2"/>
-      <path d="M112 29v-7h8v-5h5v12m22 0v-5h7v-4h8v9m8 0V8l18 7h-18m12 0v6"/>
-    </g>
-    <g fill="var(--bg)">
-      <path d="M16 32V21l10-6 10 6v11m0 0V19h14v13m14 0V17h12l7 6v9"/>
-      <path d="M50 32V11L57 2l7 9v21M48 11h18"/>
-      <circle cx="57" cy="17" r="4.5"/>
-      <path d="M79 34V21q0-3 3-3h25q3 0 3 3v13zM79 21h31M79 29h31M87 21v13m6-13v8m6-8v8m6-8v8M91 18l4-4 4 4"/>
-    </g>
-    <path class="clock-hands" d="M57 14v3l2 1"/>
-    <path d="M0 32h79m-58-9v5m5-5v5m5-5v5m12-6v6m14-3v7m13-11v7M8 43q25-7 71-7h33M43 43q16-5 36-5h33"/>
-    <path d="M8 32V22m0 5-4-4m4 2 4-5M116 36v-8m0 6-4-4m4 1 5-6"/>
-    <path d="M3 24a5 5 0 0 1 0-8 6 6 0 0 1 11 1 5 5 0 0 1-1 8M111 27a5 5 0 0 1 1-7 5 5 0 0 1 9 2 5 5 0 0 1 0 7"/>`,
-  audit: `
-    <g opacity=".35">
-      <path d="M0 31l18-10 12 4 11-2 16 8m86 0 17-10 9 2 10-7 13 5M0 37h192M27 41h33m17 0h40m22 0h25"/>
-      <circle cx="111" cy="13" r="9"/>
-      <path d="M42 31v-9m8 9V16m17 15V13m8 18V20m8 11v-7m8 7v-5m10 5v-5m8 5v-7m8 7V20m8 11V13m17 18V16m8 15v-9"/>
-    </g>
-    <path d="M0 31h192M56 36V2h5v34m70 0V2h5v34M54 36h9m66 0h9M56 10h5m-5 8h5m-5 8h5m70-16h5m-5 8h5m-5 8h5"/>
-    <path class="trend" pathLength="100" d="M0 30Q42 30 58.5 4Q96 49 133.5 4Q150 30 192 30"/>`,
-  voyager: `
-    <g opacity=".35">
-      <ellipse cx="49" cy="23" rx="34" ry="10" transform="rotate(-14 49 23)"/>
-      <path d="M1 40Q52 19 191 6" stroke-dasharray="2 4"/>
-      <path d="M96 9h5m-2.5-2.5v5M162 33h5m-2.5-2.5v5M13 7h3m-1.5-1.5v3"/>
-    </g>
-    <circle cx="49" cy="23" r="13" fill="var(--bg)"/>
-    <path d="M41 13q16 7 8 23M15 31q4 12 57-6"/>
-    <g class="probe">
-      <g transform="translate(120 15) rotate(-9)">
-        <path d="M-8 0h23M-5-4v8M-2-7v14M-2-7Q12 0-2 7M3 0l7 6"/>
-        <path d="M-10-2h5v4h-5z" fill="currentColor"/>
-      </g>
-    </g>`,
-  novum: `
-    <path d="M0 8H192M0 22H192M0 36H192" stroke-dasharray="1 4" opacity=".35"/>
-    <path d="M0 32L24 23 39 26 68 13 85 22 111 17 130 23 158 10 192 15" opacity=".3"/>
-    <path class="trend" pathLength="100" d="M0 38L24 30 39 35 68 21 85 29 111 11 130 17 158 5 174 10 192 3"/>
-    <g fill="currentColor"><circle cx="68" cy="21" r="1.7"/><circle cx="111" cy="11" r="1.7"/><circle cx="158" cy="5" r="1.7"/></g>`,
-  climate: `
-    <g class="contours">
-      ${Array.from({ length: 12 }, (_, i) => `
-        <path transform="translate(0 ${i * 5 - 28})" opacity="${i % 4 ? .4 : 1}"
-          d="M-30 10C12 53 40 -15 68 12S112 50 136 16S185 9 225 24"/>`).join("")}
-    </g>`,
-};
-
 function projectCard(proj) {
   const primaryUrl = proj.links?.live || proj.links?.pypi || proj.links?.github || proj.links?.downloads;
   const name = esc(proj.name);
@@ -446,7 +379,7 @@ function projectCard(proj) {
 
   return `
     <div class="project">
-      ${art ? `<svg class="project-art" viewBox="0 0 192 44" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">${art}</svg>` : ""}
+      ${art ? `<svg class="project-art" data-icon="${esc(proj.icon)}" viewBox="-2 -2 196 48" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">${art}</svg>` : ""}
       ${primaryUrl
         ? `<a class="project-name" href="${esc(primaryUrl)}" target="_blank" rel="noopener noreferrer">${name}</a>`
         : `<span class="project-name">${name}</span>`}
@@ -467,6 +400,7 @@ function initProjects(projects) {
   const empty = document.getElementById("project-empty");
   const prev = document.getElementById("project-prev");
   const next = document.getElementById("project-next");
+  const selectArt = projectMotion(projectList);
   const narrow = window.matchMedia("(max-width: 560px)");
   const searchText = projects.map((p) =>
     normalizeSearch([p.name, p.slug, p.tagline || p.description, p.stack].join(" "))
@@ -524,6 +458,7 @@ function initProjects(projects) {
       else card.removeAttribute("id");
     }
     placeCards();
+    selectArt(frames.get(position));
   }
 
   function filterProjects() {
@@ -537,7 +472,10 @@ function initProjects(projects) {
     projectList.replaceChildren();
     position = 0;
     if (matches.length) show(0);
-    else status.textContent = "0 matches";
+    else {
+      selectArt(null);
+      status.textContent = "0 matches";
+    }
   }
 
   function resetSearch() {
@@ -627,9 +565,13 @@ function initProjects(projects) {
   }, { passive: false });
 
   window.addEventListener("beforeprint", () => {
+    selectArt(null);
     projectList.innerHTML = matches.map((p) => `<li>${projectCard(p)}</li>`).join("");
   });
-  window.addEventListener("afterprint", () => projectList.replaceChildren(...frames.values()));
+  window.addEventListener("afterprint", () => {
+    projectList.replaceChildren(...frames.values());
+    selectArt(frames.get(position));
+  });
 
   filterProjects();
   revealProject();
