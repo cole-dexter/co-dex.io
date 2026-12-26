@@ -646,6 +646,7 @@
     {
       "slug": "planar-triangulation-inequality",
       "title": "The planar Brunn–Minkowski inequality for triangulation counts",
+      "shortTitle": "Planar Brunn–Minkowski for triangulation counts",
       "authors": [
         "Cole Dexter",
         "GPT 6.2 Astra"
@@ -780,6 +781,7 @@
       "slug": "qutrit-bell-schmidt-number",
       "featured": true,
       "title": "Two-block positivity and Schmidt number for Bell-diagonal qutrit pairs",
+      "shortTitle": "Schmidt number for Bell-diagonal qutrit pairs",
       "authors": [
         "Cole Dexter",
         "GPT 6.2 Astra"
@@ -812,6 +814,7 @@
     {
       "slug": "renyi-subadditivity-rank-thresholds",
       "title": "Sharp joint-rank thresholds for Rényi subadditivity and entanglement distribution",
+      "shortTitle": "Joint-rank thresholds for Rényi subadditivity",
       "authors": [
         "Cole Dexter",
         "GPT 6.2 Astra"
@@ -847,6 +850,7 @@
     {
       "slug": "minmax-scenario-completion",
       "title": "A tight approximation threshold for worst-case total completion time under scenarios",
+      "shortTitle": "Worst-case total completion time under scenarios",
       "authors": [
         "Cole Dexter",
         "GPT 6.2 Astra"

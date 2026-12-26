@@ -73,8 +73,6 @@ function getQueryMatches() {
 
 function renderItem(p) {
   const title = esc(p.title);
-  const titleContent = p.featured ? `<mark>${title}</mark>` : title;
-  const description = p.featured ? ' aria-describedby="featured-description"' : "";
 
   const links = [
     link(p.links.pdf, p.edition === "sole-author" ? "published pdf" : "joint pdf"),
@@ -101,7 +99,7 @@ function renderItem(p) {
           <span>${subjects}</span>
         </div>
         <div class="title-row">
-          <a class="work-title" href="${esc(p.links.pdf)}" target="_blank" rel="noopener noreferrer"${description}>${titleContent}</a>
+          <a class="work-title" href="${esc(p.links.pdf)}" target="_blank" rel="noopener noreferrer">${title}</a>
           <button class="copy-link" type="button" aria-label="Copy link to ${title}" title="Copy paper link">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
               <path d="M10 14l4-4M8 11l-3 3a4 4 0 0 0 5.7 5.7l3-3M16 13l3-3a4 4 0 0 0-5.7-5.7l-3 3"/>
@@ -186,19 +184,92 @@ function renderNav(queryMatches) {
   updateFilterLayout();
 }
 
-function renderRecentPapers() {
-  // Use the full date-sorted catalog, independent of the current filters.
-  const recent = state.papers.slice(0, 5);
+function initResearchLists() {
+  if (!state.papers.length) return;
+  const lists = updates.querySelector(".research-lists");
+  const tabs = [...updates.querySelectorAll('[role="tab"]')];
+  const panels = [...lists.children];
   const dateLabel = new Intl.DateTimeFormat("en-US", {
     month: "short", day: "numeric", timeZone: "UTC",
   });
-  updates.querySelector("ul").innerHTML = recent.map((p) => `
-    <li>
-      <time datetime="${esc(p.date)}">${dateLabel.format(new Date(p.date)).toLowerCase()}</time>
-      <a href="#${esc(p.slug)}" title="${esc(p.title)}">${esc(p.shortTitle || p.title)}</a>
-    </li>`).join("");
-  updates.hidden = !recent.length;
+
+  // Both lists use the full date-sorted catalog, independent of search and filters.
+  const featured = state.papers.filter((p) => p.featured);
+  [state.papers, featured].forEach((papers, i) => {
+    panels[i].querySelector("ul").innerHTML = papers.slice(0, 5).map((p) => `
+      <li>
+        <time datetime="${esc(p.date)}">${dateLabel.format(new Date(p.date)).toLowerCase()}</time>
+        <a href="#${esc(p.slug)}" title="${esc(p.title)}">${esc(p.shortTitle || p.title)}</a>
+      </li>`).join("");
+  });
+  updates.hidden = false;
   renderMath(updates);
+  if (!featured.length) {
+    tabs[1].hidden = panels[1].hidden = true;
+    return;
+  }
+
+  // Keep only the selected panel in the tab order and accessibility tree.
+  let active = 0;
+  function select(index) {
+    if (index === active) return;
+    active = index;
+    tabs.forEach((tab, i) => {
+      tab.setAttribute("aria-selected", String(i === active));
+      tab.tabIndex = i === active ? 0 : -1;
+      panels[i].inert = i !== active;
+    });
+  }
+
+  function goTo(index) {
+    select(index);
+    lists.scrollTo({ left: index * lists.clientWidth });
+  }
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => goTo(i));
+    tab.addEventListener("keydown", (event) => {
+      const next = { ArrowLeft: 1 - i, ArrowRight: 1 - i, Home: 0, End: 1 };
+      if (!Object.hasOwn(next, event.key) || event.altKey || event.metaKey || event.ctrlKey) return;
+      event.preventDefault();
+      tabs[next[event.key]].focus();
+      goTo(next[event.key]);
+    });
+  });
+
+  // Follow native touch and trackpad swipes when the list snaps into place.
+  lists.addEventListener("scroll", () => {
+    if (lists.scrollLeft <= 1) select(0);
+    else if (lists.scrollLeft >= lists.scrollWidth - lists.clientWidth - 1) select(1);
+  });
+
+  // Let a mouse drag the same strip without following a paper link on release.
+  let start;
+  lists.addEventListener("dragstart", (event) => event.preventDefault());
+  lists.addEventListener("pointerdown", (event) => {
+    if (event.pointerType !== "mouse" || event.button !== 0) return;
+    start = { x: event.clientX, index: active };
+    event.target.setPointerCapture(event.pointerId);
+  });
+  lists.addEventListener("pointermove", (event) => {
+    if (!start || event.pointerType !== "mouse") return;
+    const dx = event.clientX - start.x;
+    if (Math.abs(dx) < 6 && !lists.classList.contains("dragging")) return;
+    lists.setPointerCapture(event.pointerId);
+    lists.classList.add("dragging");
+    lists.scrollLeft = start.index * lists.clientWidth - dx;
+  });
+  function finishDrag(event) {
+    if (!start || event.pointerType !== "mouse") return;
+    const { x, index } = start;
+    start = null;
+    if (!lists.classList.contains("dragging")) return;
+    const dx = x - event.clientX;
+    lists.classList.remove("dragging");
+    goTo(event.type === "pointerup" && Math.abs(dx) > 40 ? (dx > 0 ? 1 : 0) : index);
+  }
+  lists.addEventListener("pointerup", finishDrag);
+  lists.addEventListener("pointercancel", finishDrag);
 }
 
 function renderMath(element = catalog) {
@@ -272,8 +343,7 @@ function render(updateUrl = true) {
         : `no matching papers — <button type="button" class="empty-action" data-action="clear-all">clear</button>`;
     catalog.innerHTML = `<div class="empty-state">${msg}</div>`;
   } else {
-    catalog.innerHTML =
-      `<span id="featured-description" hidden>Featured paper</span>` + sections.join("");
+    catalog.innerHTML = sections.join("");
     renderMath();
   }
 
@@ -609,7 +679,7 @@ async function init() {
       _search: buildSearchText(p, catLabels),
     }));
     state.papers.sort((a, b) => b.date.localeCompare(a.date));
-    renderRecentPapers();
+    initResearchLists();
 
     searchInput.placeholder = `search ${state.papers.length} papers...`;
 
@@ -621,6 +691,7 @@ async function init() {
       urlCat === "all" || state.categories.some((c) => c.id === urlCat) ? urlCat : "all";
 
     render(false);
+    if (location.hash === "#research") updates.scrollIntoView();
 
     function revealPaper() {
       const id = window.location.hash.slice(1);
