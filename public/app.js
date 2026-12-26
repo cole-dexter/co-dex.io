@@ -18,6 +18,7 @@ const state = {
   categories: [],
   papers: [],
   activeCategory: "all",
+  openCategories: new Set(),
   query: "",
 };
 
@@ -296,6 +297,14 @@ function syncUrl() {
   window.history.replaceState(null, "", next);
 }
 
+// Searching or filtering opens matches temporarily. Keep the visitor's choices
+// for when they return to the full catalog.
+catalog.addEventListener("toggle", ({ target }) => {
+  if (!target.matches(".category-section") || state.query.trim() || state.activeCategory !== "all") return;
+  if (target.open) state.openCategories.add(target.id);
+  else state.openCategories.delete(target.id);
+}, true);
+
 function render(updateUrl = true) {
   const queryMatches = getQueryMatches();
   const hasQuery = state.query.trim().length > 0;
@@ -323,16 +332,18 @@ function render(updateUrl = true) {
     .map((cat) => {
       const items = queryMatches.filter((p) => p.category === cat.id);
       if (items.length === 0) return "";
+      const id = `cat-${cat.id}`;
+      const open = hasQuery || state.activeCategory !== "all" || state.openCategories.has(id);
       return `
-        <section class="category-section" id="cat-${esc(cat.id)}" aria-labelledby="heading-${esc(
-        cat.id
-      )}">
-          <div class="section-header">
-            <h2 class="section-label" id="heading-${esc(cat.id)}">${esc(cat.label)}</h2>
-            <span class="section-count">${items.length}</span>
-          </div>
+        <details class="category-section" id="${esc(id)}"${open ? " open" : ""}>
+          <summary>
+            <h3 class="section-label" id="heading-${esc(cat.id)}">
+              ${esc(cat.label)}
+              <span class="section-count">${items.length}<span class="sr-only"> ${items.length === 1 ? "paper" : "papers"}</span></span>
+            </h3>
+          </summary>
           <ol class="work-list">${items.map(renderItem).join("")}</ol>
-        </section>`;
+        </details>`;
     })
     .filter(Boolean);
 
@@ -694,6 +705,7 @@ async function init() {
 
     render(false);
     if (location.hash === "#research") updates.scrollIntoView();
+    if (location.hash === "#papers") document.getElementById("papers").scrollIntoView();
 
     function revealPaper() {
       const id = window.location.hash.slice(1);
@@ -704,7 +716,9 @@ async function init() {
         searchInput.value = "";
         render(true);
       }
-      document.getElementById(id)?.scrollIntoView();
+      const paper = document.getElementById(id);
+      paper.closest(".category-section").open = true;
+      paper.scrollIntoView();
     }
 
     revealPaper();

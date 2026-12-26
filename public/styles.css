@@ -453,7 +453,7 @@ a {
   scroll-margin-top: 1rem;
 }
 
-#catalog, .work, .category-section, .work :focus {
+#catalog, .work, .category-section, .category-section summary, .work :focus {
   scroll-margin-top: calc(var(--filter-height, 8rem) + 1rem);
 }
 
@@ -463,7 +463,7 @@ a {
   z-index: 2;
   background: var(--bg);
   border: 1px solid var(--rule);
-  margin-bottom: 2.25rem;
+  margin-bottom: 1.25rem;
   transition: border-color 120ms ease;
 }
 
@@ -610,8 +610,41 @@ a {
 }
 
 /* Category sections */
-.category-section + .category-section {
-  margin-top: 2.5rem;
+.category-section {
+  border-top: 1px solid var(--rule);
+}
+
+.category-section summary {
+  display: block;
+  cursor: pointer;
+}
+
+.category-section summary::-webkit-details-marker {
+  display: none;
+}
+
+.category-section .section-label {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-height: 44px;
+  padding: 0.55rem 0;
+}
+
+.category-section .section-label::before {
+  content: "";
+  flex: none;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-left: 0.2rem;
+  border-right: 1.5px solid;
+  border-bottom: 1.5px solid;
+  color: var(--muted);
+  transform: rotate(-45deg);
+}
+
+.category-section[open] .section-label::before {
+  transform: rotate(45deg);
 }
 
 .section-header {
@@ -630,7 +663,9 @@ a {
 }
 
 .section-count {
+  margin-left: auto;
   font-size: 0.86rem;
+  font-weight: 400;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
@@ -788,6 +823,10 @@ a {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .category-section .section-label::before {
+    transition: transform 150ms ease;
+  }
+
   .research-lists:not(.dragging) {
     scroll-behavior: smooth;
   }
@@ -987,10 +1026,6 @@ a {
     font-size: 0.9rem;
   }
 
-  .filter-bar {
-    margin-bottom: 1.65rem;
-  }
-
   /* 16px on mobile prevents iOS Safari auto-zoom on input focus */
   .search-input {
     font-size: 16px;
@@ -1025,10 +1060,6 @@ a {
     padding: 0.5rem 0 0.55rem;
     margin-bottom: -1px;
     font-size: 0.88rem;
-  }
-
-  .category-section + .category-section {
-    margin-top: 2rem;
   }
 
   .work {
@@ -1130,10 +1161,6 @@ a {
   .header {
     margin-bottom: 1rem;
   }
-
-  .filter-bar {
-    margin-bottom: 1.25rem;
-  }
 }
 
 @media print {
@@ -1152,6 +1179,7 @@ a {
   }
 
   .copy-link,
+  .category-section .section-label::before,
   .contact a,
   .nav,
   .project-filter,
@@ -1159,6 +1187,14 @@ a {
   .filter-bar,
   .footer {
     display: none;
+  }
+
+  .category-section::details-content {
+    content-visibility: visible;
+  }
+
+  .category-section summary {
+    break-after: avoid;
   }
 
   .research-lists {

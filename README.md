@@ -39,6 +39,8 @@ Visitors can select a side card, swipe, drag, use the arrow buttons or navigate 
 
 ## Publication updates
 
+Paper categories start collapsed and can be opened independently. Searches and category filters expand matching sections. Clearing the filters restores the sections you had open. Links to individual papers open their category automatically.
+
 Use the public research checkout for manuscript files. Add each title once to `public/data/papers.json`. A sole-author paper outside the research repository’s `papers/` folder can set `edition: "sole-author"` and `sourcePdf` to its actual repository-relative PDF path; the sync and checker then use that source without requiring a separate joint PDF. Keep the original date and use `revisedAt` and `revisionNote` for a new edition. Update the corresponding last-modified dates in `public/sitemap.xml`.
 
 **Featured research** opens first and lists the five newest records with `"featured": true`. **Recent research** lists the five newest papers by original date and opens first if none are featured. Swipe between the lists or use the tabs. Both lists are independent of catalog filters. List papers sharing a date in newest-first order in the JSON file. An optional `shortTitle` keeps the link label concise while the catalog retains the full title.
