@@ -87,10 +87,34 @@ a {
   margin-bottom: 1.75rem;
 }
 
+.contact {
+  position: relative;
+  line-height: 24px;
+}
+
+.contact summary {
+  display: block;
+  cursor: pointer;
+}
+
+.contact summary::-webkit-details-marker {
+  display: none;
+}
+
 .name {
   margin: 0;
   font-size: 1rem;
   font-weight: 600;
+}
+
+/* Use the space between the name and the navigation without resizing the header. */
+.contact a {
+  position: absolute;
+  top: 0;
+  left: calc(100% + 1rem);
+  white-space: nowrap;
+  color: var(--muted);
+  font-size: 0.9rem;
 }
 
 .nav {
@@ -704,10 +728,7 @@ a {
   margin-top: 2.5rem;
   padding-top: 1rem;
   border-top: 1px solid var(--rule);
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 1rem;
+  text-align: right;
 }
 
 .back-top {
@@ -838,6 +859,7 @@ a {
   }
 
   .nav a:hover,
+  .contact a:hover,
   .theme-toggle:hover,
   .cat-btn:hover,
   .search-clear:hover,
@@ -910,6 +932,11 @@ a {
 
   .header {
     margin-bottom: 1.15rem;
+  }
+
+  .contact a {
+    top: 100%;
+    left: 0;
   }
 
   .nav {
@@ -1082,6 +1109,7 @@ a {
   }
 
   .copy-link,
+  .contact a,
   .nav,
   .project-filter,
   .project-controls,

@@ -346,6 +346,17 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
+const contact = document.querySelector(".contact");
+document.addEventListener("click", (event) => {
+  if (contact.open && !contact.contains(event.target)) contact.open = false;
+});
+contact.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && contact.open) {
+    contact.open = false;
+    contact.querySelector("summary").focus();
+  }
+});
+
 function syncThemeColor() {
   const dark = document.documentElement.getAttribute("data-theme") === "dark";
   document
