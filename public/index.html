@@ -34,7 +34,7 @@
       crossorigin="anonymous"
       referrerpolicy="no-referrer"
     ></script>
-    <link rel="stylesheet" href="styles.css?v=20261225-2" />
+    <link rel="stylesheet" href="styles.css?v=20261226-1" />
 
     <script>
       (function () {
@@ -56,9 +56,22 @@
         <nav class="nav" aria-label="Links">
           <a class="nav-icon alphaxiv-link" href="https://www.alphaxiv.org/@cole-dexter" target="_blank" rel="noopener noreferrer" aria-label="Cole Dexter on alphaXiv" title="alphaXiv">
             <svg width="18" height="18" viewBox="0 0 718.41 504.47" fill="currentColor" aria-hidden="true">
-              <polygon points="591.15 258.54 718.41 385.73 663.72 440.28 536.57 313.62 591.15 258.54"/>
-              <path d="M273.86.3c34.56-2.41,67.66,9.73,92.51,33.54l94.64,94.63-55.11,54.55-96.76-96.55c-16.02-12.7-37.67-12.1-53.19,1.11L54.62,288.82,0,234.23,204.76,29.57C223.12,13.31,249.27,2.02,273.86.3Z"/>
-              <path d="M663.79,1.29l54.62,54.58-418.11,417.9c-114.43,95.94-263.57-53.49-167.05-167.52l160.46-160.33,54.62,54.58-157.88,157.77c-33.17,40.32,18.93,91.41,58.66,57.48L663.79,1.29Z"/>
+              <!-- Trace each ribbon independently while preserving the original mark. -->
+              <defs>
+                <mask id="alpha-arch">
+                  <rect width="100%" height="100%" fill="white" opacity=".22"/>
+                  <path pathLength="100" d="M14 275 230 59Q283 13 337 59L705 427" fill="none" stroke="white" stroke-width="112"/>
+                </mask>
+                <mask id="alpha-loop">
+                  <rect width="100%" height="100%" fill="white" opacity=".22"/>
+                  <path pathLength="100" d="M335 159 162 332C86 411 194 515 271 444L706 13" fill="none" stroke="white" stroke-width="112"/>
+                </mask>
+              </defs>
+              <g mask="url(#alpha-arch)">
+                <path d="M273.86.3c34.56-2.41,67.66,9.73,92.51,33.54l94.64,94.63-55.11,54.55-96.76-96.55c-16.02-12.7-37.67-12.1-53.19,1.11L54.62,288.82,0,234.23,204.76,29.57C223.12,13.31,249.27,2.02,273.86.3Z"/>
+                <polygon points="591.15 258.54 718.41 385.73 663.72 440.28 536.57 313.62 591.15 258.54"/>
+              </g>
+              <path mask="url(#alpha-loop)" d="M663.79,1.29l54.62,54.58-418.11,417.9c-114.43,95.94-263.57-53.49-167.05-167.52l160.46-160.33,54.62,54.58-157.88,157.77c-33.17,40.32,18.93,91.41,58.66,57.48L663.79,1.29Z"/>
             </svg>
           </a>
           <span class="nav-sep" aria-hidden="true">&bull;</span>
@@ -102,7 +115,15 @@
       <section class="projects-section" id="projects" aria-labelledby="projects-heading">
         <div class="section-header">
           <h2 class="section-label" id="projects-heading">projects</h2>
-          <span class="section-count" id="projects-count"></span>
+          <div class="project-views" role="group" aria-label="Project view" hidden>
+            <button class="cat-btn" type="button" aria-pressed="true" aria-controls="project-list">featured</button>
+            <button class="cat-btn" type="button" aria-pressed="false" aria-controls="project-list">all <span id="projects-count"></span></button>
+          </div>
+        </div>
+        <div class="project-filter" hidden>
+          <span class="search-prompt" aria-hidden="true">&gt;</span>
+          <input type="search" class="search-input" id="project-search" aria-label="Search projects" placeholder="search projects..." />
+          <span class="search-status" id="project-status" role="status"></span>
         </div>
         <ol class="project-list" id="project-list" aria-label="Projects"></ol>
       </section>
@@ -215,6 +236,6 @@
       </footer>
     </div>
 
-    <script type="module" src="app.js?v=20261225-2"></script>
+    <script type="module" src="app.js?v=20261226-1"></script>
   </body>
 </html>
