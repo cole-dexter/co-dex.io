@@ -2,7 +2,7 @@
   "projects": [
     {
       "slug": "lost-information",
-      "name": "The Museum of Lost Information",
+      "name": "lost-information",
       "tagline": "See what image compression keeps, loses or invents in a butterfly’s wings.",
       "icon": "morpho",
       "stack": "ts + three.js",
@@ -24,7 +24,7 @@
     },
     {
       "slug": "world-after-us",
-      "name": "The World After Us",
+      "name": "world-after-us",
       "tagline": "Walk the empty streets of Bellwater and watch nature reclaim the harbor over 500 years.",
       "icon": "bellwater",
       "stack": "rust + bevy",
