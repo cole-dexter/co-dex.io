@@ -1,6 +1,17 @@
 {
   "projects": [
     {
+      "slug": "world-after-us",
+      "name": "The World After Us",
+      "tagline": "Walk the empty streets of Bellwater and watch nature reclaim the harbor over 500 years.",
+      "icon": "bellwater",
+      "stack": "rust + bevy",
+      "links": {
+        "downloads": "https://github.com/cole-dexter/world-after-us/releases/latest",
+        "github": "https://github.com/cole-dexter/world-after-us"
+      }
+    },
+    {
       "slug": "california-audit",
       "name": "california-audit",
       "tagline": "Explore 26 years of California public spending and trace 207 audit cases to their sources.",

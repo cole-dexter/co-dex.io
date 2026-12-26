@@ -349,6 +349,22 @@ document.getElementById("theme-toggle").addEventListener("click", () => {
 });
 
 const PROJECT_ART = {
+  bellwater: `
+    <g opacity=".35">
+      <circle cx="136" cy="16" r="11"/>
+      <path d="M0 29h192M0 33h25m93 0h38m8 0h28M130 37h16m8 0h26M15 10q3-2 6 1 2-4 6-3M109 9q3-2 5 1 2-3 5-2"/>
+      <path d="M112 29v-7h8v-5h5v12m22 0v-5h7v-4h8v9m8 0V8l18 7h-18m12 0v6"/>
+    </g>
+    <g fill="var(--bg)">
+      <path d="M16 32V21l10-6 10 6v11m0 0V19h14v13m14 0V17h12l7 6v9"/>
+      <path d="M50 32V11L57 2l7 9v21M48 11h18"/>
+      <circle cx="57" cy="17" r="4.5"/>
+      <path d="M79 34V21q0-3 3-3h25q3 0 3 3v13zM79 21h31M79 29h31M87 21v13m6-13v8m6-8v8m6-8v8M91 18l4-4 4 4"/>
+    </g>
+    <path class="clock-hands" d="M57 14v3l2 1"/>
+    <path d="M0 32h79m-58-9v5m5-5v5m5-5v5m12-6v6m14-3v7m13-11v7M8 43q25-7 71-7h33M43 43q16-5 36-5h33"/>
+    <path d="M8 32V22m0 5-4-4m4 2 4-5M116 36v-8m0 6-4-4m4 1 5-6"/>
+    <path d="M3 24a5 5 0 0 1 0-8 6 6 0 0 1 11 1 5 5 0 0 1-1 8M111 27a5 5 0 0 1 1-7 5 5 0 0 1 9 2 5 5 0 0 1 0 7"/>`,
   audit: `
     <g opacity=".35">
       <path d="M0 31l18-10 12 4 11-2 16 8m86 0 17-10 9 2 10-7 13 5M0 37h192M27 41h33m17 0h40m22 0h25"/>
@@ -394,6 +410,7 @@ function renderProjects(projects) {
       const blurb = proj.tagline || proj.description || "";
       const links = [
         proj.links?.live && link(proj.links.live, "live"),
+        proj.links?.downloads && link(proj.links.downloads, "downloads"),
         proj.links?.github && link(proj.links.github, "github"),
       ].filter(Boolean);
 
