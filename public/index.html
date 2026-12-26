@@ -34,7 +34,7 @@
       crossorigin="anonymous"
       referrerpolicy="no-referrer"
     ></script>
-    <link rel="stylesheet" href="styles.css?v=20261226-1" />
+    <link rel="stylesheet" href="styles.css?v=20261226-2" />
 
     <script>
       (function () {
@@ -77,13 +77,24 @@
           <span class="nav-sep" aria-hidden="true">&bull;</span>
           <a class="nav-icon github-link" href="https://github.com/cole-dexter" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
             <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+              <path class="github-mark" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+              <g class="git-branch" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="4" cy="3" r="2"/>
+                <circle cx="4" cy="13" r="2"/>
+                <path d="M4 5v6"/>
+                <path class="git-fork" pathLength="1" d="M4 11C4 7 12 10 12 5"/>
+                <circle class="git-tip" cx="12" cy="3" r="2"/>
+              </g>
             </svg>
           </a>
           <span class="nav-sep" aria-hidden="true">&bull;</span>
           <a class="nav-icon x-link" href="https://x.com/co_dex" target="_blank" rel="noopener noreferrer" aria-label="X (@co_dex)" title="X (@co_dex)">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.847h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932zm-1.29 19.492h2.039L6.486 3.24H4.298z"/>
+              <path class="x-slash" d="M18.901 1.153h3.68l-8.04 9.19-3.747 4.92-6.638 7.584H.474l8.6-9.83 3.763-4.931Z"/>
+              <g class="x-backslash">
+                <path d="M0 1.154h7.594L24 22.847h-7.406Z"/>
+                <path fill="var(--bg)" d="M17.611 20.645h2.039L6.486 3.24H4.298Z"/>
+              </g>
             </svg>
           </a>
           <span class="nav-sep" aria-hidden="true">&bull;</span>
@@ -128,68 +139,9 @@
         <ol class="project-list" id="project-list" aria-label="Projects"></ol>
       </section>
 
-      <section class="updates" aria-labelledby="updates-heading">
+      <section class="updates" aria-labelledby="updates-heading" hidden>
         <h2 class="section-label" id="updates-heading">recent research</h2>
-        <ul>
-          <li>
-            <time datetime="2026-12-25">dec 25</time>
-            <div>
-              <strong>Reviewed research notes</strong>
-              <div class="series-links">
-                <a href="#pulsar-glitch-sizes">Pulsar glitch catalogue</a>
-                <a href="#relativistic-three-body-orbits">Post-Newtonian three-body orbits</a>
-                <a href="#noaa-tidal-flood-baseline">High-tide flood thresholds</a>
-                <a href="#usgs-aftershock-forecasts">Aftershock forecast archives</a>
-              </div>
-            </div>
-          </li>
-          <li>
-            <time datetime="2026-12-25">dec 25</time>
-            <div>
-              <strong>Audits of public scientific data</strong>
-              <div class="series-links">
-                <a href="#noaa-monthly-temperature-break">NOAA monthly temperature</a>
-                <a href="#noaa-daily-temperature-errors">NOAA daily temperature</a>
-                <a href="#noaa-daily-rain-errors">NOAA daily rainfall</a>
-                <a href="#gbif-taxonomy-change">GBIF taxonomy</a>
-                <a href="#fao-dr-congo-crops">FAO crop statistics</a>
-              </div>
-            </div>
-          </li>
-          <li>
-            <time datetime="2026-12-25">dec 25</time>
-            <div><a href="#multiplane-lens-images">Multiplane point-mass lenses</a> · Exact image-count maxima of 14 and 18 in two configurations.</div>
-          </li>
-          <li>
-            <time datetime="2026-12-24">dec 24</time>
-            <div><a href="#meng-cube-free">Extremal projective eight-cube-free sets modulo 72</a> · Exactly three sets attain the maximum of 64.</div>
-          </li>
-          <li>
-            <time datetime="2026-12-11">dec 11</time>
-            <div>
-              <strong>Brunn–Minkowski and mixed subdivisions</strong>
-              <div class="series-links">
-                <a href="#mixed-subdivision-conjecture">I · planar bound</a>
-                <a href="#regularity-gap-and-higher-products">II · sharp gap</a>
-                <a href="#coherent-tropical-optimization">III · lifting</a>
-                <a href="#mixed-cell-obstructions">IV · dimensions</a>
-              </div>
-            </div>
-          </li>
-          <li>
-            <time datetime="2026-12-11">dec 11</time>
-            <span>revised <a href="#planar-triangulation-inequality">planar Brunn–Minkowski</a>
-              and <a href="#ola-tree-encodings">tree encodings</a></span>
-          </li>
-          <li>
-            <time datetime="2026-12-10">dec 10</time>
-            <a href="https://github.com/cole-dexter/research/blob/main/proofs/december-2026.md#ramsey-reductions">three Ramsey case reductions</a>
-          </li>
-          <li>
-            <time datetime="2026-12-07">dec 07</time>
-            <a href="https://github.com/cole-dexter/research/blob/main/proofs/december-2026.md#mathoverflow-formalizations">five MathOverflow formalizations in Lean</a>
-          </li>
-        </ul>
+        <ul></ul>
       </section>
 
       <section class="papers-section" id="papers" aria-labelledby="papers-heading">
@@ -236,6 +188,6 @@
       </footer>
     </div>
 
-    <script type="module" src="app.js?v=20261226-1"></script>
+    <script type="module" src="app.js?v=20261226-2"></script>
   </body>
 </html>

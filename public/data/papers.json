@@ -14,6 +14,7 @@
   "papers": [
     {
       "slug": "usgs-aftershock-forecasts",
+      "shortTitle": "Recovering withdrawn USGS aftershock forecasts",
       "title": "Recovering withdrawn USGS aftershock forecasts for retrospective evaluation",
       "authors": [
         "Cole Dexter"
@@ -55,6 +56,7 @@
     },
     {
       "slug": "pulsar-glitch-sizes",
+      "shortTitle": "A catalogue discrepancy in two pulsar glitches",
       "title": "A catalogue discrepancy in two glitches of PSR J1341-6220 and its implications for glitch statistics",
       "authors": [
         "Cole Dexter"
@@ -95,6 +97,7 @@
     },
     {
       "slug": "relativistic-three-body-orbits",
+      "shortTitle": "Post-Newtonian stability of five three-body orbits",
       "title": "Post-Newtonian linear stability of the figure-eight and four other zero-angular-momentum three-body orbits",
       "authors": [
         "Cole Dexter"
@@ -135,6 +138,7 @@
     },
     {
       "slug": "noaa-tidal-flood-baseline",
+      "shortTitle": "Recomputing NOAA’s high-tide flood thresholds",
       "title": "Recomputing NOAA's minor high-tide flood thresholds on the 2002–2020 tidal baseline could halve counted flood days",
       "authors": [
         "Cole Dexter"
@@ -176,6 +180,7 @@
     },
     {
       "slug": "noaa-monthly-temperature-break",
+      "shortTitle": "A 2014 break in NOAA’s monthly land temperature analysis",
       "title": "A break in January 2014 in NOAA's GHCN_CAMS monthly land temperature analysis",
       "authors": [
         "Cole Dexter"

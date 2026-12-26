@@ -1,6 +1,6 @@
 /**
  * co-dex.io — renders searchable, categorized work from data/papers.json.
- * To add work, append an entry to public/data/papers.json.
+ * List same-day papers newest first in public/data/papers.json.
  */
 
 const projectList = document.getElementById("project-list");
@@ -10,6 +10,7 @@ const searchStatus = document.getElementById("search-status");
 const searchClear = document.getElementById("search-clear");
 const catNav = document.getElementById("cat-nav");
 const catalog = document.getElementById("catalog");
+const updates = document.querySelector(".updates");
 
 const state = {
   categories: [],
@@ -183,9 +184,24 @@ function renderNav(queryMatches) {
   updateFilterLayout();
 }
 
-function renderMath() {
+function renderRecentPapers() {
+  // Use the full date-sorted catalog, independent of the current filters.
+  const recent = state.papers.slice(0, 5);
+  const dateLabel = new Intl.DateTimeFormat("en-US", {
+    month: "short", day: "numeric", timeZone: "UTC",
+  });
+  updates.querySelector("ul").innerHTML = recent.map((p) => `
+    <li>
+      <time datetime="${esc(p.date)}">${dateLabel.format(new Date(p.date)).toLowerCase()}</time>
+      <a href="#${esc(p.slug)}" title="${esc(p.title)}">${esc(p.shortTitle || p.title)}</a>
+    </li>`).join("");
+  updates.hidden = !recent.length;
+  renderMath(updates);
+}
+
+function renderMath(element = catalog) {
   if (typeof window.renderMathInElement !== "function") return;
-  window.renderMathInElement(catalog, {
+  window.renderMathInElement(element, {
     delimiters: [{ left: "$", right: "$", display: false }],
     throwOnError: false,
   });
@@ -501,6 +517,7 @@ async function init() {
       _search: buildSearchText(p, catLabels),
     }));
     state.papers.sort((a, b) => b.date.localeCompare(a.date));
+    renderRecentPapers();
 
     searchInput.placeholder = `search ${state.papers.length} papers...`;
 
@@ -527,12 +544,15 @@ async function init() {
 
     revealPaper();
     window.addEventListener("hashchange", revealPaper);
-    document.querySelector(".updates").addEventListener("click", (event) => {
+    updates.addEventListener("click", (event) => {
       const link = event.target.closest('a[href^="#"]');
       if (link && link.hash === window.location.hash) revealPaper();
     });
 
-    window.addEventListener("load", renderMath);
+    window.addEventListener("load", () => {
+      renderMath(updates);
+      renderMath();
+    });
   } catch (err) {
     console.error(err);
     catalog.innerHTML = `<ol class="work-list"><li class="work"><span></span><div>${link(
