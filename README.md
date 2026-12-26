@@ -5,9 +5,9 @@ Source for [co-dex.io](https://co-dex.io), the published research portfolio of [
 ## Overview
 
 - Static HTML, CSS, and JavaScript with no build step.
-- Publication catalog loaded from `public/data/papers.json`. Filters and sections use alphabetical category order, with the newest papers first in each section.
+- Publication catalog loaded from `public/data/papers.json`. Collapsible categories appear alphabetically, with the newest papers first in each section.
 - Direct links to joint PDFs (`/papers/<slug>.pdf`), public/arXiv-format editions (`/papers/arxiv/<slug>.pdf`), alphaXiv records, companion notes, and Lean 4 formal proofs. Sole-author publications can instead link one published PDF without a fabricated joint edition.
-- KaTeX mathematical typesetting, URL-synced category filtering (`?cat=<id>`), paper deep-links (`#<slug>`), and monochrome light / OLED dark themes.
+- KaTeX mathematical typesetting, URL-synced paper search (`?q=<query>`), paper deep-links (`#<slug>`), and monochrome light / OLED dark themes.
 
 ## Structure
 
@@ -15,7 +15,7 @@ Source for [co-dex.io](https://co-dex.io), the published research portfolio of [
 public/
   index.html            # Portfolio page
   styles.css            # Monochrome light / OLED dark stylesheet
-  app.js                # Category filtering, KaTeX rendering, theme toggle
+  app.js                # Paper search, KaTeX rendering, theme toggle
   project-art.js        # Project illustrations and animations
   data/papers.json      # Publication metadata
   data/projects.json    # Projects in display order
@@ -39,7 +39,7 @@ Visitors can select a side card, swipe, drag, use the arrow buttons or navigate 
 
 ## Publication updates
 
-Paper categories start collapsed and can be opened independently. Searches and category filters expand matching sections. Clearing the filters restores the sections you had open. Links to individual papers open their category automatically.
+Paper categories start collapsed and can be opened independently. Search expands matching sections, including matches on category names. Clearing the search restores the sections you had open. Links to individual papers open their category automatically. Existing `?cat=<id>` links still filter by category. Clear the search to return to the full catalog.
 
 Use the public research checkout for manuscript files. Add each title once to `public/data/papers.json`. A sole-author paper outside the research repository’s `papers/` folder can set `edition: "sole-author"` and `sourcePdf` to its actual repository-relative PDF path; the sync and checker then use that source without requiring a separate joint PDF. Keep the original date and use `revisedAt` and `revisionNote` for a new edition. Update the corresponding last-modified dates in `public/sitemap.xml`.
 

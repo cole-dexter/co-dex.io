@@ -6,11 +6,10 @@
 import { PROJECT_ART, projectMotion } from "./project-art.js?v=20261226-8";
 
 const projectList = document.getElementById("project-list");
-const searchRow = document.getElementById("search-row");
+const filterBar = document.querySelector(".filter-bar");
 const searchInput = document.getElementById("paper-search");
 const searchStatus = document.getElementById("search-status");
 const searchClear = document.getElementById("search-clear");
-const catNav = document.getElementById("cat-nav");
 const catalog = document.getElementById("catalog");
 const updates = document.querySelector(".updates");
 
@@ -18,7 +17,7 @@ const state = {
   categories: [],
   papers: [],
   activeCategory: "all",
-  openCategories: new Set(),
+  savedCategories: null,
   query: "",
 };
 
@@ -135,55 +134,9 @@ catalog.addEventListener("click", async (event) => {
   }
 });
 
-const filterBar = document.querySelector(".filter-bar");
-function updateFilterLayout() {
+new ResizeObserver(() => {
   filterBar.closest(".papers-section").style.setProperty("--filter-height", filterBar.offsetHeight + "px");
-  updateFades();
-}
-
-function updateFades() {
-  catNav.classList.toggle("fade-left", catNav.scrollLeft > 1);
-  catNav.classList.toggle("fade-right", catNav.scrollLeft + catNav.clientWidth < catNav.scrollWidth - 1);
-}
-
-new ResizeObserver(updateFilterLayout).observe(filterBar);
-catNav.addEventListener("scroll", updateFades);
-
-function renderNav(queryMatches) {
-  const totalCounts = new Map();
-  for (const p of state.papers) {
-    totalCounts.set(p.category, (totalCounts.get(p.category) || 0) + 1);
-  }
-
-  const matchCounts = new Map();
-  for (const p of queryMatches) {
-    matchCounts.set(p.category, (matchCounts.get(p.category) || 0) + 1);
-  }
-
-  const hasQuery = state.query.trim().length > 0;
-
-  const buttons = [
-    `<button type="button" class="cat-btn${
-      hasQuery && queryMatches.length === 0 ? " is-empty" : ""
-    }" data-cat="all" aria-pressed="${
-      state.activeCategory === "all"
-    }">all<span class="cat-count">${queryMatches.length}</span></button>`,
-    ...state.categories
-      .filter((c) => totalCounts.get(c.id) > 0)
-      .map((c) => {
-        const count = matchCounts.get(c.id) || 0;
-        const emptyCls = hasQuery && count === 0 ? " is-empty" : "";
-        return `<button type="button" class="cat-btn${emptyCls}" data-cat="${esc(
-          c.id
-        )}" aria-pressed="${state.activeCategory === c.id}">${esc(
-          c.label
-        )}<span class="cat-count">${count}</span></button>`;
-      }),
-  ];
-
-  catNav.innerHTML = buttons.join("");
-  updateFilterLayout();
-}
+}).observe(filterBar);
 
 function initResearchLists() {
   if (!state.papers.length) return;
@@ -297,43 +250,36 @@ function syncUrl() {
   window.history.replaceState(null, "", next);
 }
 
-// Searching or filtering opens matches temporarily. Keep the visitor's choices
-// for when they return to the full catalog.
-catalog.addEventListener("toggle", ({ target }) => {
-  if (!target.matches(".category-section") || state.query.trim() || state.activeCategory !== "all") return;
-  if (target.open) state.openCategories.add(target.id);
-  else state.openCategories.delete(target.id);
-}, true);
-
 function render(updateUrl = true) {
   const queryMatches = getQueryMatches();
-  const hasQuery = state.query.trim().length > 0;
+  const filtered = state.query.trim().length > 0 || state.activeCategory !== "all";
 
-  searchRow.classList.toggle("has-query", hasQuery);
-  searchClear.hidden = !hasQuery;
+  // Read the open headings before replacing them, even if a toggle event is
+  // still pending. Keep that selection until the visitor clears all filters.
+  const openCategories = state.savedCategories ?? new Set(
+    Array.from(catalog.querySelectorAll(".category-section[open]"), (section) => section.id)
+  );
+  state.savedCategories = filtered ? openCategories : null;
 
-  const visibleCats =
-    state.activeCategory === "all"
-      ? state.categories
-      : state.categories.filter((c) => c.id === state.activeCategory);
+  filterBar.classList.toggle("has-query", filtered);
+  searchInput.placeholder = filtered ? "search papers..." : `search ${state.papers.length} papers...`;
+  searchClear.hidden = !filtered;
 
   const visibleItems =
     state.activeCategory === "all"
       ? queryMatches
       : queryMatches.filter((p) => p.category === state.activeCategory);
 
-  searchStatus.textContent = hasQuery
+  searchStatus.textContent = filtered
     ? `${visibleItems.length}/${state.papers.length}`
     : "";
 
-  renderNav(queryMatches);
-
-  const sections = visibleCats
+  const sections = state.categories
     .map((cat) => {
-      const items = queryMatches.filter((p) => p.category === cat.id);
+      const items = visibleItems.filter((p) => p.category === cat.id);
       if (items.length === 0) return "";
       const id = `cat-${cat.id}`;
-      const open = hasQuery || state.activeCategory !== "all" || state.openCategories.has(id);
+      const open = filtered || openCategories.has(id);
       return `
         <details class="category-section" id="${esc(id)}"${open ? " open" : ""}>
           <summary>
@@ -372,26 +318,15 @@ searchInput.addEventListener("input", (e) => {
   render(true);
 });
 
-searchClear.addEventListener("click", () => {
+function clearSearch() {
   state.query = "";
+  state.activeCategory = "all";
   searchInput.value = "";
   searchInput.focus();
   render(true);
-});
+}
 
-catNav.addEventListener("click", (e) => {
-  const btn = e.target.closest("[data-cat]");
-  if (!btn) return;
-  const nextCat = btn.dataset.cat;
-  state.activeCategory =
-    nextCat === "all" || state.categories.some((c) => c.id === nextCat) ? nextCat : "all";
-  render(true);
-  const activeBtn = catNav.querySelector(`[data-cat="${state.activeCategory}"]`);
-  if (activeBtn) {
-    activeBtn.focus({ preventScroll: true });
-    catNav.scrollLeft = activeBtn.offsetLeft - (catNav.clientWidth - activeBtn.offsetWidth) / 2;
-  }
-});
+searchClear.addEventListener("click", clearSearch);
 
 catalog.addEventListener("click", (e) => {
   const actionBtn = e.target.closest("[data-action]");
@@ -400,11 +335,7 @@ catalog.addEventListener("click", (e) => {
     state.activeCategory = "all";
     render(true);
   } else if (actionBtn.dataset.action === "clear-all") {
-    state.query = "";
-    state.activeCategory = "all";
-    searchInput.value = "";
-    searchInput.focus();
-    render(true);
+    clearSearch();
   }
 });
 
@@ -419,13 +350,8 @@ document.addEventListener("keydown", (e) => {
     e.preventDefault();
     searchInput.focus();
   } else if (e.key === "Escape" && document.activeElement === searchInput) {
-    if (state.query) {
-      state.query = "";
-      searchInput.value = "";
-      render(true);
-    } else {
-      searchInput.blur();
-    }
+    if (state.query || state.activeCategory !== "all") clearSearch();
+    else searchInput.blur();
   }
 });
 
@@ -694,11 +620,10 @@ async function init() {
     state.papers.sort((a, b) => b.date.localeCompare(a.date));
     initResearchLists();
 
-    searchInput.placeholder = `search ${state.papers.length} papers...`;
-
     const params = new URLSearchParams(window.location.search);
     state.query = params.get("q") || "";
     searchInput.value = state.query;
+    // Older category links still narrow the catalog until the search is cleared.
     const urlCat = params.get("cat") || "all";
     state.activeCategory =
       urlCat === "all" || state.categories.some((c) => c.id === urlCat) ? urlCat : "all";
