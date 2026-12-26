@@ -34,7 +34,7 @@
       crossorigin="anonymous"
       referrerpolicy="no-referrer"
     ></script>
-    <link rel="stylesheet" href="styles.css?v=20261226-9" />
+    <link rel="stylesheet" href="styles.css?v=20261226-11" />
 
     <script>
       (function () {
@@ -159,9 +159,16 @@
         </div>
       </section>
 
-      <section class="updates" aria-labelledby="updates-heading" hidden>
-        <h2 class="section-label" id="updates-heading">recent research</h2>
-        <ul></ul>
+      <section class="updates" id="research" aria-labelledby="updates-heading" hidden>
+        <h2 class="sr-only" id="updates-heading">Research</h2>
+        <div class="research-tabs" role="tablist" aria-labelledby="updates-heading">
+          <button type="button" role="tab" id="recent-tab" aria-selected="true" aria-controls="recent-papers">recent research</button>
+          <button type="button" role="tab" id="featured-tab" aria-selected="false" aria-controls="featured-papers" tabindex="-1">featured papers</button>
+        </div>
+        <div class="research-lists" tabindex="-1">
+          <div id="recent-papers" role="tabpanel" aria-labelledby="recent-tab"><ul></ul></div>
+          <div id="featured-papers" role="tabpanel" aria-labelledby="featured-tab" inert><ul></ul></div>
+        </div>
       </section>
 
       <section class="papers-section" id="papers" aria-labelledby="papers-heading">
@@ -197,16 +204,15 @@
         </div>
 
         <span class="sr-only" id="copy-status" role="status"></span>
-        <main id="catalog" aria-live="polite">
-          <span id="featured-description" hidden>Featured paper</span>
-        </main>
+        <main id="catalog" aria-live="polite"></main>
       </section>
 
       <footer class="footer">
+        <span>© cole dexter</span>
         <a href="#top" class="back-top">↑ top</a>
       </footer>
     </div>
 
-    <script type="module" src="app.js?v=20261226-9"></script>
+    <script type="module" src="app.js?v=20261226-11"></script>
   </body>
 </html>
