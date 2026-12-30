@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           repository: cole-dexter/ai-casualty-index
-          ref: 686babbe1febd7f49e348b6c3c20650f4d7cb8cf
+          ref: 68be3ba99d48654346d6cbf9f3318156a76a4905
           path: tracker
           persist-credentials: false
       - uses: actions/setup-node@v5
