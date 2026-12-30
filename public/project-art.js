@@ -6,6 +6,35 @@ const pixels = [
 ];
 
 export const PROJECT_ART = {
+  casualty: `
+    <path opacity=".2" stroke-dasharray="2 3" stroke-width=".8" d="M1 9h190M1 23h190M1 37h190"/>
+    <g class="volume" stroke="none" fill="currentColor" opacity=".16">
+      ${[9, 15, 11, 19, 13, 8, 16, 12, 8, 5, 10, 8, 7, 6, 4, 10, 7, 14, 9, 5, 3, 7, 6, 3]
+        .map((h, i) => `<rect style="transform-origin:0 42px" x="${2 + i * 8}" y="${42 - h}" width="5" height="${h}"/>`).join("")}
+    </g>
+    <g stroke-width="2.2">
+      <path class="quotes" pathLength="1" stroke-dasharray="1"
+        d="M1 12h8l6-6 9 9 5-5 12 12 8-8 6 6 10-10 9 9 6-6 32 14 9-9 10 10 9-9 12 12 6-6 9 9 8-8 14 14"/>
+      <path class="plunge" d="M178 40h11V29"/>
+    </g>
+    <g transform="translate(34 0)" fill="currentColor" stroke="none" shape-rendering="crispEdges">
+      <path fill="var(--bg)" d="M44 13h36v9H44z"/>
+      <path d="M49 33h12v6h-4v4H46v-4h3zM66 34h9v5h4v4H68v-4h-2z"/>
+      <path fill="var(--bg)" d="M50 39h5v2h-5zM70 39h5v2h-5z"/>
+      <g class="bot">
+        <path d="M49 27h27v9H49zM55 23h15v4H55z"/>
+        <path fill="var(--bg)" d="M51 28h23v6H51z"/>
+        <path d="M53 30h2v2h-2zm4 0h2v2h-2zm9 0h6v2h-6z"/>
+        <path class="claw" style="transform-origin:46px 30px" d="M47 27v7h-6v-3h-3v-8h-3v-3h-2v-6h2v-2h3v5h5v-5h3v2h2v6h-2v3h-3v4z"/>
+        <path class="press" style="transform-origin:78px 28px" d="M77 26h6v3h4v5h3v3h2v5h-4v-4h-5v4h-4v-6h2v-3h-4z"/>
+        <path d="M44 12h4V9h3V7h10V4h-2V0h6v4h-2v3h10v2h3v3h4v10h-4v3h-3v1H51v-1h-3v-3h-4z"/>
+        <path fill="var(--bg)" d="M48 13h1v8h-1zm27 0h1v8h-1zm-24-2h22v11H51z"/>
+        <path d="M53 13h18v7H53zM58 23h8v1h-8z"/>
+        <path class="eyes" fill="var(--bg)" style="transform-origin:62px 17px" d="M55 14h3v1h2v1h1v3h-4v-1h-2zM69 14h-3v1h-2v1h-1v3h4v-1h2z"/>
+      </g>
+    </g>
+    <path class="impact" opacity="0" d="M128 39l4-4m-2 7h6M113 39l-3-4"/>
+    <path opacity=".6" stroke-width="1" d="M39 5h6m-3-3v6M59 29h4m-2-2v4M125 7h6m-3-3v6M166 13h5m-2.5-2.5v5"/>`,
   morpho: `
     <path class="flight" opacity=".45" stroke-dasharray="2 3" d="M0 35Q12 13 30 24C46 36 23 44 24 31S40 14 53 21"/>
     <g stroke-width=".9" opacity=".55">
@@ -189,6 +218,20 @@ export const PROJECT_ART = {
 
 // Each scene runs once, then the browser restores the underlying still artwork.
 const scenes = {
+  casualty(run) {
+    run(".quotes", { strokeDashoffset: [1, 0] }, 2010, { easing: "linear" });
+    run(".volume rect", { transform: ["scaleY(.3)", "scaleY(1.25)", "none"] },
+      490, { stagger: 80, fill: "backwards" });
+    run(".eyes", { transform: ["none", "scaleY(0)", "none"] }, 210, { delay: 480 });
+    run(".claw", { transform: ["none", "rotate(-24deg)", "none"] }, 600, { delay: 410 });
+    run(".press", { transform: ["none", "rotate(-68deg)", "none"] }, 610, { delay: 530 });
+    run(".bot", { transform: ["none", "translateY(2px)", "none"] }, 250, { delay: 1010 });
+    run(".impact", { opacity: [0, 1, 0], transform: ["none", "translateY(-3px)"] },
+      330, { delay: 1070 });
+    run(".plunge", { opacity: [0, 1], transform: ["translate(-6px,-6px)", "none"] },
+      180, { delay: 1880, fill: "backwards" });
+  },
+
   morpho(run) {
     run(".flight", { strokeDashoffset: [0, -30] }, 2100);
     run(".butterfly", { transform: ["none", "translate(-4px,-3px)", "translate(2px,2px)", "none"] }, 2000);

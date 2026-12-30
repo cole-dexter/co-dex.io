@@ -1,6 +1,17 @@
 {
   "projects": [
     {
+      "slug": "ai-casualty-index",
+      "name": "ai-casualty-index",
+      "tagline": "Explore stock charts and reporting on AI-related selloffs.",
+      "icon": "casualty",
+      "stack": "ts + react",
+      "links": {
+        "live": "https://co-dex.io/ai-casualty-index/",
+        "github": "https://github.com/cole-dexter/ai-casualty-index"
+      }
+    },
+    {
       "slug": "lost-information",
       "name": "lost-information",
       "tagline": "See what image compression keeps, loses or invents in a butterfly’s wings.",

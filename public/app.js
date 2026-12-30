@@ -3,7 +3,7 @@
  * List same-day papers newest first in public/data/papers.json.
  */
 
-import { PROJECT_ART, projectMotion } from "./project-art.js?v=20261226-8";
+import { PROJECT_ART, projectMotion } from "./project-art.js?v=20261230-1";
 
 const projectSection = document.getElementById("projects");
 const projectList = document.getElementById("project-list");
@@ -604,7 +604,7 @@ async function init() {
   try {
     const [papersRes, projectsRes] = await Promise.all([
       fetch("data/papers.json", { cache: "no-cache" }).catch(() => null),
-      fetch("data/projects.json", { cache: "no-cache" }).catch(() => null),
+      fetch("data/projects.json?v=20261230-1", { cache: "no-cache" }).catch(() => null),
     ]);
 
     const projData = projectsRes?.ok ? await projectsRes.json().catch(() => null) : null;
