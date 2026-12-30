@@ -41,6 +41,10 @@ Add a record to `public/data/projects.json` with a unique `slug`, a `name`, a sh
 
 Visitors can select a side card, swipe, drag, use the arrow buttons or navigate with the arrow keys, Home and End. Search matches words across the name, slug, tagline and optional `stack` field. Link directly to any project with `/#<slug>`. Artwork is optional. To add an illustration, set `icon` to a key in `PROJECT_ART` in `public/project-art.js`. An optional matching entry in `scenes` plays once when the card centers. Hovering or focusing the card replays the animation. Visitors who prefer reduced motion see the still illustration.
 
+## AI Casualty Index
+
+[AI Casualty Index](https://co-dex.io/ai-casualty-index/) deploys directly from [its own repository](https://github.com/cole-dexter/ai-casualty-index). The tracker Worker owns the exact path and its subdirectory on co-dex.io. The portfolio keeps the carousel entry, artwork and sitemap link. A redirect covers requests to the bare path with query parameters. Make application and price updates in the tracker repository.
+
 ## Publication updates
 
 Paper categories start collapsed and open independently. They expand and collapse smoothly in supporting browsers and switch instantly with reduced motion. Search expands matching sections, including matches on category names. Direct paper links open their category immediately. Existing `?cat=<id>` links still filter papers by category until the search is cleared.
