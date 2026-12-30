@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           repository: cole-dexter/ai-casualty-index
-          ref: e86eaefd78e5306e8b98efa0c462cd4b993741f9
+          ref: 686babbe1febd7f49e348b6c3c20650f4d7cb8cf
           path: tracker
           persist-credentials: false
       - uses: actions/setup-node@v5
@@ -32,7 +32,7 @@ jobs:
         working-directory: tracker
         run: |
           cp ../public/ai-casualty-index/prices.json public/prices.json
-          python3 scripts/refresh_prices.py
+          python3 scripts/daily_close.py
           npm test
           node -e 'const closes = Object.values(require("./public/prices.json")).map(rows => rows.at(-1)[0]); if (new Set(closes).size !== 1) throw Error("Incomplete trading day")'
       - name: Publish only the updated closes
