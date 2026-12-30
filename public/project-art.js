@@ -30,15 +30,15 @@ export const PROJECT_ART = {
         <path fill="var(--bg)" d="M48 13h28v10h-1v2h-2v1H51v-1h-2v-2h-1zM44 17h2v5h-2zM78 17h2v5h-2z"/>
         <path opacity=".14" d="M48 13h2v10h1v2h-2v-2h-1zM74 13h2v10h-1v2h-2v-2h1z"/>
         <path d="M58 22h2v1h4v-1h2v2h-1v1h-6v-1h-1z"/>
-        <g class="eyes" fill="#ec3830" style="transform-origin:62px 18.5px">
+        <g class="eyes" style="transform-origin:62px 18.5px">
           <path d="M54 15h3v1h1v1h1v3h-1v1h-1v1h-3v-1h-1v-1h-1v-3h1v-1h1zM67 15h3v1h1v1h1v3h-1v1h-1v1h-3v-1h-1v-1h-1v-3h1v-1h1z"/>
-          <path fill="#fff" d="M56 16h1v2h-1zM69 16h1v2h-1z"/>
+          <path fill="var(--bg)" d="M56 16h1v2h-1zM69 16h1v2h-1z"/>
         </g>
         <path d="M44 10h3V7h2V5h2V3h3V2h4V0h8v2h4v1h3v2h2v2h2v3h3v1h1v2H43v-2h1z"/>
-        <path fill="#417fff" d="M49 11V8h2V6h2V5h2V4h2v4h2V2h6v6h2V4h2v1h2v1h2v2h2v3z"/>
-        <path fill="#3657dd" d="M63 2h2v6h2V4h2v1h2v1h2v2h2v3H63z"/>
-        <path fill="var(--bg)" d="M52 8h2V6h2v2h-2v1h-2z"/>
-        <path d="M55 9h14v1H55z"/>
+        <path fill="#fff" d="M49 11V8h2V6h2V5h2V4h2v4h2V2h6v6h2V4h2v1h2v1h2v2h2v3z"/>
+        <path fill="#ccc" d="M63 2h2v6h2V4h2v1h2v1h2v2h2v3H63z"/>
+        <path fill="#e2e2e2" d="M52 8h2V6h2v2h-2v1h-2z"/>
+        <path fill="#000" d="M57 3h2v5h-2zM65 3h2v5h-2zM55 9h14v1H55z"/>
       </g>
     </g>
     <path class="impact" opacity="0" d="M128 39l4-4m-2 7h6M113 39l-3-4"/>
