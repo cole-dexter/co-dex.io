@@ -19,21 +19,26 @@ export const PROJECT_ART = {
     </g>
     <g transform="translate(34 0)" fill="currentColor" stroke="none" shape-rendering="crispEdges">
       <path fill="var(--bg)" d="M44 13h36v9H44z"/>
-      <path d="M49 33h12v6h-4v4H46v-4h3zM66 34h9v5h4v4H68v-4h-2z"/>
+      <path d="M49 33h12v6h-4v4H46v-4h3zM65 34h10v5h4v4H68v-4h-3z"/>
       <path fill="var(--bg)" d="M50 39h5v2h-5zM70 39h5v2h-5z"/>
       <g class="bot">
-        <path d="M49 27h27v9H49zM55 23h15v4H55z"/>
-        <path fill="var(--bg)" d="M51 28h23v6H51z"/>
-        <path d="M53 30h2v2h-2zm4 0h2v2h-2zm9 0h6v2h-6z"/>
-        <path class="claw" style="transform-origin:46px 30px" d="M48 27v7h-8v-3h-7v-8h-3v-3h-2v-6h2v-2h3v5h5v-5h3v2h2v6h-2v3h-3v4z"/>
-        <path class="press" style="transform-origin:78px 28px" d="M77 26h6v3h4v5h3v3h2v5h-4v-4h-5v4h-4v-6h2v-3h-4z"/>
-        <path d="M47 12H77V23H75V25H73V26H51V25H49V23H47zM44 14h3v8h-3zM77 14h3v8h-3z"/>
-        <path fill="var(--bg)" d="M49 13h26v9h-2v2H51v-2h-2zM46 15h1v6h-1zM77 15h1v6h-1z"/>
-        <path d="M59 20h1v1h4v-1h1v2h-1v1h-4v-1h-1z"/>
-        <path class="eyes" fill-rule="evenodd" style="transform-origin:62px 17.5px"
-          d="M54 15h3v1h1v3h-1v1h-3v-1h-1v-3h1zM56 16h1v1h-1zM67 15h3v1h1v3h-1v1h-3v-1h-1v-3h1zM69 16h1v1h-1z"/>
-        <path d="M45 11h3V8h2V5h3V3h5V1h8v2h5v2h3v3h2v3h3v2H45z"/>
-        <path fill="var(--bg)" d="M57 3h1v5h-1zM66 3h1v5h-1zM51 10h22v1H51z"/>
+        <path d="M50 28h24v8h-3v2H53v-2h-3zM55 25h14v4H55z"/>
+        <path fill="var(--bg)" d="M56 29h2v1h1v1h1v1h1v2h-1v1h-1v1h-1v1h-2v-2h1v-1h1v-2h-1v-1h-1zM62 35h6v2h-6z"/>
+        <path class="claw" style="transform-origin:46px 30px" d="M49 28v7h-9v-2h-5v-2h-3v-8h-3v-3h-2v-6h2v-2h3v5h5v-5h3v2h2v6h-2v3h-3v5z"/>
+        <path class="press" style="transform-origin:78px 28px" d="M75 28h8v2h4v4h3v3h2v5h-4v-4h-5v4h-4v-6h2v-2h-2v-1h-4z"/>
+        <path d="M46 12h32v4h3v7h-3v1h-1v2h-2v1h-2v1H51v-1h-2v-1h-2v-2h-1v-1h-3v-7h3z"/>
+        <path fill="var(--bg)" d="M48 13h28v10h-1v2h-2v1H51v-1h-2v-2h-1zM44 17h2v5h-2zM78 17h2v5h-2z"/>
+        <path opacity=".14" d="M48 13h2v10h1v2h-2v-2h-1zM74 13h2v10h-1v2h-2v-2h1z"/>
+        <path d="M58 22h2v1h4v-1h2v2h-1v1h-6v-1h-1z"/>
+        <g class="eyes" fill="#ec3830" style="transform-origin:62px 18.5px">
+          <path d="M54 15h3v1h1v1h1v3h-1v1h-1v1h-3v-1h-1v-1h-1v-3h1v-1h1zM67 15h3v1h1v1h1v3h-1v1h-1v1h-3v-1h-1v-1h-1v-3h1v-1h1z"/>
+          <path fill="#fff" d="M56 16h1v2h-1zM69 16h1v2h-1z"/>
+        </g>
+        <path d="M44 10h3V7h2V5h2V3h3V2h4V0h8v2h4v1h3v2h2v2h2v3h3v1h1v2H43v-2h1z"/>
+        <path fill="#417fff" d="M49 11V8h2V6h2V5h2V4h2v4h2V2h6v6h2V4h2v1h2v1h2v2h2v3z"/>
+        <path fill="#3657dd" d="M63 2h2v6h2V4h2v1h2v1h2v2h2v3H63z"/>
+        <path fill="var(--bg)" d="M52 8h2V6h2v2h-2v1h-2z"/>
+        <path d="M55 9h14v1H55z"/>
       </g>
     </g>
     <path class="impact" opacity="0" d="M128 39l4-4m-2 7h6M113 39l-3-4"/>

@@ -3,7 +3,7 @@
  * List same-day papers newest first in public/data/papers.json.
  */
 
-import { PROJECT_ART, projectMotion } from "./project-art.js?v=20261230-2";
+import { PROJECT_ART, projectMotion } from "./project-art.js?v=20261230-3";
 
 const projectSection = document.getElementById("projects");
 const projectList = document.getElementById("project-list");
