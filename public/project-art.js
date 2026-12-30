@@ -25,12 +25,15 @@ export const PROJECT_ART = {
         <path d="M49 27h27v9H49zM55 23h15v4H55z"/>
         <path fill="var(--bg)" d="M51 28h23v6H51z"/>
         <path d="M53 30h2v2h-2zm4 0h2v2h-2zm9 0h6v2h-6z"/>
-        <path class="claw" style="transform-origin:46px 30px" d="M47 27v7h-6v-3h-3v-8h-3v-3h-2v-6h2v-2h3v5h5v-5h3v2h2v6h-2v3h-3v4z"/>
+        <path class="claw" style="transform-origin:46px 30px" d="M48 27v7h-8v-3h-7v-8h-3v-3h-2v-6h2v-2h3v5h5v-5h3v2h2v6h-2v3h-3v4z"/>
         <path class="press" style="transform-origin:78px 28px" d="M77 26h6v3h4v5h3v3h2v5h-4v-4h-5v4h-4v-6h2v-3h-4z"/>
-        <path d="M44 12h4V9h3V7h10V4h-2V0h6v4h-2v3h10v2h3v3h4v10h-4v3h-3v1H51v-1h-3v-3h-4z"/>
-        <path fill="var(--bg)" d="M48 13h1v8h-1zm27 0h1v8h-1zm-24-2h22v11H51z"/>
-        <path d="M53 13h18v7H53zM58 23h8v1h-8z"/>
-        <path class="eyes" fill="var(--bg)" style="transform-origin:62px 17px" d="M55 14h3v1h2v1h1v3h-4v-1h-2zM69 14h-3v1h-2v1h-1v3h4v-1h2z"/>
+        <path d="M47 12H77V23H75V25H73V26H51V25H49V23H47zM44 14h3v8h-3zM77 14h3v8h-3z"/>
+        <path fill="var(--bg)" d="M49 13h26v9h-2v2H51v-2h-2zM46 15h1v6h-1zM77 15h1v6h-1z"/>
+        <path d="M59 20h1v1h4v-1h1v2h-1v1h-4v-1h-1z"/>
+        <path class="eyes" fill-rule="evenodd" style="transform-origin:62px 17.5px"
+          d="M54 15h3v1h1v3h-1v1h-3v-1h-1v-3h1zM56 16h1v1h-1zM67 15h3v1h1v3h-1v1h-3v-1h-1v-3h1zM69 16h1v1h-1z"/>
+        <path d="M45 11h3V8h2V5h3V3h5V1h8v2h5v2h3v3h2v3h3v2H45z"/>
+        <path fill="var(--bg)" d="M57 3h1v5h-1zM66 3h1v5h-1zM51 10h22v1H51z"/>
       </g>
     </g>
     <path class="impact" opacity="0" d="M128 39l4-4m-2 7h6M113 39l-3-4"/>
@@ -222,7 +225,7 @@ const scenes = {
     run(".quotes", { strokeDashoffset: [1, 0] }, 2010, { easing: "linear" });
     run(".volume rect", { transform: ["scaleY(.3)", "scaleY(1.25)", "none"] },
       490, { stagger: 80, fill: "backwards" });
-    run(".eyes", { transform: ["none", "scaleY(0)", "none"] }, 210, { delay: 480 });
+    run(".eyes", { transform: ["none", "scaleY(.22)", "none"] }, 210, { delay: 480 });
     run(".claw", { transform: ["none", "rotate(-24deg)", "none"] }, 600, { delay: 410 });
     run(".press", { transform: ["none", "rotate(-68deg)", "none"] }, 610, { delay: 530 });
     run(".bot", { transform: ["none", "translateY(2px)", "none"] }, 250, { delay: 1010 });
